@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Metro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a city metro. 16 grammar "stations" on one line map; each station is a platform with a signboard, diagrams, rule cards and self-marking exercises; a passport collects stamps. */
+:root{
+  --bg:#F4F1EA; --surface:#FFFFFF; --ink:#14171F; --muted:#535A68; --line:#D9D4C7;
+  --good:#0B7A53; --good-tint:#DFF3EA; --bad:#B3261E; --bad-tint:#FBE6E4; --sign:#14171F; --sign-ink:#FFFFFF;
+  --lc:#D7263D;
+  --display:"Outfit","Arial Black",Arial,sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;
+  --fs:1; --bw:400; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1016; --surface:#181B24; --ink:#F2F3F6; --muted:#A6ADBB; --line:#2C313D;
+  --good:#3FCB98; --good-tint:#10291F; --bad:#FF7A70; --bad-tint:#331715; --sign:#F2F3F6; --sign-ink:#0E1016; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0E1016; --surface:#181B24; --ink:#F2F3F6; --muted:#A6ADBB; --line:#2C313D;
+  --good:#3FCB98; --good-tint:#10291F; --bad:#FF7A70; --bad-tint:#331715; --sign:#F2F3F6; --sign-ink:#0E1016; color-scheme:dark; }
+:root.boldmode{--bw:700}
+*{box-sizing:border-box}
+html{font-size:calc(18px*var(--fs));scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:var(--bw);line-height:1.58}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0} a{color:inherit;font-weight:700;text-underline-offset:3px}
+button,input{font:inherit;color:inherit} button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lc);outline-offset:2px;border-radius:6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:var(--sign);color:var(--sign-ink)}
+.top .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font-family:var(--display);font-weight:800;text-decoration:none;display:flex;align-items:center;gap:8px}
+.roundel{width:26px;height:26px;border-radius:50%;border:6px solid #D7263D;background:var(--sign-ink)}
+.stat{margin-left:auto;display:flex;gap:10px;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums}
+.stat b{font-family:var(--display)}
+.tb{border:2px solid var(--sign-ink);background:transparent;color:var(--sign-ink);border-radius:8px;padding:2px 8px;font-weight:700;font-size:.8rem}
+.tb[aria-pressed="true"]{background:var(--sign-ink);color:var(--sign)}
+.hero{padding:26px 0 8px;display:grid;gap:14px}
+.eyebrow{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(2.6rem,10vw,4.4rem);letter-spacing:-.03em}
+.hero h1 span{color:#D7263D}
+.lede{font-size:1.1rem;max-width:60ch}
+.mapbox{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:10px;box-shadow:6px 6px 0 var(--ink)}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox text{font-family:var(--body);font-weight:700;fill:var(--ink)}
+.mapbox .num{font-family:var(--display);font-weight:800}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.how div{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.how b{font-family:var(--display);font-size:1.6rem;display:block;color:#D7263D}
+.note{font-size:.88rem;color:var(--muted)}
+.station{margin:34px 0;background:var(--surface);border-radius:18px;border:2px solid var(--ink);overflow:hidden}
+.sign{background:var(--lc);color:#fff;padding:16px;display:grid;gap:6px;position:relative}
+.sign .no{font-family:var(--display);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.sign h2{font-size:clamp(1.7rem,6vw,2.4rem);color:#fff}
+.sign p{max-width:56ch}
+.sign .pill{justify-self:start;background:#fff;color:#14171F;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.stamp-mini{position:absolute;right:14px;top:12px;width:54px;height:54px;border-radius:50%;border:3px dashed #fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.6rem;text-align:center;line-height:1;transform:rotate(12deg);opacity:.35}
+.station.done .stamp-mini{opacity:1;border-style:solid;background:#fff;color:var(--lc)}
+.platform{padding:16px;display:grid;gap:20px}
+.platform h3{font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.platform h3::before{content:"";width:22px;height:8px;border-radius:4px;background:var(--lc)}
+.gfx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.tl{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px}
+.tl h4{font-size:1rem}
+.tl svg{width:100%;height:auto}
+.tl svg text{font-family:var(--body);font-size:9px;font-weight:700;fill:var(--muted)}
+.tl .ex{font-style:italic;font-size:.92rem}
+.ax{stroke:var(--ink);stroke-width:2;fill:none}.now{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+.m{fill:var(--lc);stroke:var(--lc)}.sp{stroke:var(--lc);stroke-width:8;stroke-linecap:round;fill:none}
+.wv{stroke:var(--lc);stroke-width:8;stroke-linecap:round;stroke-dasharray:1 12;fill:none}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px;align-content:start}
+.card h4{font-size:1.02rem}
+.card i{color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rules .card{border-left:6px solid var(--lc)}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bk{border-radius:8px;padding:6px 10px;font-weight:700;border:2px solid var(--ink);background:var(--surface)}
+.bk.c{background:var(--lc);color:#fff;border-color:var(--lc)}
+.bk.k{background:var(--ink);color:var(--bg)}
+.arrow{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:8.5em 1fr;gap:8px;align-items:center;font-weight:700;font-size:.92rem}
+.bar i{display:block;height:20px;border-radius:6px;background:var(--lc);min-width:4px}
+.bar span small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.pyr{display:grid;gap:6px;justify-items:center}
+.pyr div{background:var(--lc);color:#fff;border-radius:10px;padding:8px 10px;text-align:center;font-size:.9rem}
+.pyr b{font-family:var(--display);font-size:1.3rem;display:block}
+.ladder{display:grid;gap:8px}
+.ladder .card{border-left:10px solid var(--lc)}
+.ladder .card:nth-child(2){margin-left:14px;opacity:.95}.ladder .card:nth-child(3){margin-left:28px}
+.watch{display:flex;flex-wrap:wrap;gap:8px}
+.wbtn{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:10px;padding:7px 12px;text-decoration:none;background:var(--surface);font-size:.9rem}
+.wbtn::before{content:"";border-left:10px solid #D7263D;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.score{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+.meter{flex:1;min-width:120px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--lc);transition:width .3s}
+.exs{display:grid;gap:10px;counter-reset:q}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;counter-increment:q}
+.q.c{border-color:var(--good);background:var(--good-tint)}.q.w{border-color:var(--bad);background:var(--bad-tint)}
+.q .t{font-weight:700;font-size:1.04rem}
+.q .t::before{content:counter(q) ". ";font-family:var(--display);color:var(--lc)}
+.q .kind{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--lc)}
+.opt.right{border-color:var(--good);background:var(--good-tint)}.opt.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.opt:disabled{cursor:default;opacity:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1;min-width:140px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:6px;border-radius:10px}
+.tiles.ans{border:2px dashed var(--line);background:var(--surface)}
+.tile{border:2px solid var(--ink);background:var(--surface);border-radius:9px;padding:5px 10px;font-weight:700}
+.fb{font-size:.95rem}.fb b.ok{color:var(--good)}.fb b.no{color:var(--bad)}
+.panel{margin:34px 0;background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:16px;display:grid;gap:14px}
+.panel h2{font-size:1.8rem}
+.passport{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.stp{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:.68rem;line-height:1.05;padding:8px;color:var(--muted);text-decoration:none}
+.stp.on{border:4px double var(--lc);color:var(--lc);transform:rotate(-8deg)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.flip{border:2px solid var(--ink);border-radius:12px;padding:12px 8px;background:var(--surface);text-align:center;min-height:74px;display:grid;place-items:center;font-weight:700}
+.flip.on{background:var(--ink);color:var(--bg)}
+.flip small{display:block;font-weight:400;font-size:.75rem;opacity:.8}
+.pos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-weight:700;font-size:.85rem}
+.pos svg{width:100%;height:auto}
+.pos rect{fill:none;stroke:var(--ink);stroke-width:3}.pos circle{fill:var(--lc)}
+footer{margin:30px 0 70px;font-size:.88rem;color:var(--muted);display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.show{opacity:1}
+</style>
+</head>
+<body><div id="pv-bar" style="background:#10213f;color:#fff;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between">
+<span>🔓 <b style="color:#F7931E">FREE PREVIEW</b> · Grammar Metro · 3 of 24 stations</span>
+<a href="../index.html?buy=grammar-metro#pricing" style="background:#F7931E;color:#10213f;text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800">Unlock all 24 for ₦2,800 →</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="roundel"></span>Grammar Metro</a>
+  <div class="stat"><span><b id="xp">0</b> XP</span><span><b id="stn">0</b>/<span id="stnTot">24</span> stamps</span></div>
+  <button class="tb" id="fsDown" aria-label="Smaller text">A−</button><button class="tb" id="fsUp" aria-label="Larger text">A+</button><button class="tb" id="boldBtn" aria-pressed="false">Bold</button>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero">
+  <div class="eyebrow">An interactive grammar journey · intermediate to advanced · 24 stations</div>
+  <h1>Grammar <span>Metro</span></h1>
+  <p class="lede">Ride one line through the whole of intermediate English grammar, then carry on along the Writing Line: punctuation, spelling, sentence building, agreement, emphasis, confusable words and style. Every station has diagrams, short rules and exercises that mark themselves the moment you answer, with the reason shown right there. No answer key to hunt for.</p>
+  <div class="mapbox" id="map" aria-label="Line map of the 24 stations"></div>
+  <p class="note" style="text-align:center;margin-top:6px"><b>1–9</b> Foundation Line · <b>10–18</b> Core Line · <b>19–24</b> Writing Line</p>
+  <div class="how">
+    <div><b>1</b>Tap a station on the map. Study the diagrams and rule cards.</div>
+    <div><b>2</b>Answer the exercises: choose, type, or tap words into order. You get instant marking and an explanation.</div>
+    <div><b>3</b>Score 80% or more to stamp your passport. Earn 10 XP for each correct answer.</div>
+  </div>
+  <p class="note">The line runs in three stages: the <b>Foundation Line</b> (stations 1–9) builds the basics, the <b>Core Line</b> (10–18) covers the structures intermediate learners need, and the <b>Writing Line</b> (19–24) polishes punctuation, spelling, word choice and style for essays, reports and exams. All explanations, diagrams and exercises are original. This course uses British English as its standard.</p>
+</section>
+<div id="stations"></div>
+
+<section id="pv-lock" style="margin:18px auto;max-width:860px;background:#fff;border:2px dashed #F7931E;border-radius:18px;padding:18px 18px 20px;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#1d2433">
+<p style="margin:0 0 4px;font-weight:800;font-size:1.15rem">🔒 21 more stations are waiting in the full course</p>
+<p style="margin:0 0 10px;color:#5b6477">You've tried the preview. Unlock everything in Grammar Metro: all 24 stations, all exercises and your progress tracker, for life.</p>
+<ul style="list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto"><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Sentence building: parts of speech, clauses and run-ons</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Present and past</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Present perfect and past</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Future</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Questions and auxiliary verbs</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Articles and nouns</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Pronouns and determiners</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Adjectives and adverbs</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Prepositions</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Modals</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Passive</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Reported speech</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 -ing and to …</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Relative clauses</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Conjunctions and prepositions</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Agreement: subjects, verbs and pronouns</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Punctuation I: full stops, commas and questions</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Punctuation II: apostrophes, colons, semicolons and more</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Capital letters and spelling rules</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Emphasis and inversion</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Style clinic: clear, concise, formal writing</li></ul>
+<a href="../index.html?buy=grammar-metro#pricing" style="display:inline-block;background:#F7931E;color:#10213f;text-decoration:none;border-radius:12px;padding:13px 18px;font-weight:800">Unlock the full course for ₦2,800 →</a>
+<a href="../index.html?buy=bundle#pricing" style="display:inline-block;margin:8px 0 0 4px;color:#10213f;font-weight:700">or get all 6 courses for ₦14,000</a></section><section class="panel" id="express">
+  <div class="eyebrow">Mixed revision</div>
+  <h2>The Express Train</h2>
+  <p>Ten random questions from every station on the line. A new set each time.</p>
+  <div class="score"><button class="btn" id="exGo" type="button">Start a new express run</button><span id="exScore"></span></div>
+  <div class="exs" id="exList"></div>
+</section>
+
+<section class="panel" id="verbs">
+  <div class="eyebrow">Flip cards</div>
+  <h2>Irregular verb depot</h2>
+  <p>Say the past simple and past participle aloud, then tap the card to check.</p>
+  <div class="flips" id="flips"></div>
+</section>
+
+<section class="panel" id="passport">
+  <div class="eyebrow">Your progress</div>
+  <h2>Passport</h2>
+  <p>A stamp appears when you finish a station with 80% or more. Progress is saved in this browser on this device.</p>
+  <div class="passport" id="pp"></div>
+  <div><button class="btn ghost" id="resetAll" type="button">Reset all progress</button></div>
+</section>
+
+<section class="panel" id="library">
+  <div class="eyebrow">Keep learning</div>
+  <h2>Video channels</h2>
+  <p>Trusted free channels for grammar lessons. Each station also has a button that searches YouTube for that exact topic.</p>
+  <div class="watch">
+    <a class="wbtn" target="_blank" rel="noopener" href="https://www.youtube.com/user/bbclearningenglish">BBC Learning English</a>
+    <a class="wbtn" target="_blank" rel="noopener" href="https://www.youtube.com/c/EnglishwithLucy">English with Lucy</a>
+    <a class="wbtn" target="_blank" rel="noopener" href="https://www.youtube.com/c/Oxfordonlineenglish1">Oxford Online English</a>
+    <a class="wbtn" target="_blank" rel="noopener" href="https://www.youtube.com/@BritishCouncilEnglish">British Council English</a>
+    <a class="wbtn" target="_blank" rel="noopener" href="https://www.bbc.co.uk/learningenglish">BBC grammar lessons (website)</a>
+  </div>
+</section>
+<footer>
+  <p>© 2026 Grammar Metro. All rights reserved. All explanations, diagrams and exercises in this course are original.</p>
+</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var P="gmetro2:";
+var store={get:function(k,d){try{var v=localStorage.getItem(P+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));}catch(e){}}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},1700);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function norm(s){return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[.?!]+$/,"").replace(/\s+/g," ").trim();}
+
+var COL=["#D7263D","#E4572E","#C98A00","#2E8B57","#008C8C","#1F7AC2","#3F51B5","#6A3FB5","#A0349C","#C2255C","#8A5A2B","#4B7F1E","#00796B","#3066BE","#7A4FA3","#B03A2E","#0B6E4F","#8B1E3F","#5C6B00","#9C4A00","#2D5DA1","#6B2E8F","#A6145A","#1F6F78"];
+
+/* ---- graphics helpers ---- */
+function tl(title,ex,items){
+  var s='<svg viewBox="0 0 300 66" role="img" aria-label="Timeline for '+esc(title)+'"><line class="ax" x1="8" y1="40" x2="288" y2="40"/><path class="ax" d="M282 35l8 5-8 5"/><line class="now" x1="190" y1="10" x2="190" y2="54"/><text x="8" y="62">past</text><text x="178" y="62">now</text><text x="258" y="62">future</text>';
+  items.forEach(function(i){
+    if(i[0]==="p"){s+='<circle class="m" cx="'+i[1]+'" cy="40" r="7"/>';if(i[2])s+='<text x="'+i[1]+'" y="24" text-anchor="middle">'+esc(i[2])+'</text>';}
+    if(i[0]==="s")s+='<line class="sp" x1="'+i[1]+'" y1="40" x2="'+i[2]+'" y2="40"/>';
+    if(i[0]==="w")s+='<line class="sp" x1="'+i[1]+'" y1="40" x2="'+i[2]+'" y2="40" opacity=".35"/><line class="wv" x1="'+i[1]+'" y1="40" x2="'+i[2]+'" y2="40"/>';
+    if(i[0]==="d")for(var x=i[1];x<=i[2];x+=26)s+='<circle class="m" cx="'+x+'" cy="40" r="5"/>';
+  });
+  return '<div class="tl"><h4>'+esc(title)+'</h4>'+s+'</svg><p class="ex">'+esc(ex)+'</p></div>';
+}
+function card(t,b){return '<div class="card"><h4>'+t+'</h4><p>'+b+'</p></div>';}
+function blocks(arr){return '<div class="blocks">'+arr.map(function(b){return b==="→"?'<span class="arrow">→</span>':'<span class="bk '+(b[1]||"")+'">'+esc(b[0])+'</span>';}).join("")+'</div>';}
+function bars(arr){return '<div class="bars">'+arr.map(function(b){return '<div class="bar"><span>'+esc(b[0])+(b[2]?'<small>'+esc(b[2])+'</small>':'')+'</span><i style="width:'+b[1]+'%"></i></div>';}).join("")+'</div>';}
+function pos(){var d=[["in",30,34],["on",30,9],["under",30,61],["next to",62,40]];return '<div class="pos">'+d.map(function(p){return '<div><svg viewBox="0 0 76 72"><rect x="14" y="18" width="32" height="32" rx="3"/><circle cx="'+p[1]+'" cy="'+p[2]+'" r="8"/></svg>'+p[0]+'</div>';}).join("")+'</div>';}
+
+var G={
+5:function(){return '<div class="ladder">'+card("Real and possible","<b>if + present</b>, <b>will</b> + verb<br><i>If it rains, we'll stay in.</i>")+card("Unreal now or unlikely","<b>if + past</b>, <b>would</b> + verb<br><i>If I had a car, I would drive.</i> (I don't have one.)")+card("Unreal past","<b>if + had done</b>, <b>would have done</b><br><i>If I had known, I would have come.</i> (I didn't know.)")+'</div>'+card("wish","<b>wish + past</b> for now: <i>I wish I knew.</i><br><b>wish + had done</b> for the past: <i>I wish I had gone.</i><br><b>wish + would</b> for annoying habits: <i>I wish you would listen.</i>");},
+16:function(){return card("What the particle adds",blocks([["up ↑","c"],["increase, complete"]])+blocks([["down ↓","c"],["decrease"]])+blocks([["off","c"],["leave, disconnect"]])+blocks([["on","c"],["continue, wear"]])+blocks([["out","c"],["finish, extinguish"]])+blocks([["back ↩","c"],["return"]]))+card("Word order","Noun object: <i>turn off the light</i> or <i>turn the light off</i>.<br>Pronoun object goes in the middle: <i>turn <b>it</b> off</i>.")+card("Three-part verbs stay together","run out of · put up with · look forward to · get on with")+card("Learn them in a sentence","Don't memorise lists. Write one true sentence about your life for each new verb.");},
+23:function(){return '<div class="rules">'+card("its / it's","its = belonging to it · it's = it is")+card("their / there / they're","their bags · over there · they're (they are)")+card("whose / who's","whose book? · who's (who is) coming?")+card("than / then","taller than · and then")+card("affect / effect","affect = verb · effect = noun")+card("lose / loose","lose your keys · a loose bandage")+card("lie / lay","lie down (no object) · lay the file down (object)")+card("fewer / less","fewer patients · less time")+card("who / whom","who = subject · whom = object, after prepositions")+card("practice / practise","British: practice (noun), practise (verb)")+card("advice / advise","advice (noun) · advise (verb)")+card("every day / everyday","I walk every day · an everyday habit")+'</div>';}};
+
+/* ---- stations: [title, short, units, lead, yt query, rules, exercises] ----
+   exercises: ["m",question,[options],correctIndex,why] · ["g",question,[accepted],why] · ["o",sentence,why] */
+var S=[null,null,null,null,
+
+["if and wish","If & wish","Core Line · Conditionals","Real conditions, imaginary situations and regrets.","conditionals first second third wish English grammar",
+[["Real future","if + present, will. Never 'will' in the if-part."],["Imaginary now","if + past, would. 'If I were you' gives advice."],["Imaginary past","if + had done, would have done: it didn't happen."],["wish","wish + past (now), wish + had done (past regret), wish + would (complaints about others)."]],
+[["m","If I ___ you, I'd apologise.",["were","am","would be"],0,"Advice with an unreal condition: If I were you."],
+["m","If it rains tomorrow, we ___ at home.",["will stay","would stay","stayed"],0,"A real future possibility: if + present, will."],
+["g","If I ___ (have) more time, I would learn French.",["had"],"Unreal present: if + past simple."],
+["m","If she had left earlier, she ___ the bus.",["would have caught","would catch","had caught"],0,"Unreal past: would have + past participle."],
+["m","I wish I ___ taller.",["were","am","would be"],0,"A wish about the present: wish + past."],
+["m","Now she's upset. I wish I ___ that.",["hadn't said","didn't say","wouldn't say"],0,"Regret about the past: wish + past perfect."],
+["m","I wish you ___ making that noise!",["would stop","stop","will stop"],0,"Wanting someone to change their behaviour: wish + would."],
+["g","If we ___ (know) about the traffic, we would have taken another road.",["had known","'d known"],"Unreal past condition: if + past perfect."],
+["m","What would you do if you ___ a million naira?",["won","win","would win"],0,"Imaginary situation: if + past, would."],
+["m","Which sentence is correct?",["If I saw him, I would tell him.","If I would see him, I would tell him.","If I see him, I would told him."],0,"No 'would' in the if-part."],
+["m","Unless you ___, you'll miss the flight.",["hurry","don't hurry","will hurry"],0,"unless = if not, so the verb is positive."],
+["o","I wish I had more free time.","wish + past simple for a present wish."],
+["g","If he ___ (not / be) so busy, he would help us.",["weren't","wasn't","were not","was not"],"Unreal present: if + past. 'Weren't' is more formal."]]],null,null,null,null,null,null,null,null,null,null,
+
+["Phrasal verbs","Phrasal verbs","Core Line · Vocabulary and grammar","Verb + particle combinations for everyday English.","phrasal verbs English grammar common phrasal verbs word order",
+[["Meaning","The particle often changes the meaning completely: give up = stop."],["Separable","turn the TV off / turn off the TV, but always: turn it off."],["Three-part","run out of, put up with, look forward to: never separated."],["Register","Phrasal verbs sound natural in speech. Formal writing often prefers one word: put off → postpone."]],
+[["m","Please ___ your shoes before entering.",["take off","take out","put off"],0,"take off = remove clothing."],
+["m","The plane ___ at 6 a.m.",["took off","took up","set up"],0,"take off = leave the ground."],
+["m","We've ___ milk. Can you buy some?",["run out of","run over","run into"],0,"run out of = have none left."],
+["m","The meeting was ___ until next week.",["put off","put out","put on"],0,"put off = postpone."],
+["m","I ___ an old friend at the market.",["ran into","ran out","ran off"],0,"run into = meet by chance."],
+["m","Could you ___ the volume? It's too loud.",["turn down","turn up","turn over"],0,"turn down = reduce."],
+["m","She ___ smoking last year.",["gave up","gave in","gave away"],0,"give up = stop doing."],
+["m","Which is correct?",["Turn it off.","Turn off it.","Turn off it the light."],0,"A pronoun object goes between the verb and the particle."],
+["m","I'm ___ my keys. Have you seen them?",["looking for","looking after","looking up"],0,"look for = try to find."],
+["m","Who ___ the children while you work?",["looks after","looks for","looks into"],0,"look after = take care of."],
+["m","The car ___ on the highway.",["broke down","broke up","broke in"],0,"break down = stop working."],
+["m","I can't ___ this noise any longer.",["put up with","put up","put on with"],0,"put up with = tolerate."],
+["m","He ___ in a small village.",["grew up","grew on","brought up"],0,"grow up = become an adult."],
+["m","Please ___ this form.",["fill in","fill up with","fill of"],0,"fill in a form = complete it."],
+["m","The firefighters ___ the fire quickly.",["put out","put off","put away"],0,"put out = extinguish."],
+["m","You're doing well. Carry ___!",["on","off","out"],0,"carry on = continue."]]],null,null,null,null,null,null,
+
+["Easily confused words","Confusables","Writing Line · Word choice","Pairs that sound alike or look alike. Examiners and employers notice these mistakes at once.","commonly confused words English its it's their there affect effect",
+[["Sound-alikes","its / it's · their / there / they're · whose / who's · your / you're · to / too / two."],["Noun or verb?","affect (verb) / effect (noun) · advice / advise · practice / practise (British)."],["Object or not?","lie down (no object) / lay something down."],["Count or not?","fewer + plural · less + uncountable."],["Subject or object?","who (subject) / whom (object) · I (subject) / me (object)."]],
+[["m","___ going to rain.",["It's","Its"],0,"It's = it is."],
+["m","The students left ___ bags here.",["their","there","they're"],0,"their = belonging to them."],
+["m","___ the person in charge?",["Who's","Whose"],0,"Who's = who is."],
+["m","She is taller ___ her brother.",["than","then"],0,"than for comparisons; then for time."],
+["m","The drug had no side ___.",["effects","affects"],0,"A noun is needed: effect."],
+["m","Lack of sleep can ___ your memory.",["affect","effect"],0,"A verb is needed: affect."],
+["m","Don't ___ your passport.",["lose","loose"],0,"lose = misplace. loose = not tight."],
+["m","I need to ___ down for a while.",["lie","lay"],0,"lie = rest (no object)."],
+["m","Please ___ the file on my desk.",["lay","lie"],0,"lay + object."],
+["m","There were ___ complaints this year.",["fewer","less"],0,"Complaints can be counted: fewer."],
+["m","To ___ should I address the letter?",["whom","who"],0,"After a preposition, use whom."],
+["m","Between you and ___, the plan won't work.",["me","I"],0,"After a preposition, use the object pronoun."],
+["m","She needs more ___ before the exam. (noun, British)",["practice","practise"],0,"British: practice is the noun."],
+["m","You should ___ every day. (verb, British)",["practise","practice"],0,"British: practise is the verb."],
+["m","Can you ___ me on this?",["advise","advice"],0,"advise is the verb."],
+["m","___ welcome to join us.",["You're","Your"],0,"You're = you are."],
+["m","I was ___ tired to continue.",["too","to","two"],0,"too = more than enough."],
+["m","I walk to work ___.",["every day","everyday"],0,"Two words for 'each day'; one word as an adjective (an everyday task)."],
+["x","Whose coming to the meeting?","Whose","Who's coming to the meeting?","Who's = who is."]]],null];
+
+var ORDER=[23, 5, 16];
+(function(){var GG={};S=ORDER.map(function(o,i){GG[i+1]=G[o];return S[o-1];});G=GG;})();
+/* ---- state ---- */
+var res=store.get("res",{});   // res[sid][i] = "c" | "w"
+function stats(si){var r=res[si]||{},n=S[si][6].length,c=0,a=0;for(var i=0;i<n;i++){if(r[i]){a++;if(r[i]==="c")c++;}}return {n:n,c:c,a:a,done:a===n&&c/n>=0.8};}
+function xpTotal(){var x=0;S.forEach(function(_,si){x+=stats(si).c*10;});return x+store.get("exXp",0);}
+
+/* ---- exercise renderer ---- */
+function renderQ(ex,saved,onDone){
+  var el=document.createElement("div");el.className="q";
+  var type=ex[0],why=ex[ex.length-1],fb=document.createElement("p");fb.className="fb";
+  function finish(ok,ansText,silent){
+    el.classList.add(ok?"c":"w");
+    fb.innerHTML=(ok?'<b class="ok">Correct.</b> ':'<b class="no">Not quite.</b> '+(ansText?'Answer: <b>'+esc(ansText)+'</b>'+(/[.?!]$/.test(ansText)?' ':'. '):''))+esc(why);
+    if(!silent)onDone(ok);
+  }
+  if(type==="m"){
+    el.innerHTML='<span class="kind">Choose</span><p class="t">'+esc(ex[1])+'</p>';
+    var box=document.createElement("div");box.className="opts";
+    var order=shuffle(ex[2].map(function(_,i){return i;}));
+    var btns=order.map(function(i){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=ex[2][i];b.dataset.i=i;box.appendChild(b);return b;});
+    function lock(chosen){btns.forEach(function(b){b.disabled=true;if(+b.dataset.i===ex[3])b.classList.add("right");else if(b===chosen)b.classList.add("wrong");});}
+    btns.forEach(function(b){b.addEventListener("click",function(){var ok=+b.dataset.i===ex[3];lock(b);finish(ok,ok?"":ex[2][ex[3]]);});});
+    el.appendChild(box);
+    if(saved){lock(null);finish(saved==="c",saved==="c"?"":ex[2][ex[3]],true);}
+  } else if(type==="g"){
+    el.innerHTML='<span class="kind">Type the missing words</span><p class="t">'+esc(ex[1])+'</p>';
+    var row=document.createElement("div");row.className="row";
+    var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.setAttribute("aria-label","Your answer");
+    var chk=document.createElement("button");chk.type="button";chk.className="btn";chk.textContent="Check";
+    row.appendChild(inp);row.appendChild(chk);el.appendChild(row);
+    function go(){var v=norm(inp.value);if(!v){toast("Type an answer first");return;}var ok=ex[2].map(norm).indexOf(v)>-1;inp.disabled=true;chk.disabled=true;finish(ok,ex[2][0]);}
+    chk.addEventListener("click",go);inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});
+    if(saved){inp.disabled=true;chk.disabled=true;inp.value=saved==="c"?ex[2][0]:"";finish(saved==="c",ex[2][0],true);}
+  } else if(type==="x"){
+    el.innerHTML='<span class="kind">Tap the mistake</span><p class="t">One word or mark is wrong. Tap it.</p>';
+    var xr=document.createElement("div");xr.className="tiles";var xw=ex[1].split(" "),xi=xw.indexOf(ex[2]),xdone=false;
+    var xb=xw.map(function(w,i){var t=document.createElement("button");t.type="button";t.className="tile";t.textContent=w;
+      t.addEventListener("click",function(){if(xdone)return;xlock(t);finish(i===xi,ex[3]);if(i===xi)fb.innerHTML+=' Corrected: <b>'+esc(ex[3])+'</b>';});xr.appendChild(t);return t;});
+    var xlock=function(ch){xdone=true;xb.forEach(function(t,i){t.disabled=true;if(i===xi){t.style.borderColor="var(--bad)";t.style.background="var(--bad-tint)";t.style.textDecoration="line-through";}else if(t===ch){t.style.borderColor="var(--bad)";}});};
+    el.appendChild(xr);
+    if(saved){xlock(null);finish(saved==="c",ex[3],true);if(saved==="c")fb.innerHTML+=' Corrected: <b>'+esc(ex[3])+'</b>';}
+  } else {
+    el.innerHTML='<span class="kind">Tap the words into order</span><p class="t">Build the sentence.</p>';
+    var words=ex[1].split(" "),ans=document.createElement("div"),pool=document.createElement("div");
+    ans.className="tiles ans";pool.className="tiles";ans.setAttribute("aria-label","Your sentence");
+    var sh=shuffle(words);if(sh.join(" ")===ex[1]&&words.length>1)sh.reverse();
+    sh.forEach(function(w){var t=document.createElement("button");t.type="button";t.className="tile";t.textContent=w;
+      t.addEventListener("click",function(){if(el.classList.contains("c")||el.classList.contains("w"))return;
+        (t.parentNode===pool?ans:pool).appendChild(t);
+        if(!pool.children.length){var got=$$(".tile",ans).map(function(x){return x.textContent;}).join(" ");var ok=got===ex[1];$$(".tile",ans).forEach(function(x){x.disabled=true;});finish(ok,ex[1]);}
+      });pool.appendChild(t);});
+    el.appendChild(ans);el.appendChild(pool);
+    if(saved){pool.innerHTML="";ans.textContent=ex[1];finish(saved==="c",ex[1],true);}
+  }
+  el.appendChild(fb);return el;
+}
+
+/* ---- stations ---- */
+var host=$("#stations");
+function buildStation(si){
+  var s=S[si],sec=document.createElement("section");sec.className="station";sec.id="s"+(si+1);sec.style.setProperty("--lc",COL[si]);
+  sec.innerHTML='<div class="sign"><span class="no">Station '+(si+1)+' of '+S.length+'</span><h2>'+esc(s[0])+'</h2><p>'+esc(s[3])+'</p><span class="pill">'+esc(s[2])+'</span><span class="stamp-mini">'+esc(s[1])+'</span></div>'+
+  '<div class="platform"><div><h3>See it</h3></div><div class="gfx">'+G[si+1]()+'</div>'+
+  '<div><h3>Key rules</h3></div><div class="rules">'+s[5].map(function(r){return card(esc(r[0]),esc(r[1]));}).join("")+'</div>'+
+  '<div class="watch"><a class="wbtn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(s[4])+'">Search YouTube for lessons on this topic</a></div>'+
+  '<div><h3>Practise</h3></div><div class="score"><span class="sc"></span><div class="meter"><i></i></div><button class="btn ghost rs" type="button">Retry station</button></div><div class="exs"></div>'+
+  '<div class="score"><span class="end"></span>'+(si<S.length-1?'<a class="btn" href="#s'+(si+2)+'">Next station →</a>':'<a class="btn" href="#express">Board the Express →</a>')+'</div></div>';
+  host.appendChild(sec);fill(si);
+  var rs=$(".rs",sec),armed=false;
+  rs.addEventListener("click",function(){if(!armed){armed=true;rs.textContent="Tap again to reset";setTimeout(function(){armed=false;rs.textContent="Retry station";},3000);return;}armed=false;rs.textContent="Retry station";delete res[si];store.set("res",res);fill(si);refresh();});
+}
+function fill(si){
+  var sec=$("#s"+(si+1)),box=$(".exs",sec);box.innerHTML="";
+  S[si][6].forEach(function(ex,i){
+    box.appendChild(renderQ(ex,(res[si]||{})[i],function(ok){
+      res[si]=res[si]||{};res[si][i]=ok?"c":"w";store.set("res",res);
+      var st=stats(si);refresh();
+      if(st.a===st.n)toast(st.done?"Station stamped! "+st.c+"/"+st.n:"Finished: "+st.c+"/"+st.n+". Retry for 80% to earn the stamp.");
+    }));
+  });
+  paint(si);
+}
+function paint(si){
+  var sec=$("#s"+(si+1)),st=stats(si);
+  $(".sc",sec).textContent=st.c+" / "+st.n+" correct";
+  $(".meter i",sec).style.width=(st.a/st.n*100)+"%";
+  sec.classList.toggle("done",st.done);
+  $(".end",sec).textContent=st.a<st.n?(st.n-st.a)+" questions left":(st.done?"Stamp earned.":"You need "+Math.ceil(st.n*0.8)+" correct for the stamp.");
+}
+
+/* ---- map & passport ---- */
+function drawMap(){
+  var N=S.length,rows=Math.ceil(N/4),pts=[],i;for(i=0;i<N;i++){var r=Math.floor(i/4),c=i%4;if(r%2)c=3-c;pts.push([44+c*86,40+r*84]);}
+  var H=40+(rows-1)*84+56,s='<svg viewBox="-22 0 390 '+H+'" role="img" aria-label="Line map">';
+  s+='';
+  for(i=0;i<N-1;i++){var a=pts[i],b=pts[i+1],off=(Math.floor(i/4)%2===0?38:-38);s+='<path d="M'+a[0]+' '+a[1]+(a[1]===b[1]?' L':' C'+(a[0]+off)+' '+a[1]+' '+(b[0]+off)+' '+b[1]+' ')+b[0]+' '+b[1]+'" fill="none" stroke="'+COL[i]+'" stroke-width="9" stroke-linecap="round"'+(i===8||i===17?' stroke-dasharray="2 10"':'')+'/>';}
+  for(i=0;i<N;i++){var p=pts[i],d=stats(i).done;
+    s+='<a href="#s'+(i+1)+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="16" fill="'+(d?COL[i]:"var(--surface)")+'" stroke="'+(d?"var(--ink)":COL[i])+'" stroke-width="5"/><text class="num" x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="13" style="fill:'+(d?"#fff":"var(--ink)")+'">'+(d?"✓":(i+1))+'</text><text x="'+p[0]+'" y="'+(p[1]+34)+'" text-anchor="middle" font-size="9.5">'+esc(S[i][1])+'</text></a>';}
+  $("#map").innerHTML=s+'</svg>';
+}
+function refresh(){
+  var n=0;S.forEach(function(_,si){paint(si);if(stats(si).done)n++;});
+  $("#xp").textContent=xpTotal();$("#stn").textContent=n;$("#stnTot").textContent=S.length;drawMap();
+  $("#pp").innerHTML=S.map(function(s,si){var d=stats(si).done;return '<a class="stp'+(d?" on":"")+'" href="#s'+(si+1)+'" style="--lc:'+COL[si]+'">'+esc(s[1])+(d?"<br>✓":"")+'</a>';}).join("");
+}
+S.forEach(function(_,si){buildStation(si);});
+refresh();
+
+/* ---- express ---- */
+function express(){
+  var pool=[];S.forEach(function(s,si){s[6].forEach(function(ex){if(ex[0]!=="o")pool.push([ex,si]);});});
+  var pick=shuffle(pool).slice(0,10),box=$("#exList"),c=0,a=0;box.innerHTML="";$("#exScore").textContent="0 / 10";
+  pick.forEach(function(p){var q=renderQ(p[0],null,function(ok){a++;if(ok){c++;store.set("exXp",store.get("exXp",0)+10);$("#xp").textContent=xpTotal();}
+    $("#exScore").textContent=c+" / 10"+(a===10?(c>=8?" · Excellent run!":" · Review the stations you missed."):"");});
+    q.style.setProperty("--lc",COL[p[1]]);var k=$(".kind",q);k.textContent=S[p[1]][1]+" · "+k.textContent;box.appendChild(q);});
+}
+$("#exGo").addEventListener("click",express);express();
+
+/* ---- verbs ---- */
+var V="be|was/were|been,become|became|become,begin|began|begun,break|broke|broken,bring|brought|brought,buy|bought|bought,catch|caught|caught,choose|chose|chosen,come|came|come,do|did|done,drink|drank|drunk,drive|drove|driven,eat|ate|eaten,fall|fell|fallen,feel|felt|felt,find|found|found,fly|flew|flown,forget|forgot|forgotten,get|got|got,give|gave|given,go|went|gone,grow|grew|grown,know|knew|known,leave|left|left,lose|lost|lost,make|made|made,meet|met|met,pay|paid|paid,read|read|read,ride|rode|ridden,run|ran|run,see|saw|seen,sing|sang|sung,speak|spoke|spoken,steal|stole|stolen,swim|swam|swum,take|took|taken,teach|taught|taught,think|thought|thought,wear|wore|worn,write|wrote|written".split(",");
+$("#flips").innerHTML=V.map(function(v){var p=v.split("|");return '<button type="button" class="flip" data-a="'+esc(p[0])+'" data-b="'+esc(p[1]+" · "+p[2])+'">'+esc(p[0])+'<small>tap to check</small></button>';}).join("");
+$("#flips").addEventListener("click",function(e){var b=e.target.closest(".flip");if(!b)return;var on=b.classList.toggle("on");b.innerHTML=on?esc(b.dataset.b)+"<small>"+esc(b.dataset.a)+"</small>":esc(b.dataset.a)+"<small>tap to check</small>";});
+
+/* ---- settings & reset ---- */
+var fs=store.get("fs",1),bold=store.get("bold",false);
+function ap(){document.documentElement.style.setProperty("--fs",fs);document.documentElement.classList.toggle("boldmode",!!bold);$("#boldBtn").setAttribute("aria-pressed",bold?"true":"false");}
+$("#fsUp").addEventListener("click",function(){fs=Math.min(1.4,Math.round((fs+0.1)*10)/10);store.set("fs",fs);ap();});
+$("#fsDown").addEventListener("click",function(){fs=Math.max(0.8,Math.round((fs-0.1)*10)/10);store.set("fs",fs);ap();});
+$("#boldBtn").addEventListener("click",function(){bold=!bold;store.set("bold",bold);ap();});ap();
+var ra=$("#resetAll"),raA=false;
+ra.addEventListener("click",function(){if(!raA){raA=true;ra.textContent="Tap again to erase everything";setTimeout(function(){raA=false;ra.textContent="Reset all progress";},3000);return;}raA=false;ra.textContent="Reset all progress";res={};store.set("res",res);store.set("exXp",0);S.forEach(function(_,si){fill(si);});refresh();toast("Progress reset");});
+})();
+</script>
+</body>
+</html>

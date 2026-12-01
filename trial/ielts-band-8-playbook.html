@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Band 8 Playbook · Verbalique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* IELTS edition. Layout idea: one readable column like a coach's workbook; bold display type for every framework letter; tools (timer, roulette, builders) sit inline where you practise. */
+:root{
+  --bg:#F3F5F6;
+  --surface:#FFFFFF;
+  --ink:#0C1424;
+  --muted:#4B5567;
+  --line:#D3D8E2;
+  --accent:#0E5A78;
+  --accent-ink:#FFFFFF;
+  --tint:#E3F0F5;
+  --hot:#C8203A;
+  --hot-tint:#FBE6E9;
+  --good:#0A7559;
+  --good-tint:#E1F3EC;
+  --bad:#B42F27;
+  --bad-tint:#FBE7E5;
+  --display:"Bricolage Grotesque","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;
+  --fs:1;
+  --bw:400;
+  --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0F17;--surface:#141A25;--ink:#F1F4F9;--muted:#A9B3C4;--line:#2A3242;
+    --accent:#62C6E8;--accent-ink:#0B0F17;--tint:#13303B;--hot:#FF6B7F;--hot-tint:#3A161D;
+    --good:#41C9A0;--good-tint:#10291F;--bad:#FF6F63;--bad-tint:#33171A;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0F17;--surface:#141A25;--ink:#F1F4F9;--muted:#A9B3C4;--line:#2A3242;
+  --accent:#62C6E8;--accent-ink:#0B0F17;--tint:#13303B;--hot:#FF6B7F;--hot-tint:#3A161D;
+  --good:#41C9A0;--good-tint:#10291F;--bad:#FF6F63;--bad-tint:#33171A;color-scheme:dark;
+}
+:root.boldmode{--bw:700}
+*{box-sizing:border-box}
+html{font-size:calc(18px * var(--fs));scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:var(--bw);line-height:1.62;-webkit-text-size-adjust:100%}
+strong,b{font-weight:700}
+a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:2rem}
+h3{font-size:1.38rem;margin-top:.2rem}
+h4{font-size:1.1rem}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25rem;display:grid;gap:.45rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.prog{flex:1;min-width:140px;display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--good);border-radius:99px;transition:width .4s}
+.prog span{font-weight:700;font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:6px}
+.chipbtn{border:2px solid var(--ink);background:var(--surface);border-radius:10px;padding:5px 10px;font-weight:700;font-size:.85rem;line-height:1.2}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Hero */
+.hero{padding:36px 0 18px;display:grid;gap:16px}
+.eyebrow{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+.hero h1{font-size:clamp(2.3rem,7vw,3.7rem);letter-spacing:-.02em}
+.hero .lede{font-size:1.15rem;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:10px 12px}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1}
+.stat span{font-size:.82rem;font-weight:700;color:var(--muted)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.howto{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:18px 20px;display:grid;gap:10px}
+.howto h2{font-size:1.3rem;color:var(--bg)}
+.howto ol{gap:.35rem}
+.howto a{color:var(--bg)}
+
+/* Course map */
+.map{display:grid;gap:18px;margin:26px 0}
+.map h2{font-size:1.6rem}
+.partmap{display:grid;gap:8px}
+.partmap h3{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.chips a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;line-height:1.25}
+.chips a .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-family:var(--display);font-size:.95rem}
+.chips a.done{border-color:var(--good)}
+.chips a.done .n{background:var(--good);color:var(--surface)}
+
+/* Parts and modules */
+.part{margin:44px 0 10px;padding:22px 20px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink)}
+.part .eyebrow{color:inherit;opacity:.85}
+.part h2{font-size:clamp(1.7rem,5vw,2.4rem);color:inherit}
+.part p{margin-top:6px;max-width:60ch}
+.module{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 20px;margin:18px 0;display:grid;gap:22px}
+@media (max-width:480px){.module{padding:20px 14px}}
+.mod-head{display:grid;gap:8px}
+.mod-num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num{font-family:var(--display);font-weight:800;font-size:.95rem;background:var(--ink);color:var(--surface);border-radius:8px;padding:2px 9px}
+.badge{font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;border:1.5px solid currentColor}
+.badge.src{color:var(--hot)}
+.badge.add{color:var(--accent)}
+.badge.time{color:var(--muted)}
+.mod-head h2{font-size:clamp(1.7rem,5vw,2.2rem)}
+.mod-head .lede{font-size:1.08rem;color:var(--muted);font-weight:700}
+.block{display:grid;gap:12px}
+.block>p,.block>ul,.block>ol{max-width:66ch}
+.kicker{font-weight:700;color:var(--hot);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* Framework tiles */
+.frame{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tile{border:2px solid var(--ink);background:var(--surface);border-radius:12px;padding:10px;text-align:left;display:grid;gap:4px;align-content:start}
+.tile .L{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--hot)}
+.tile .w{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.tile .d{font-size:.86rem;color:var(--muted);line-height:1.4}
+.tile[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tile[aria-pressed="true"] .d{color:var(--surface);opacity:.85}
+.hint{font-size:.85rem;color:var(--muted);font-weight:700}
+
+/* Annotated examples */
+.anatomy{display:grid;gap:10px}
+.say{background:var(--good-tint);border-left:6px solid var(--good);border-radius:10px;padding:14px 16px;font-size:1.06rem}
+.seg{transition:opacity .2s,background .2s;border-radius:4px}
+.seg sup{font-family:var(--display);font-weight:800;color:var(--good);font-size:.72rem;margin-right:3px;vertical-align:.45em}
+.anatomy.focus .seg{opacity:.28}
+.anatomy.focus .seg.on{opacity:1;background:color-mix(in srgb,var(--hot) 22%,transparent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.ex{border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.ex .tag{font-weight:800;font-family:var(--display);font-size:.9rem;letter-spacing:.04em}
+.ex.weak{background:var(--bad-tint);border:2px solid var(--bad)}
+.ex.weak .tag{color:var(--bad)}
+.ex.strong{background:var(--good-tint);border:2px solid var(--good)}
+.ex.strong .tag{color:var(--good)}
+.ex .why{font-size:.92rem}
+.callout{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:var(--surface);box-shadow:5px 5px 0 var(--ink)}
+.callout .kicker{color:var(--accent)}
+.callout p{font-weight:700;font-size:1.08rem;margin-top:4px}
+
+/* Tables */
+.tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:700;font-family:var(--display)}
+tr:last-child td{border-bottom:0}
+td .q{font-style:italic}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;background:var(--surface)}
+.card h4{font-size:1.08rem}
+.card .steps{font-family:var(--display);font-weight:800;color:var(--hot);font-size:.95rem}
+.card .use{font-size:.88rem;color:var(--muted);font-weight:700}
+
+/* Quiz */
+.quiz{border:2px dashed var(--accent);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.quiz .q{font-weight:700;font-size:1.05rem}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-weight:700}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-tint)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.quiz .why{display:none;border-left:5px solid var(--accent);padding:6px 12px;background:var(--tint);border-radius:6px}
+.quiz.answered .why{display:block}
+
+/* Exercises */
+.exercise{background:var(--hot-tint);border-radius:12px;padding:16px;display:grid;gap:10px}
+.exercise h4{color:var(--hot)}
+.exercise .prompt{font-weight:700}
+textarea,input[type=text],input[type=search]{width:100%;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;line-height:1.5}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--accent);outline:none}
+details{border:2px solid var(--ink);border-radius:10px;background:var(--surface)}
+details summary{cursor:pointer;padding:10px 12px;font-weight:700;list-style:none}
+details summary::before{content:"+ ";font-family:var(--display);color:var(--hot)}
+details[open] summary::before{content:"− "}
+details .ans{padding:0 14px 14px;display:grid;gap:8px}
+
+/* Builder */
+.builder{border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:12px;background:var(--surface)}
+.builder h4{font-size:1.2rem}
+.bfield{display:grid;gap:4px}
+.bfield label{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.bfield label .L{font-family:var(--display);font-weight:800;color:var(--hot);font-size:1.25rem}
+.bfield .h{font-size:.85rem;color:var(--muted)}
+.bfield textarea{min-height:64px}
+.preview{background:var(--tint);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:1.05rem;min-height:48px}
+.preview:empty::before{content:"Your script appears here as you type.";color:var(--muted)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:.9rem}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:10px;padding:8px 14px;font-weight:700}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:var(--surface)}
+
+/* Checklists */
+.check{display:grid;gap:6px;list-style:none;padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--good);flex:none}
+.check input:checked+span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+
+/* Videos */
+.vids{display:grid;gap:10px}
+.vid{display:grid;grid-template-columns:auto 1fr;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.vid .play{width:44px;height:44px;border-radius:12px;background:var(--bad);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+.vid .play.read{background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.66rem;font-family:var(--display)}
+.vid .play.read::after{content:none}
+.vid .ttl{font-weight:700;font-size:1.02rem;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.vid .by{font-size:.85rem;color:var(--muted);font-weight:700}
+.vid .look{font-size:.92rem}
+.vid label{font-size:.85rem;font-weight:700;display:flex;gap:6px;align-items:center}
+.vid input{accent-color:var(--good);width:18px;height:18px}
+
+.done-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:2px solid var(--line);padding-top:16px}
+.done-btn{border:2px solid var(--good);background:var(--surface);color:var(--good);border-radius:12px;padding:10px 16px;font-weight:800;font-family:var(--display);font-size:1rem}
+.done-btn[aria-pressed="true"]{background:var(--good);color:var(--surface)}
+.tonext{font-weight:700}
+
+/* Gym */
+.gym{display:grid;gap:16px}
+.roulette{border:3px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:12px;background:var(--surface)}
+.spin-out{display:grid;gap:8px}
+.spin-out .p{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.2}
+.spin-out .s{font-weight:700;color:var(--hot)}
+.rubric{display:grid;gap:10px}
+.rrow{display:grid;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.rrow .rl{font-weight:700}
+.rrow .rd{font-size:.86rem;color:var(--muted)}
+.scale{display:flex;gap:6px}
+.scale button{width:42px;height:38px;border-radius:9px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-family:var(--display)}
+.scale button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.total{font-family:var(--display);font-weight:800;font-size:1.4rem}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.plan label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);font-size:.95rem}
+.plan label b{font-family:var(--display);color:var(--accent);min-width:2.4em}
+.plan input{accent-color:var(--good);width:18px;height:18px;margin-top:3px;flex:none}
+.week{grid-column:1/-1;font-family:var(--display);font-weight:800;margin-top:6px}
+
+/* Phrase bank */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-weight:700;font-size:.85rem}
+.filters button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.phrases{list-style:none;padding:0;display:grid;gap:6px}
+.phrases li{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.phrases li small{color:var(--muted);font-weight:700;white-space:nowrap;font-size:.75rem}
+
+/* Timer */
+.timer{position:fixed;right:14px;bottom:14px;z-index:40;width:min(340px,calc(100vw - 28px));background:var(--surface);border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:6px 6px 0 var(--ink);display:none;gap:10px}
+.timer.open{display:grid}
+.timer .t{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.timer.over .t{color:var(--bad)}
+.timer .presets,.timer .ctrl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.timer .presets button{border:2px solid var(--line);background:var(--surface);border-radius:9px;padding:4px 10px;font-weight:700}
+.timer .lbl{text-align:center;font-weight:700;font-size:.9rem;color:var(--muted)}
+.timer .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:1.4rem;font-weight:800}
+
+footer{margin:40px 0 80px;color:var(--muted);font-size:.9rem;display:grid;gap:8px}
+.src-list{font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.show{opacity:1}
+
+/* IELTS additions */
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:520px){.calc{grid-template-columns:repeat(2,1fr)}}
+.calc label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+select{width:100%;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 10px;font-weight:700}
+.result{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1}
+.resultbox{border:3px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:6px;background:var(--surface)}
+.pad textarea{min-height:260px;font-size:1rem}
+.passage{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.passage p{max-width:68ch}
+.passage .pl{font-family:var(--display);font-weight:800;color:var(--hot);margin-right:6px}
+.drill{border:3px solid var(--ink);border-radius:16px;padding:16px;display:grid;gap:10px;background:var(--surface)}
+.ok{color:var(--good);font-weight:800}.no{color:var(--bad);font-weight:800}
+.cue{border:2px dashed var(--ink);border-radius:12px;padding:14px;background:var(--surface);display:grid;gap:6px}
+.cue .ct{font-family:var(--display);font-weight:800;font-size:1.25rem}
+.essay{background:var(--surface);border-left:6px solid var(--accent);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.essay p{max-width:70ch}
+.note{font-size:.88rem;color:var(--muted)}
+mark{background:color-mix(in srgb,var(--hot) 20%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+</style>
+</head>
+<body><div id="pv-bar" style="background:#10213f;color:#fff;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between">
+<span>🔓 <b style="color:#F7931E">FREE PREVIEW</b> · IELTS Band 8 Playbook · 3 of 18 modules</span>
+<a href="../index.html?buy=ielts-band-8-playbook#pricing" style="background:#F7931E;color:#10213f;text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800">Unlock all 18 for ₦2,800 →</a></div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Verbalique · IELTS 8+</a>
+    <div class="prog" aria-label="Course progress"><div class="bar"><i id="barFill"></i></div><span id="progText">0 of 18 done</span></div>
+    <div class="tools">
+      <button class="chipbtn" id="fsDown" aria-label="Smaller text">A−</button>
+      <button class="chipbtn" id="fsUp" aria-label="Larger text">A+</button>
+      <button class="chipbtn" id="boldBtn" aria-pressed="false">Bold</button>
+      <button class="chipbtn" data-open-timer="60">Timer</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+<section class="hero">
+  <div class="eyebrow">Self-study course · IELTS Academic · updated for the 2026 computer-delivered test</div>
+  <h1>The IELTS Band 8 Playbook</h1>
+  <p class="lede">Everything you need to aim for an overall 8.0: how the test works and is scored, a strategy for every question type, model answers, band-8 language, timed practice tools and a week-by-week plan. Work through it in order, or jump to the skill that is holding your score down.</p>
+  <div class="stats">
+    <div class="stat"><b>18</b><span>modules</span></div>
+    <div class="stat"><b>4</b><span>skills, every question type</span></div>
+    <div class="stat"><b>9</b><span>practice tools built in</span></div>
+    <div class="stat"><b>130+</b><span>questions, prompts &amp; drills</span></div>
+  </div>
+  <div class="callout"><div class="kicker">An honest promise</div><p>No course can guarantee a band. What this one does is show you exactly what band 8 requires in each skill and give you a way to practise toward it. Most people who reach 8.0 do it with official practice tests, timed conditions and feedback on their writing and speaking. This playbook organises all three.</p></div>
+  <div class="howto">
+    <h2>How to use this course</h2>
+    <ol>
+      <li><b>Take a diagnostic test first.</b> Module 2 shows you how. Enter your results in the <a href="#calc">band calculator</a>.</li>
+      <li><b>Start with your weakest skill.</b> Each part covers one skill: Listening, Reading, Writing or Speaking.</li>
+      <li><b>Practise with the built-in tools:</b> listening dictation, a timed writing pad with a word counter, a cue-card generator with prep and speaking timers, and a vocabulary bank.</li>
+      <li><b>Follow the 8-week plan</b> in the <a href="#plan">Practice Hub</a> and tick off each day.</li>
+      <li><b>Tap "Mark module complete"</b> at the end of each module. Progress, notes and ticks are saved in this browser.</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="map" aria-label="Course map">
+  <h2>Course map</h2>
+  <div class="partmap"><h3>Part 1 · Foundations</h3><div class="chips">
+    <a href="#m1" data-mod="m1"><span class="n">1</span>How IELTS works and is scored</a>
+    <a href="#m2" data-mod="m2"><span class="n">2</span>Your band 8 strategy</a>
+  </div></div>
+  <div class="partmap"><h3>Part 2 · Listening</h3><div class="chips">
+    <a href="#m3" data-mod="m3"><span class="n">3</span>Listening format and question types</a>
+    <a href="#m4" data-mod="m4"><span class="n">4</span>Listening strategies for 35+</a>
+  </div></div>
+  <div class="partmap"><h3>Part 3 · Reading</h3><div class="chips">
+    <a href="#m5" data-mod="m5"><span class="n">5</span>Reading format and question types</a>
+    <a href="#m6" data-mod="m6"><span class="n">6</span>Reading strategies and a practice passage</a>
+  </div></div>
+  <div class="partmap"><h3>Part 4 · Writing</h3><div class="chips">
+    <a href="#m7" data-mod="m7"><span class="n">7</span>How Writing is marked</a>
+    <a href="#m8" data-mod="m8"><span class="n">8</span>Academic Task 1: charts, maps, processes</a>
+    <a href="#m9" data-mod="m9"><span class="n">9</span>Academic Task 1 workshop: processes, maps, mixed charts</a>
+    <a href="#m10" data-mod="m10"><span class="n">10</span>Task 2 essays</a>
+    <a href="#m11" data-mod="m11"><span class="n">11</span>Band 8 vocabulary and grammar</a>
+    <a href="#m12" data-mod="m12"><span class="n">12</span>Writing practice lab</a>
+  </div></div>
+  <div class="partmap"><h3>Part 5 · Speaking</h3><div class="chips">
+    <a href="#m13" data-mod="m13"><span class="n">13</span>Speaking format and marking</a>
+    <a href="#m14" data-mod="m14"><span class="n">14</span>Part 1: the interview</a>
+    <a href="#m15" data-mod="m15"><span class="n">15</span>Part 2: the long turn</a>
+    <a href="#m16" data-mod="m16"><span class="n">16</span>Part 3: the discussion</a>
+    <a href="#m17" data-mod="m17"><span class="n">17</span>Fluency, pronunciation, natural language</a>
+  </div></div>
+  <div class="partmap"><h3>Part 6 · Test day and tools</h3><div class="chips">
+    <a href="#m18" data-mod="m18"><span class="n">18</span>Test day and after</a>
+    <a href="#calc"><span class="n">B</span>Band calculator</a>
+    <a href="#plan"><span class="n">P</span>8-week plan</a>
+    <a href="#vocab"><span class="n">V</span>Vocabulary bank</a>
+    <a href="#cheats"><span class="n">C</span>Cheat sheet</a>
+    <a href="#library"><span class="n">R</span>Resources and videos</a>
+  </div></div>
+</nav>
+
+<div class="part" id="part1"><div class="eyebrow">Part 1</div><h2>Foundations</h2><p>Know exactly what the test contains, how every point is scored, and what "band 8" means in each skill before you start practising.</p></div>
+
+<section class="module" id="m1">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Module 1</span><span class="badge time">25 min</span></div>
+    <h2>How IELTS works and is scored</h2>
+    <p class="lede">Four skills, one score from 0 to 9 for each, and an overall band that is the average of the four.</p>
+  </div>
+
+  <div class="block">
+    <h3>The test at a glance</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Skill</th><th>Time</th><th>What you do</th><th>In the Academic test</th></tr></thead>
+      <tbody>
+        <tr><td><b>Listening</b></td><td>About 30 min</td><td>4 recordings, 40 questions. Each recording is played once.</td><td>Four recordings; the last is an academic lecture</td></tr>
+        <tr><td><b>Reading</b></td><td>60 min</td><td>3 sections, 40 questions. No extra transfer time.</td><td>Three long texts from books, journals and magazines</td></tr>
+        <tr><td><b>Writing</b></td><td>60 min</td><td>Task 1 (at least 150 words) and Task 2 (at least 250 words)</td><td>Task 1: describe a chart, table, map or process. Task 2: an essay, worth twice as much.</td></tr>
+        <tr><td><b>Speaking</b></td><td>11–14 min</td><td>A face-to-face interview with an examiner, in 3 parts</td><td>Everyday topics first, then abstract discussion</td></tr>
+      </tbody>
+    </table></div>
+    <p>Listening, Reading and Writing are taken in one sitting with no breaks. Speaking may be on the same day or within about a week before or after.</p>
+  </div>
+
+  <div class="block">
+    <h3>What changed in 2026</h3>
+    <ul>
+      <li><b>IELTS is now computer-delivered.</b> The IELTS partners stopped offering the paper-based test from mid-2026, with exact dates varying by country. Some centres offer "IELTS on Computer with Writing on Paper" if you prefer to handwrite your essays.</li>
+      <li><b>Listening on computer:</b> you type answers while you listen, and you get about 2 minutes at the end to check (the old 10-minute paper transfer time no longer applies).</li>
+      <li><b>Speaking is still face to face</b> with a human examiner.</li>
+      <li><b>One Skill Retake:</b> on the computer test you can usually retake a single skill within 60 days instead of the whole test. It isn't offered everywhere (for example, not currently in the USA), and not every organisation accepts it, so check first.</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>How Listening and Reading are scored</h3>
+    <p>Each correct answer earns one mark. There is no penalty for a wrong answer, so <b>never leave a blank</b>. Your raw score out of 40 is converted to a band. The table below shows typical conversions; exact cut-offs vary slightly from one test version to another.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Band</th><th>Listening</th><th>Academic Reading</th></tr></thead>
+      <tbody>
+        <tr><td><b>9</b></td><td>39–40</td><td>39–40</td></tr>
+        <tr><td><b>8.5</b></td><td>37–38</td><td>37–38</td></tr>
+        <tr><td><b>8</b></td><td>35–36</td><td>35–36</td></tr>
+        <tr><td><b>7.5</b></td><td>32–34</td><td>33–34</td></tr>
+        <tr><td><b>7</b></td><td>30–31</td><td>30–32</td></tr>
+        <tr><td><b>6.5</b></td><td>26–29</td><td>27–29</td></tr>
+        <tr><td><b>6</b></td><td>23–25</td><td>23–26</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><div class="kicker">The band 8 target</div><p>In Listening and Academic Reading, band 8 means about 35 correct out of 40: you can afford roughly five mistakes.</p></div>
+  </div>
+
+  <div class="block">
+    <h3>How Writing and Speaking are scored</h3>
+    <p>Examiners use public band descriptors with four equally weighted criteria. The Writing descriptors were updated in May 2023.</p>
+    <div class="cards">
+      <div class="card"><div class="steps">Writing</div><ul><li><b>Task Achievement</b> (Task 1) / <b>Task Response</b> (Task 2)</li><li><b>Coherence and Cohesion</b></li><li><b>Lexical Resource</b> (vocabulary)</li><li><b>Grammatical Range and Accuracy</b></li></ul><p class="note">Task 2 counts for more of your Writing band than Task 1.</p></div>
+      <div class="card"><div class="steps">Speaking</div><ul><li><b>Fluency and Coherence</b></li><li><b>Lexical Resource</b></li><li><b>Grammatical Range and Accuracy</b></li><li><b>Pronunciation</b></li></ul><p class="note">Each criterion is 25% of your Speaking band. One weak criterion pulls the whole band down.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>How the overall band is calculated</h3>
+    <p>Add your four band scores and divide by four. Then round:</p>
+    <ul>
+      <li>An average ending in <b>.25</b> rounds <b>up</b> to the next half band (6.25 → 6.5).</li>
+      <li>An average ending in <b>.75</b> rounds <b>up</b> to the next whole band (7.75 → 8.0).</li>
+      <li>Anything below those points rounds down (6.125 → 6.0).</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Average</th><th>Overall</th></tr></thead>
+      <tbody>
+        <tr><td>8.5</td><td>8.5</td><td>7.0</td><td>7.0</td><td>7.75</td><td><b>8.0</b></td></tr>
+        <tr><td>9.0</td><td>8.5</td><td>7.0</td><td>7.5</td><td>8.0</td><td><b>8.0</b></td></tr>
+        <tr><td>8.0</td><td>8.0</td><td>7.0</td><td>7.5</td><td>7.625</td><td><b>7.5</b></td></tr>
+        <tr><td>8.5</td><td>8.0</td><td>7.5</td><td>7.0</td><td>7.75</td><td><b>8.0</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><div class="kicker">The key insight</div><p>You don't need 8 in every skill. Most candidates reach 8.0 overall with very high Listening and Reading (8.5 or 9) and solid Writing and Speaking (7 to 7.5). Listening and Reading are the most "trainable" skills, so they are where you bank your points.</p></div>
+    <p>Try your own combinations in the <a href="#calc">band calculator</a>.</p>
+  </div>
+
+  <div class="quiz">
+    <p class="q">Your scores are L 8.0, R 8.5, W 7.0, S 7.5. What is your overall band?</p>
+    <div class="opts"><button class="opt">7.5</button><button class="opt" data-c>8.0</button><button class="opt">8.5</button></div>
+    <p class="why">31 ÷ 4 = 7.75, which rounds up to 8.0.</p>
+  </div>
+  <div class="quiz">
+    <p class="q">You are unsure of a Listening answer. What should you do?</p>
+    <div class="opts"><button class="opt">Leave it blank to avoid losing marks</button><button class="opt" data-c>Write your best guess; there is no penalty for wrong answers</button><button class="opt">Write two possible answers separated by "/"</button></div>
+    <p class="why">Wrong answers cost nothing. Two answers in one space are marked wrong.</p>
+  </div>
+  <div class="quiz">
+    <p class="q">About how many correct answers out of 40 do you need for band 8 in Academic Reading?</p>
+    <div class="opts"><button class="opt">30</button><button class="opt" data-c>35</button><button class="opt">39</button></div>
+    <p class="why">Typically 35 to 36 correct gives band 8 in Academic Reading and in Listening.</p>
+  </div>
+
+  <div class="block"><h3>Official sources and videos</h3><div class="vids" data-vids="format,descriptors,official"></div></div>
+  <div class="block"><h3>Module 1 checklist</h3><ul class="check">
+    <li><label><input type="checkbox" id="ck-m1-1" data-save><span>I have booked or plan to book IELTS Academic, and I know the overall and per-skill scores my university, employer or visa requires.</span></label></li>
+    <li><label><input type="checkbox" id="ck-m1-2" data-save><span>I can calculate an overall band with the rounding rules.</span></label></li>
+    <li><label><input type="checkbox" id="ck-m1-3" data-save><span>I checked whether my target organisation accepts One Skill Retake.</span></label></li>
+  </ul></div>
+  <div class="done-row"><button class="done-btn" data-mod="m1" aria-pressed="false">Mark module complete</button><a class="tonext" href="#m2">Next: Your band 8 strategy →</a></div>
+</section>
+
+<section class="module" id="m2"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 2: Your band 8 strategy is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part2"><div class="eyebrow">Part 2</div><h2>Listening</h2><p>Band 8 needs about 35 correct out of 40. Most lost marks at this level come from spelling, plurals, word limits and distractors, all of which you can train.</p></div>
+
+<section class="module" id="m3"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 3: Listening format and question types is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m4"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 4: Listening strategies for 35+ is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part3"><div class="eyebrow">Part 3</div><h2>Reading</h2><p>60 minutes, 3 sections, 40 questions, no extra time to transfer answers. Band 8 is a time-management and precision game.</p></div>
+
+<section class="module" id="m5"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 5: Reading format and question types is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m6"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 6: Reading strategies and a practice passage is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part4"><div class="eyebrow">Part 4</div><h2>Writing</h2><p>Usually the hardest skill to push above 7. Band 8 writing is clear, fully developed, precise and almost error-free, and it's written in 60 minutes.</p></div>
+
+<section class="module" id="m7"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 7: How Writing is marked is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m8"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 8: Academic Task 1: charts, maps and processes is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m9"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 9: Academic Task 1 workshop: processes, maps and mixed charts is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m10">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Module 10</span><span class="badge time">60 min</span></div>
+    <h2>Task 2 essays</h2>
+    <p class="lede">At least 250 words, about 40 minutes, a clear position, fully developed ideas.</p>
+  </div>
+
+  <div class="block">
+    <h3>The five essay types</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Type</th><th>Question wording</th><th>Plan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Opinion</b></td><td class="q">To what extent do you agree or disagree?</td><td>Clear position in the introduction; 2 body paragraphs supporting it (or one conceding the other side); restate in conclusion.</td></tr>
+        <tr><td><b>Discussion + opinion</b></td><td class="q">Discuss both views and give your opinion.</td><td>Body 1: view A. Body 2: view B (yours). Give your opinion in the introduction and conclusion.</td></tr>
+        <tr><td><b>Advantages / disadvantages</b></td><td class="q">Do the advantages outweigh the disadvantages?</td><td>Body 1: the weaker side. Body 2: the stronger side. Say which outweighs, clearly.</td></tr>
+        <tr><td><b>Problem / solution (causes / effects)</b></td><td class="q">What are the causes? What can be done?</td><td>Body 1: 2 causes or problems, explained. Body 2: matching solutions.</td></tr>
+        <tr><td><b>Two-part (direct) questions</b></td><td class="q">Why is this happening? Is it positive or negative?</td><td>One body paragraph per question; answer each directly.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>Analyse the question (2 minutes)</h3>
+    <ol>
+      <li><b>Topic:</b> the general area (education).</li>
+      <li><b>Issue:</b> the specific point (whether university should be free).</li>
+      <li><b>Instruction:</b> what you must do (discuss both views AND give your opinion).</li>
+      <li><b>Every part:</b> missing any part of the instruction caps Task Response.</li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h3>The 40-minute plan</h3>
+    <div class="frame">
+      <div class="tile"><span class="L">5</span><span class="w">Plan</span><span class="d">Analyse, decide your position, and note two developed ideas with examples.</span></div>
+      <div class="tile"><span class="L">30</span><span class="w">Write</span><span class="d">Intro about 50 words; two body paragraphs of 90–110; conclusion about 40.</span></div>
+      <div class="tile"><span class="L">5</span><span class="w">Check</span><span class="d">Articles, plurals, agreement, spelling, punctuation.</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>The band 8 body paragraph</h3>
+    <ol>
+      <li><b>Topic sentence:</b> the paragraph's main idea, linked to your position.</li>
+      <li><b>Explanation:</b> why or how; take the idea one or two steps further.</li>
+      <li><b>Example or evidence:</b> specific and realistic (a hypothetical or general example is fine; invented statistics are not needed).</li>
+      <li><b>Link back:</b> how this supports your position.</li>
+    </ol>
+    <p>Band 7 essays often stop after step 1 or 2. Band 8 essays extend every idea.</p>
+  </div>
+
+  <div class="block anatomy">
+    <h3>Model essay</h3>
+    <p class="hint">Question: Some people believe that university education should be free for all students. Others think students should pay for their own studies. Discuss both views and give your own opinion. Tap a part to highlight it.</p>
+    <div class="frame">
+      <button class="tile" data-k="I" aria-pressed="false"><span class="L">1</span><span class="w">Introduction</span><span class="d">Paraphrase + position</span></button>
+      <button class="tile" data-k="B1" aria-pressed="false"><span class="L">2</span><span class="w">Body 1</span><span class="d">The other view, developed</span></button>
+      <button class="tile" data-k="B2" aria-pressed="false"><span class="L">3</span><span class="w">Body 2</span><span class="d">Your view, developed</span></button>
+      <button class="tile" data-k="C" aria-pressed="false"><span class="L">4</span><span class="w">Conclusion</span><span class="d">Restate position</span></button>
+    </div>
+    <div class="essay">
+      <p><span class="seg" data-k="I"><sup>1</sup>Whether higher education should be funded by the state or by students themselves is a long-standing debate. While there are reasonable arguments for asking students to contribute, I believe that university should be free, at least for those who could not otherwise afford it.</span></p>
+      <p><span class="seg" data-k="B1"><sup>2</sup>Those who favour tuition fees argue that graduates are the main beneficiaries of their degrees and should therefore bear the cost. University graduates typically earn considerably more over their lifetimes than non-graduates, so it seems unfair for taxpayers who never attended university to subsidise them. Fees may also encourage students to choose their courses more carefully and take their studies seriously, since they have a financial stake in completing them. Moreover, governments with limited budgets may reasonably prefer to spend public money on primary schools or healthcare, which benefit everyone.</span></p>
+      <p><span class="seg" data-k="B2"><sup>3</sup>However, I find the case for free education more convincing, mainly because fees deter talented students from poorer families. A bright school leaver whose parents are farmers or factory workers may decide that a large debt is too great a risk, regardless of her ability. When this happens on a large scale, society loses doctors, engineers and teachers it badly needs, and inequality is passed from one generation to the next. Furthermore, the benefits of a degree are not purely private: a well-educated workforce attracts investment and raises tax revenue, which in turn funds public services. Free tuition, in this sense, is an investment rather than a subsidy.</span></p>
+      <p><span class="seg" data-k="C"><sup>4</sup>In conclusion, although graduates gain personally from their education, the wider social and economic returns justify public funding. Making university free, or at least free for low-income students, is the fairest way to ensure that ability rather than wealth determines who studies.</span></p>
+      <p class="note">About 330 words. Model written for this course to illustrate band 8 features (full development, clear position, natural cohesion, precise vocabulary). It is not an officially marked script.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Introductions and conclusions that work</h3>
+    <ul>
+      <li><b>Introduction (2 sentences):</b> paraphrase the question, then state your position or what the essay will do. No dictionary definitions, no "Nowadays, in this modern world".</li>
+      <li><b>Conclusion (1–2 sentences):</b> summarise your position and main reasons. No new ideas.</li>
+      <li><b>Consistency:</b> your position in the introduction, body and conclusion must match. A position that changes halfway lowers Task Response.</li>
+    </ul>
+  </div>
+
+  <div class="builder" data-builder="task2"></div>
+
+  <div class="exercise">
+    <h4>Exercise 10.1 · Identify the type and plan</h4>
+    <p class="prompt">For each question, name the essay type and write a one-line plan.</p>
+    <ol>
+      <li>Many people now work from home. Do the advantages of this outweigh the disadvantages?</li>
+      <li>In many cities, traffic congestion is getting worse. What are the causes, and what measures could be taken?</li>
+      <li>Some say that governments should spend money on public transport rather than roads. To what extent do you agree?</li>
+      <li>More people are choosing to live alone. Why is this? Is it a positive or negative development?</li>
+    </ol>
+    <textarea id="tx-m10-types" data-save></textarea>
+    <details><summary>Show answers</summary><div class="ans"><p>1 Advantages/disadvantages: state which outweighs. 2 Problem/solution: two causes, two matching measures. 3 Opinion: clear extent of agreement. 4 Two-part question: answer "why" in body 1, "positive or negative" in body 2, with a clear judgement.</p></div></details>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 10.2 · Extend the idea</h4>
+    <p class="prompt">Band 7 sentence: "Working from home saves time." Extend it into a full band 8 body paragraph (explanation, example, link).</p>
+    <textarea id="tx-m10-extend" data-save></textarea>
+    <details><summary>Show a model</summary><div class="ans"><p>"The most obvious benefit of remote work is the time it saves. In large cities, a daily commute of one or two hours is common, and this time is largely unproductive and often stressful. An employee who no longer travels to an office can use those hours to start work earlier, exercise or spend time with family, which may improve both productivity and well-being. For many workers, therefore, eliminating the commute alone is a strong reason to prefer working from home."</p></div></details>
+  </div>
+
+  <div class="quiz">
+    <p class="q">"Discuss both views and give your opinion." Where should your opinion appear?</p>
+    <div class="opts"><button class="opt">Only in the conclusion</button><button class="opt" data-c>In the introduction and the conclusion, and clearly in the body</button><button class="opt">Nowhere; discussion essays are neutral</button></div>
+    <p class="why">The question asks for your opinion, so state it early and keep it consistent to the end.</p>
+  </div>
+
+  <div class="block"><h3>Watch</h3><div class="vids" data-vids="advantage,simon,liz"></div></div>
+  <div class="block"><h3>Module 10 checklist</h3><ul class="check">
+    <li><label><input type="checkbox" id="ck-m10-1" data-save><span>I can identify all five essay types instantly.</span></label></li>
+    <li><label><input type="checkbox" id="ck-m10-2" data-save><span>I wrote one essay of each type in 40 minutes.</span></label></li>
+    <li><label><input type="checkbox" id="ck-m10-3" data-save><span>I had at least two essays marked by someone qualified.</span></label></li>
+  </ul></div>
+  <div class="done-row"><button class="done-btn" data-mod="m10" aria-pressed="false">Mark module complete</button><a class="tonext" href="#m11">Next: Band 8 language →</a></div>
+</section>
+
+<section class="module" id="m11"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 11: Band 8 vocabulary and grammar is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m12"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 12: Writing practice lab is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part5"><div class="eyebrow">Part 5</div><h2>Speaking</h2><p>An 11 to 14 minute conversation with an examiner. Band 8 sounds natural, flexible and easy to follow, never memorised.</p></div>
+
+<section class="module" id="m13"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 13: Speaking format and marking is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m14"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 14: Part 1: the interview is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m15">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Module 15</span><span class="badge time">45 min</span></div>
+    <h2>Part 2: the long turn</h2>
+    <p class="lede">One minute to plan, up to two minutes to speak. The examiner will stop you at two minutes, which is a good sign.</p>
+  </div>
+
+  <div class="block">
+    <h3>Using the one-minute preparation</h3>
+    <ol>
+      <li>Decide your subject in the first 10 seconds. Choose something you can describe with real detail, even if it isn't the most impressive.</li>
+      <li>Write 3 to 5 keywords next to each bullet point. Never full sentences.</li>
+      <li>Add one story moment and one feeling. That's what makes the talk come alive.</li>
+      <li>Plan to answer the last bullet (usually "explain why…") in the most depth.</li>
+    </ol>
+  </div>
+
+  <div class="block anatomy">
+    <h3>A structure for two full minutes</h3>
+    <div class="frame">
+      <button class="tile" data-k="O" aria-pressed="false"><span class="L">1</span><span class="w">Open</span><span class="d">Say what you'll talk about.</span></button>
+      <button class="tile" data-k="S" aria-pressed="false"><span class="L">2</span><span class="w">Set the scene</span><span class="d">When, where, who.</span></button>
+      <button class="tile" data-k="D" aria-pressed="false"><span class="L">3</span><span class="w">Describe</span><span class="d">The bullets, with details and a story.</span></button>
+      <button class="tile" data-k="F" aria-pressed="false"><span class="L">4</span><span class="w">Feelings and why</span><span class="d">The last bullet, in depth.</span></button>
+    </div>
+    <div class="cue">
+      <div class="kicker">Task card</div>
+      <div class="ct">Describe a person who has helped you in your studies or work.</div>
+      <p>You should say: who this person is · how you know them · what they did to help you · and explain why their help was important to you.</p>
+    </div>
+    <div class="essay">
+      <p><span class="seg" data-k="O"><sup>1</sup>I'd like to talk about a senior colleague who was a kind of informal mentor to me when I started my first job.</span></p>
+      <p><span class="seg" data-k="S"><sup>2</sup>Her name is Funmi, and she'd been working in the department for about fifteen years when I joined. We met on my very first morning, when I was standing in the corridor looking completely lost, and she simply walked up and asked if I needed a hand.</span></p>
+      <p><span class="seg" data-k="D"><sup>3</sup>What she did for me was quite practical at first. She showed me how things actually worked: which forms mattered, who to call when something went wrong, and how to prioritise when everything seemed urgent. But the thing I remember most is that she let me make decisions myself. There was one night, a few months in, when I had a really difficult case, and instead of taking over, she stood beside me, asked me questions, and let me work it out. I got it right, and I don't think I've ever felt so relieved.</span></p>
+      <p><span class="seg" data-k="F"><sup>4</sup>Her help was important because it gave me confidence at the stage when I had the least of it. A lot of people can teach you facts, but she taught me how to think under pressure, which is something no textbook covers. Even now, when I'm guiding someone junior, I find myself copying her approach: stepping back, asking questions and trusting them a little more than they trust themselves.</span></p>
+      <p class="note">About 290 words, roughly two minutes at a natural pace. Model written for this course.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>If you run out of things to say</h3>
+    <ul>
+      <li>Go back to a bullet and add a specific example: "Actually, one thing I should mention is…"</li>
+      <li>Describe a sensory detail: what it looked or sounded like.</li>
+      <li>Compare: "It was completely different from…"</li>
+      <li>Talk about the future: "I'd love to… again someday."</li>
+    </ul>
+  </div>
+
+  <div class="drill" id="cue">
+    <h3>Cue-card generator</h3>
+    <p>Get a random task card, make notes during the 1-minute preparation timer, then speak for 2 minutes. Record yourself.</p>
+    <div class="cue">
+      <div class="kicker">Your task card</div>
+      <div class="ct" id="cueTitle"></div>
+      <p id="cueBullets"></p>
+    </div>
+    <div class="meta">
+      <button class="btn" type="button" id="cueNew">New card</button>
+      <button class="btn ghost" type="button" data-open-timer="60">1-minute preparation</button>
+      <button class="btn good" type="button" data-open-timer="120">2-minute talk</button>
+    </div>
+    <label for="tx-cue-notes" class="kicker">Your notes (keywords only)</label>
+    <textarea id="tx-cue-notes" data-save placeholder="who: ... how: ... what: ... why: ..."></textarea>
+  </div>
+
+  <div class="quiz">
+    <p class="q">What should you write during the one-minute preparation?</p>
+    <div class="opts"><button class="opt">A full script to read</button><button class="opt" data-c>A few keywords for each bullet, plus a story moment</button><button class="opt">Nothing; notes waste time</button></div>
+    <p class="why">Keywords keep you on track without making you read. A script ruins fluency and you won't finish writing it in a minute anyway.</p>
+  </div>
+
+  <div class="block"><h3>Watch</h3><div class="vids" data-vids="keith,liz"></div></div>
+  <div class="block"><h3>Module 15 checklist</h3><ul class="check">
+    <li><label><input type="checkbox" id="ck-m15-1" data-save><span>I can speak for 1 minute 45 seconds or more on any card.</span></label></li>
+    <li><label><input type="checkbox" id="ck-m15-2" data-save><span>I practised 20 different cue cards with timers.</span></label></li>
+  </ul></div>
+  <div class="done-row"><button class="done-btn" data-mod="m15" aria-pressed="false">Mark module complete</button><a class="tonext" href="#m16">Next: Part 3 →</a></div>
+</section>
+
+<section class="module" id="m16"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 16: Part 3: the discussion is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="m17"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 17: Fluency, pronunciation and natural language is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part6"><div class="eyebrow">Part 6</div><h2>Test day and tools</h2><p>The day itself, then the practice tools you'll use every week.</p></div>
+
+<section class="module" id="m18"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Module 18: Test day and after is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="calc">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Tool</span></div>
+    <h2>Band calculator</h2>
+    <p class="lede">Work out your overall band, convert raw scores, and see exactly what you still need for 8.0.</p>
+  </div>
+
+  <div class="block">
+    <h3>Overall band</h3>
+    <div class="calc" id="calcIn"></div>
+    <div class="resultbox"><span class="kicker">Overall band</span><span class="result" id="calcOut">–</span><span id="calcWhy" class="hint"></span></div>
+  </div>
+
+  <div class="block">
+    <h3>What do I need for my target?</h3>
+    <div class="calc" style="grid-template-columns:repeat(2,1fr)">
+      <label for="tgt">Target overall<select id="tgt"><option>6.5</option><option>7.0</option><option>7.5</option><option selected>8.0</option><option>8.5</option><option>9.0</option></select></label>
+      <label for="tgtSkill">Skill still to improve<select id="tgtSkill"><option value="W">Writing</option><option value="S">Speaking</option><option value="L">Listening</option><option value="R">Reading</option></select></label>
+    </div>
+    <p id="tgtOut" class="total" style="font-size:1.1rem"></p>
+    <p class="note">Uses the other three scores entered above.</p>
+  </div>
+
+  <div class="block">
+    <h3>Raw score converter</h3>
+    <div class="calc" style="grid-template-columns:repeat(2,1fr)">
+      <label for="rawType">Section<select id="rawType"><option value="L">Listening</option><option value="AR">Academic Reading</option></select></label>
+      <label for="rawN">Correct answers (0–40)<select id="rawN"></select></label>
+    </div>
+    <div class="resultbox"><span class="kicker">Approximate band</span><span class="result" id="rawOut">–</span><span class="hint">Typical conversion. Exact cut-offs vary slightly between test versions.</span></div>
+  </div>
+</section>
+
+<section class="module" id="plan"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Your 8-week plan to band 8 is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="vocab"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Vocabulary bank is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="cheats"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Band 8 cheat sheet is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section class="module" id="library"><p style="margin:0;font-weight:700;color:var(--muted)">🔒 Resources and videos is in the full course. <a href="../index.html?buy=ielts-band-8-playbook#pricing">Unlock it →</a></p></section>
+
+<section id="pv-lock" style="margin:18px auto;max-width:860px;background:#fff;border:2px dashed #F7931E;border-radius:18px;padding:18px 18px 20px;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#1d2433">
+<p style="margin:0 0 4px;font-weight:800;font-size:1.15rem">🔒 15 more modules are waiting in the full course</p>
+<p style="margin:0 0 10px;color:#5b6477">You've tried the preview. Unlock everything in the IELTS Band 8 Playbook: all 18 modules, all exercises and your progress tracker, for life.</p>
+<ul style="list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto"><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 2: Your band 8 strategy</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 3: Listening format and question types</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 4: Listening strategies for 35+</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 5: Reading format and question types</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 6: Reading strategies and a practice passage</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 7: How Writing is marked</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 8: Academic Task 1: charts, maps and processes</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 9: Academic Task 1 workshop: processes, maps and mixed charts</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 11: Band 8 vocabulary and grammar</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 12: Writing practice lab</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 13: Speaking format and marking</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 14: Part 1: the interview</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 16: Part 3: the discussion</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 17: Fluency, pronunciation and natural language</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 18: Test day and after</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 The 8-week plan to band 8</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 The vocabulary bank (100+ entries)</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 The band 8 cheat sheet</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 The resources and video library</li></ul>
+<a href="../index.html?buy=ielts-band-8-playbook#pricing" style="display:inline-block;background:#F7931E;color:#10213f;text-decoration:none;border-radius:12px;padding:13px 18px;font-weight:800">Unlock the full course for ₦2,800 →</a>
+<a href="../index.html?buy=bundle#pricing" style="display:inline-block;margin:8px 0 0 4px;color:#10213f;font-weight:700">or get all 6 courses for ₦14,000</a></section><footer>
+  <p><b>About this course.</b> Test format and scoring information comes from official IELTS partner pages (ielts.org, the British Council and IDP), checked in November 2026. Raw-score tables are typical conversions, not official guarantees. Model answers, the reading passage and all exercises were written for this course and are not officially marked scripts. IELTS is a registered trademark of its owners; this course is independent and not affiliated with them.</p>
+  <p><b>Your data.</b> Notes, essays, ticks and scores are saved only in this browser on this device.</p>
+  <p class="src-list"><b>Sources:</b>
+    <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery">IELTS: updates to test delivery</a> ·
+    <a href="https://ielts.idp.com/canada/results/ielts-band-scores">IDP: IELTS band scores</a> ·
+    <a href="https://kazakhstan.britishcouncil.org/exam/ielts/results/how-ielts-score-calculated">British Council: how scores are calculated</a> ·
+    <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf">IELTS Writing band descriptors (PDF)</a> ·
+    <a href="https://ielts.idp.com/turkey/results/scores/writing/en-gb">IDP: how Writing is scored</a> ·
+    <a href="https://www.idp.com/australia/blog/one-skill-retake/">IDP: One Skill Retake</a> ·
+    <a href="https://takeielts.britishcouncil.org/take-ielts/prepare/computer-delivered-ielts/familiarisation-test">British Council: familiarisation test</a>
+  </p>
+</footer>
+</main>
+
+<aside class="timer" id="timer" aria-label="Practice timer">
+  <button class="x" type="button" id="tClose" aria-label="Close timer">×</button>
+  <div class="lbl" id="tLbl">Set for 1:00</div>
+  <div class="t" id="tDisp">1:00</div>
+  <div class="presets">
+    <button type="button" data-t="60">1m</button>
+    <button type="button" data-t="120">2m</button>
+    <button type="button" data-t="720">12m</button>
+    <button type="button" data-t="1200">20m</button>
+    <button type="button" data-t="2400">40m</button>
+    <button type="button" data-t="3600">60m</button>
+  </div>
+  <div class="ctrl">
+    <button class="btn good" type="button" id="tStart">Start</button>
+    <button class="btn ghost" type="button" id="tReset">Reset</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var P = "ielts8:";
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(P + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function(k, v){ try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} }
+};
+var __none = document.createElement("textarea");
+function $(s, r){ return (r || document).querySelector(s) || __none; }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function toast(msg){ var t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 1800); }
+function fmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function roundBand(avg){ var f = Math.floor(avg), r = avg - f; if (r < 0.25) return f; if (r < 0.75) return f + 0.5; return f + 1; }
+function b1(x){ return (Math.round(x * 1000) / 1000).toString(); }
+function bf(x){ return x.toFixed(1); }
+
+/* ---------- Reading settings ---------- */
+var fs = store.get("fs", 1), bold = store.get("bold", false);
+function applySettings(){ document.documentElement.style.setProperty("--fs", fs); document.documentElement.classList.toggle("boldmode", !!bold); $("#boldBtn").setAttribute("aria-pressed", bold ? "true" : "false"); }
+$("#fsUp").addEventListener("click", function(){ fs = Math.min(1.4, Math.round((fs + 0.1) * 10) / 10); store.set("fs", fs); applySettings(); });
+$("#fsDown").addEventListener("click", function(){ fs = Math.max(0.8, Math.round((fs - 0.1) * 10) / 10); store.set("fs", fs); applySettings(); });
+$("#boldBtn").addEventListener("click", function(){ bold = !bold; store.set("bold", bold); applySettings(); });
+applySettings();
+
+/* ---------- Builders ---------- */
+var BUILDERS = {
+  task1: { title: "Builder: Academic Task 1 plan", intro: "Use it with any chart. Write short notes, then turn them into four paragraphs.", fields: [
+    {k:"1", w:"Introduction (paraphrase)", h:"What, where, when, in one sentence. Don't copy the question.", ph:"The bar chart compares the proportion of commuters using four types of transport in one city in 1990 and 2020."},
+    {k:"2", w:"Overview", h:"The two or three most important features. No numbers.", ph:"Overall, the car remained the most popular option, although its share fell, while cycling grew most dramatically."},
+    {k:"3", w:"Body 1", h:"One group of details with figures and comparisons.", ph:"In 1990, 60% of commuters drove, far more than the 25% who took the bus..."},
+    {k:"4", w:"Body 2", h:"The other group with figures and comparisons.", ph:"By contrast, cycling quadrupled from 5% to 20%..."}
+  ]},
+  task2: { title: "Builder: Task 2 essay plan", intro: "Spend 5 minutes here before writing. A strong plan is half of band 8.", fields: [
+    {k:"Q", w:"Essay type and every part of the question", h:"Opinion? Discussion? Two questions? List what you must answer.", ph:"Discussion + opinion: (1) view for free university, (2) view for fees, (3) my opinion."},
+    {k:"I", w:"Introduction: paraphrase + position", h:"Two sentences.", ph:"Whether higher education should be funded by the state is debated. I believe it should be free for those who cannot afford it."},
+    {k:"B1", w:"Body 1: idea → explain → example → link", h:"One main idea, fully developed.", ph:"Fees: graduates benefit most → earn more → unfair for non-graduate taxpayers → so some argue students should pay."},
+    {k:"B2", w:"Body 2: idea → explain → example → link", h:"Your stronger side, developed further.", ph:"Free: fees deter poor students → lost talent → e.g. farmer's daughter avoids debt → society loses doctors."},
+    {k:"C", w:"Conclusion", h:"Restate your position and main reasons. Nothing new.", ph:"In conclusion, the wider returns justify public funding..."}
+  ]}
+};
+$$(".builder[data-builder]").forEach(function(el){
+  var key = el.dataset.builder, cfg = BUILDERS[key]; if (!cfg) return;
+  var h = "<h4>" + esc(cfg.title) + "</h4><p>" + esc(cfg.intro) + "</p>";
+  cfg.fields.forEach(function(f, i){
+    var id = "b-" + key + "-" + i;
+    h += '<div class="bfield"><label for="' + id + '"><span class="L">' + esc(f.k) + "</span>" + esc(f.w) + '</label><span class="h">' + esc(f.h) + '</span><textarea id="' + id + '" data-save data-bf="' + i + '" placeholder="' + esc(f.ph) + '"></textarea></div>';
+  });
+  h += '<div><div class="kicker">Your plan</div><div class="preview" aria-live="polite"></div></div><div class="meta"><span class="wc"></span><button class="btn" type="button" data-copy>Copy</button><button class="btn ghost" type="button" data-clear>Clear</button></div>';
+  el.innerHTML = h;
+});
+function builderText(el){
+  var cfg = BUILDERS[el.dataset.builder], parts = [];
+  $$("textarea[data-bf]", el).forEach(function(t){ var v = t.value.trim(); if (v) parts.push(cfg.fields[+t.dataset.bf].w + ": " + v); });
+  return parts.join("\n");
+}
+function updateBuilder(el){ var t = builderText(el); $(".preview", el).textContent = t; var w = t ? t.split(/\s+/).filter(Boolean).length : 0; $(".wc", el).textContent = w ? w + " words of notes" : ""; }
+
+/* ---------- Saved fields ---------- */
+$$("[data-save]").forEach(function(el){
+  if (!el.id) return;
+  if (el.type === "checkbox") { var k = "cb:" + el.id; el.checked = !!store.get(k, false); el.addEventListener("change", function(){ store.set(k, el.checked); }); }
+  else { var k2 = "tx:" + el.id; el.value = store.get(k2, ""); el.addEventListener("input", function(){ store.set(k2, el.value); }); }
+});
+function copyText(text, fallbackEl){
+  if (!text) { toast("Nothing to copy yet"); return; }
+  try { navigator.clipboard.writeText(text).then(function(){ toast("Copied"); }, function(){ selectEl(fallbackEl); }); } catch (e) { selectEl(fallbackEl); }
+}
+function selectEl(el){ try { if (el.select) { el.focus(); el.select(); } else { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } toast("Selected. Copy it from your menu."); } catch (e) {} }
+function twoTap(btn, label, fn){ var armed = false; btn.addEventListener("click", function(){ if (!armed) { armed = true; btn.textContent = "Tap again to clear"; setTimeout(function(){ armed = false; btn.textContent = label; }, 3000); return; } armed = false; btn.textContent = label; fn(); }); }
+$$(".builder[data-builder]").forEach(function(el){
+  if (!BUILDERS[el.dataset.builder]) return;
+  updateBuilder(el);
+  el.addEventListener("input", function(){ updateBuilder(el); });
+  $("[data-copy]", el).addEventListener("click", function(){ copyText(builderText(el), $(".preview", el)); });
+  twoTap($("[data-clear]", el), "Clear", function(){ $$("textarea[data-bf]", el).forEach(function(t){ t.value = ""; store.set("tx:" + t.id, ""); }); updateBuilder(el); });
+});
+
+/* ---------- Tap-to-highlight ---------- */
+$$(".anatomy").forEach(function(a){
+  var tiles = $$(".tile[data-k]", a);
+  tiles.forEach(function(t){ t.addEventListener("click", function(){
+    var was = t.getAttribute("aria-pressed") === "true";
+    tiles.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    $$(".seg", a).forEach(function(s){ s.classList.remove("on"); });
+    if (was) { a.classList.remove("focus"); return; }
+    t.setAttribute("aria-pressed", "true"); a.classList.add("focus");
+    $$('.seg[data-k="' + t.dataset.k + '"]', a).forEach(function(s){ s.classList.add("on"); });
+  }); });
+});
+
+/* ---------- Quizzes ---------- */
+$$(".quiz").forEach(function(q){
+  var opts = $$(".opt", q); opts.forEach(function(o){ o.type = "button"; });
+  var reset = document.createElement("button"); reset.type = "button"; reset.className = "btn ghost"; reset.textContent = "Try again"; reset.hidden = true; q.appendChild(reset);
+  opts.forEach(function(o){ o.addEventListener("click", function(){
+    if (q.classList.contains("answered")) return;
+    q.classList.add("answered");
+    if (o.hasAttribute("data-c")) { o.classList.add("right"); toast("Correct"); } else { o.classList.add("wrong"); opts.forEach(function(x){ if (x.hasAttribute("data-c")) x.classList.add("right"); }); }
+    reset.hidden = false;
+  }); });
+  reset.addEventListener("click", function(){ q.classList.remove("answered"); opts.forEach(function(x){ x.classList.remove("right", "wrong"); }); reset.hidden = true; });
+});
+
+/* ---------- Progress ---------- */
+var mods = $$("section.module").map(function(s){ return s.id; }).filter(function(id){ return /^m\d+$/.test(id); });
+var done = store.get("done", {});
+function renderProgress(){
+  var n = mods.filter(function(m){ return done[m]; }).length;
+  $("#barFill").style.width = (n / mods.length * 100) + "%";
+  $("#progText").textContent = n + " of " + mods.length + " done";
+  $$(".chips a[data-mod]").forEach(function(a){ a.classList.toggle("done", !!done[a.dataset.mod]); });
+  $$(".done-btn").forEach(function(b){ var d = !!done[b.dataset.mod]; b.setAttribute("aria-pressed", d ? "true" : "false"); b.textContent = d ? "✓ Completed" : "Mark module complete"; });
+}
+$$(".done-btn").forEach(function(b){ b.type = "button"; b.addEventListener("click", function(){ var m = b.dataset.mod; done[m] = !done[m]; store.set("done", done); renderProgress(); if (done[m]) { var n = mods.filter(function(x){ return done[x]; }).length; toast(n === mods.length ? "All modules complete. Time for a full mock test!" : "Module complete: " + n + " of " + mods.length); } }); });
+renderProgress();
+
+/* ---------- Resources ---------- */
+var VIDS = {
+  format: {t:"Updates to IELTS test delivery (computer-delivered from mid-2026)", by:"ielts.org · official announcement", u:"https://ielts.org/news-and-insights/updates-to-ielts-test-delivery", look:"Confirms the move to computer-only testing and that timelines vary by country.", kind:"Read"},
+  scores: {t:"IELTS band scores and how they are calculated", by:"IDP IELTS · official", u:"https://ielts.idp.com/canada/results/ielts-band-scores", look:"Band meanings and the rounding rules for the overall score.", kind:"Read"},
+  descriptors: {t:"IELTS Writing band descriptors (PDF, updated May 2023)", by:"ielts.org · official", u:"https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf", look:"Read the band 7 and 8 rows for all four criteria. Bolded text marks features that limit a score.", kind:"Read"},
+  idpw8: {t:"IELTS Writing Task 2: 8 steps to band 8", by:"IDP IELTS · official article with video", u:"https://ielts.idp.com/prepare/article-ielts-writing-task-2-8-steps-to-band-8", look:"The positive features of a band 8 essay, criterion by criterion.", kind:"Read"},
+  famtest: {t:"Free IELTS on Computer familiarisation test", by:"British Council · official", u:"https://takeielts.britishcouncil.org/take-ielts/prepare/computer-delivered-ielts/familiarisation-test", look:"Full-length Listening, Reading and Writing on the real interface. Use it for your diagnostic.", kind:"Test"},
+  takeielts: {t:"TakeIELTS preparation videos", by:"British Council · official YouTube channel", u:"https://takeielts.britishcouncil.org/en-gb/prepare/ielts-preparation-materials/videos", look:"Official explanations of each section, with practice exercises."},
+  osr: {t:"IELTS One Skill Retake", by:"IDP · official", u:"https://www.idp.com/australia/blog/one-skill-retake/", look:"How retaking a single skill works and who accepts it.", kind:"Read"},
+  official: {t:"IELTS Official", by:"YouTube channel of the IELTS partners", u:"https://www.youtube.com/channel/UCcZJFoCjX0S9N4Gcn5tD3SA", look:"Official guides to the test format, marking and Speaking."},
+  idp: {t:"IELTS by IDP", by:"YouTube · official IDP channel", u:"https://www.youtube.com/@IELTSbyIDP", look:"Webinars, writing walkthroughs, speaking samples and computer-test demos."},
+  liz: {t:"IELTS Liz", by:"YouTube · free lessons on every section", u:"https://www.youtube.com/@ieltsliz", look:"Listening tips (plurals, numbers), Writing Task 2 introductions and Speaking Part 1 and 2 technique. Her website ieltsliz.com has free practice."},
+  e2: {t:"E2 IELTS", by:"YouTube · E2Language", u:"https://www.youtube.com/@E2IELTS", look:"Structured classes on each skill, including full Reading walkthroughs and mock speaking tests."},
+  advantage: {t:"IELTS Advantage", by:"YouTube · Chris Pell", u:"https://www.youtube.com/@Ieltsadvantage", look:"Band 7+ writing structure, essay planning and listening strategy."},
+  simon: {t:"IELTS Simon", by:"YouTube · former examiner Simon Corcoran", u:"https://www.youtube.com/@IeltsSimon9", look:"Clear, simple essay paragraph methods and Task 1 overviews. His site ielts-simon.com has daily lessons."},
+  keith: {t:"IELTS with Keith (English Speaking Success)", by:"YouTube · Keith O'Hare", u:"https://www.youtube.com/@EnglishSpeakingSuccess", look:"Speaking for every part: natural answers, cue-card planning and pronunciation. See keithspeakingacademy.com."}
+};
+var vidSeq = 0, vidMods = {};
+function vidHTML(k){
+  var v = VIDS[k]; if (!v) return ""; vidSeq++;
+  var id = "w-" + k + "-" + vidSeq;
+  var icon = v.kind ? '<div class="play read">' + esc(v.kind) + "</div>" : '<div class="play" aria-hidden="true"></div>';
+  return '<div class="vid">' + icon + '<div><a class="ttl" href="' + esc(v.u) + '" target="_blank" rel="noopener">' + esc(v.t) + '</a><div class="by">' + esc(v.by) + '</div><p class="look"><b>Use it for:</b> ' + esc(v.look) + '</p><label for="' + id + '"><input type="checkbox" id="' + id + '" data-vid="' + k + '"> ' + (v.kind ? "Done" : "Watched") + "</label></div></div>";
+}
+$$(".vids[data-vids]").forEach(function(el){
+  var mod = el.closest("section.module"), mid = mod ? mod.id : "";
+  el.innerHTML = el.dataset.vids.split(",").map(function(k){ k = k.trim(); (vidMods[k] = vidMods[k] || []).push(mid); return vidHTML(k); }).join("");
+});
+var lib = $("#libraryList");
+if (lib) lib.innerHTML = Object.keys(VIDS).map(function(k){
+  var used = (vidMods[k] || []).map(function(m){ return '<a href="#' + m + '">Module ' + m.slice(1) + "</a>"; }).join(", ");
+  return vidHTML(k).replace('<p class="look">', '<p class="by">Used in: ' + (used || "—") + '</p><p class="look">');
+}).join("");
+function syncVids(){ $$("input[data-vid]").forEach(function(i){ i.checked = !!store.get("vid:" + i.dataset.vid, false); }); }
+document.addEventListener("change", function(e){ var i = e.target.closest && e.target.closest("input[data-vid]"); if (!i) return; store.set("vid:" + i.dataset.vid, i.checked); syncVids(); });
+syncVids();
+
+/* ---------- Timer ---------- */
+var tTotal = 60, tLeft = 60, tRun = false, tEnd = 0, tInt = null, half = false, ac = null;
+function tDraw(){ $("#tDisp").textContent = fmt(tLeft); $("#timer").classList.toggle("over", tLeft <= 0); $("#tStart").textContent = tRun ? "Pause" : (tLeft > 0 && tLeft < tTotal ? "Resume" : "Start"); }
+function tSet(s){ tTotal = s; tLeft = s; tRun = false; half = false; clearInterval(tInt); $("#tLbl").textContent = "Set for " + fmt(s); tDraw(); }
+function openTimer(s){ $("#timer").classList.add("open"); if (s) tSet(s); }
+function beep(){ try { if (!ac) return; var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.15, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.6); o.start(); o.stop(ac.currentTime + 0.6); } catch (e) {} }
+$("#tStart").addEventListener("click", function(){
+  try { if (!ac) { var C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); } if (ac && ac.state === "suspended") ac.resume(); } catch (e) { ac = null; }
+  if (tLeft <= 0) tSet(tTotal);
+  tRun = !tRun; clearInterval(tInt);
+  if (tRun) {
+    $("#tLbl").textContent = "Running…"; tEnd = Date.now() + tLeft * 1000;
+    tInt = setInterval(function(){
+      tLeft = (tEnd - Date.now()) / 1000;
+      if (!half && tLeft <= tTotal / 2) { half = true; $("#tLbl").textContent = "Halfway"; }
+      if (tTotal >= 600 && tLeft <= 300 && tLeft > 0) $("#tLbl").textContent = "5 minutes left: start checking";
+      else if (tTotal < 600 && tLeft <= 10 && tLeft > 0) $("#tLbl").textContent = "Start finishing";
+      if (tLeft <= 0) { tLeft = 0; tRun = false; clearInterval(tInt); $("#tLbl").textContent = "Time!"; beep(); }
+      tDraw();
+    }, 250);
+  } else { $("#tLbl").textContent = "Paused"; }
+  tDraw();
+});
+$("#tReset").addEventListener("click", function(){ tSet(tTotal); });
+$("#tClose").addEventListener("click", function(){ $("#timer").classList.remove("open"); });
+$$("#timer .presets button").forEach(function(b){ b.addEventListener("click", function(){ tSet(+b.dataset.t); }); });
+document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest("[data-open-timer]"); if (b) openTimer(+b.dataset.openTimer || 60); });
+tDraw();
+
+/* ---------- Listening dictation ---------- */
+function norm(s){ return String(s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
+var DICT = [
+  {say:"My surname is Thornton. That's T, H, O, R, N, T, O, N.", q:"Surname", acc:["thornton"]},
+  {say:"The postcode is B, D, 7, 4, R, J.", q:"Postcode", acc:["bd74rj"]},
+  {say:"The fee is fifteen pounds per session.", q:"Fee per session (£)", acc:["15","15pounds"]},
+  {say:"There were fifty participants in total.", q:"Number of participants", acc:["50"]},
+  {say:"The course starts on the twenty-first of March.", q:"Start date", acc:["21march","21stmarch","march21","march21st"]},
+  {say:"You can call me on oh seven nine, double three, four five six, one two eight.", q:"Phone number", acc:["07933456128"]},
+  {say:"We'll meet at a quarter to three in the afternoon.", q:"Meeting time", acc:["245","245pm","1445","quartertothree"]},
+  {say:"Please remember to bring your accommodation form.", q:"Document to bring (one word + form)", acc:["accommodationform"]},
+  {say:"The talk will be on Wednesday afternoon.", q:"Day", acc:["wednesday","wednesdayafternoon"]},
+  {say:"The reference number is G, H, 3, 0, 8, K. Sorry, I mean G, H, 3, 8, 0, K.", q:"Reference number (note the correction)", acc:["gh380k"]},
+  {say:"Please hand in the questionnaire at reception.", q:"What to hand in", acc:["questionnaire","thequestionnaire"]},
+  {say:"The museum first opened in nineteen seventy-four.", q:"Year", acc:["1974"]},
+  {say:"A return ticket costs twelve pounds fifty.", q:"Return ticket price (£)", acc:["1250"]},
+  {say:"Our new office is at forty-six Kingsley Avenue.", q:"Address", acc:["46kingsleyavenue"]},
+  {say:"The environment society meets every Thursday in February.", q:"Month", acc:["february"]}
+];
+var di = 0, dScore = store.get("dictScore", {});
+function dRender(){
+  var it = DICT[di];
+  $("#dictNum").textContent = "Item " + (di + 1) + " of " + DICT.length;
+  $("#dictQ").textContent = it.q;
+  $("#dictIn").value = ""; $("#dictFb").textContent = "";
+  var n = Object.keys(dScore).filter(function(k){ return dScore[k]; }).length;
+  $("#dictScore").textContent = "Correct so far: " + n + " / " + DICT.length;
+}
+function speak(rate){
+  var it = DICT[di];
+  try {
+    if (!("speechSynthesis" in window)) throw new Error("no tts");
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(it.say);
+    u.lang = "en-GB"; u.rate = rate;
+    var vs = window.speechSynthesis.getVoices() || [];
+    var v = vs.filter(function(x){ return /en-GB/i.test(x.lang); })[0] || vs.filter(function(x){ return /^en/i.test(x.lang); })[0];
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch (e) { $("#dictFb").textContent = "Your browser can't read aloud here. Tap \"Show transcript\" and ask a friend to read it to you."; }
+}
+$("#dictPlay").addEventListener("click", function(){ speak(0.95); });
+$("#dictSlow").addEventListener("click", function(){ speak(0.7); });
+$("#dictCheck").addEventListener("click", function(){
+  var it = DICT[di], a = norm($("#dictIn").value);
+  if (!a) { toast("Type your answer first"); return; }
+  var ok = it.acc.indexOf(a) > -1;
+  dScore[di] = ok; store.set("dictScore", dScore);
+  $("#dictFb").innerHTML = ok ? '<span class="ok">Correct.</span>' : '<span class="no">Not quite.</span> Answer: <b>' + esc(it.acc[0].toUpperCase() === it.acc[0] ? it.acc[0] : it.acc[0]) + "</b>. Transcript: " + esc(it.say);
+  var n = Object.keys(dScore).filter(function(k){ return dScore[k]; }).length;
+  $("#dictScore").textContent = "Correct so far: " + n + " / " + DICT.length;
+});
+$("#dictIn").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("#dictCheck").click(); } });
+$("#dictNext").addEventListener("click", function(){ di = (di + 1) % DICT.length; dRender(); });
+$("#dictShow").addEventListener("click", function(){ $("#dictFb").textContent = "Transcript: " + DICT[di].say; });
+dRender();
+
+/* ---------- Cue cards ---------- */
+var CUES = [
+  ["Describe a person who has helped you in your studies or work.", "who this person is · how you know them · what they did to help you · and explain why their help was important to you"],
+  ["Describe a place you visited that you would like to return to.", "where it is · when you went there · what you did there · and explain why you would like to go back"],
+  ["Describe a skill you learned that you are proud of.", "what the skill is · when and how you learned it · how difficult it was · and explain why you are proud of it"],
+  ["Describe a book that had a strong effect on you.", "what the book was · when you read it · what it was about · and explain how it affected you"],
+  ["Describe a time you had to make an important decision.", "what the decision was · when you made it · what options you had · and explain why you made that choice"],
+  ["Describe a piece of technology you find very useful.", "what it is · how often you use it · what you use it for · and explain why it is so useful to you"],
+  ["Describe a celebration you enjoyed.", "what it was · where it took place · who was there · and explain why you enjoyed it"],
+  ["Describe a goal you hope to achieve in the future.", "what the goal is · when you set it · what you are doing to achieve it · and explain why it matters to you"],
+  ["Describe a time when you helped someone.", "who you helped · what the situation was · what you did · and explain how you felt afterwards"],
+  ["Describe a teacher who influenced you.", "who they were · what subject they taught · what they were like · and explain how they influenced you"],
+  ["Describe a journey that took longer than expected.", "where you were going · why it took longer · what you did during the delay · and explain how you felt"],
+  ["Describe a historic building in your country.", "what and where it is · what it looks like · what it is used for now · and explain why it is important"],
+  ["Describe a time you received good news.", "what the news was · how you received it · who you shared it with · and explain why it was good news for you"],
+  ["Describe a habit you would like to change.", "what the habit is · how long you have had it · why you want to change it · and explain how you plan to change it"],
+  ["Describe a sport or physical activity you enjoy.", "what it is · when you started · how often you do it · and explain why you enjoy it"],
+  ["Describe a meal you remember well.", "what you ate · where and when · who you were with · and explain why you remember it"],
+  ["Describe a time you were late for something important.", "what the event was · why you were late · what happened as a result · and explain how you felt"],
+  ["Describe an app or website you use often.", "what it is · how you found it · what you use it for · and explain why you like it"],
+  ["Describe a time you learned something from a mistake.", "what the mistake was · when it happened · what you learned · and explain how it changed what you do now"],
+  ["Describe a park or natural place you like.", "where it is · what it looks like · what people do there · and explain why you like it"],
+  ["Describe an interesting conversation you had with a stranger.", "who the person was · where you met · what you talked about · and explain why it was interesting"],
+  ["Describe a time you worked in a team.", "what the task was · who was in the team · what your role was · and explain whether the team was successful"],
+  ["Describe a gift you gave to someone.", "what the gift was · who you gave it to · why you chose it · and explain how the person reacted"],
+  ["Describe a change that would improve your local area.", "what the change is · why it is needed · how it could be done · and explain how it would help people"]
+];
+var ci = -1;
+function newCue(){ var i; do { i = Math.floor(Math.random() * CUES.length); } while (i === ci && CUES.length > 1); ci = i; $("#cueTitle").textContent = CUES[i][0]; $("#cueBullets").textContent = "You should say: " + CUES[i][1]; }
+$("#cueNew").addEventListener("click", newCue); newCue();
+
+/* ---------- Writing pad ---------- */
+var PROMPTS = {
+  t2: [
+    "Some people believe that university education should be free for everyone. Others think students should pay. Discuss both views and give your own opinion.",
+    "Many people now work from home. Do the advantages of this outweigh the disadvantages?",
+    "In many cities, traffic congestion is getting worse. What are the causes, and what measures could be taken to reduce it?",
+    "Some people think governments should spend money on public transport rather than building new roads. To what extent do you agree or disagree?",
+    "More people are choosing to live alone. Why is this happening? Is it a positive or negative development?",
+    "Some argue that children should start learning a foreign language at primary school rather than secondary school. Do the advantages outweigh the disadvantages?",
+    "Online shopping is replacing shopping in stores. Is this a positive or negative development?",
+    "Some people think that the best way to reduce crime is to give longer prison sentences. Others believe there are better alternatives. Discuss both views and give your opinion.",
+    "Many young people today do not know much about the history of their own country. Why is this? What can be done about it?",
+    "Some believe that unpaid community service should be a compulsory part of high school. To what extent do you agree or disagree?",
+    "International tourism has brought enormous benefits to many places, but it also causes problems. Do the advantages outweigh the disadvantages?",
+    "Some people say that the main purpose of schools is to prepare children for work. Others believe schools should develop the whole person. Discuss both views and give your opinion.",
+    "Governments should spend more on preventing illness than on treating people who are already ill. To what extent do you agree?",
+    "Social media has changed the way people communicate. Has this been a positive or negative change?",
+    "In many countries, the gap between the rich and the poor is increasing. What problems does this cause, and what solutions can you suggest?",
+    "Some people think that famous athletes and entertainers are paid too much. To what extent do you agree or disagree?",
+    "Climate change is the responsibility of governments, not individuals. To what extent do you agree?",
+    "Artificial intelligence will soon replace many jobs. Is this a positive or negative development?",
+    "Some cities have banned cars from their centres. Do the advantages of this outweigh the disadvantages?",
+    "Older people are increasingly living longer. What effects does this have on society, and how should governments respond?"
+  ],
+  t1a: [
+    "The line graph shows the percentage of households with home internet access in three countries (A, B, C) in 2000, 2005, 2010, 2015 and 2020. A: 40, 58, 75, 86, 92. B: 15, 22, 41, 63, 80. C: 5, 7, 10, 18, 35. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "The bar chart shows how commuters in one city travelled to work in 1990 and 2020. Car 60% → 45%; Bus 25% → 20%; Bicycle 5% → 20%; Train 10% → 15%. Summarise the main features and make comparisons.",
+    "The pie charts show household spending in one country in 1980 and 2020. 1980: Food 40%, Housing 20%, Transport 10%, Leisure 5%, Other 25%. 2020: Food 18%, Housing 32%, Transport 15%, Leisure 15%, Other 20%. Summarise the main features and make comparisons.",
+    "The table shows the number of international students (thousands) at universities in four countries in 2010 and 2020. Country W: 250 → 410; X: 180 → 170; Y: 90 → 260; Z: 60 → 95. Summarise the main features.",
+    "The diagram shows how recycled glass bottles are processed: collected → sorted by colour → crushed → melted in a furnace → moulded into new bottles → filled and sold. Summarise the process.",
+    "Two maps show a seaside town in 2000 and today. In 2000: fishing harbour, small hotel, farmland to the east, one road. Today: harbour replaced by a marina, hotel extended, farmland replaced by housing, a new ring road and a car park. Summarise the main changes."
+  ]
+};
+var PADCFG = { t2: {min:250, secs:2400}, t1a: {min:150, secs:1200} };
+var padType = store.get("padType", "t2");
+function padPrompt(newOne){
+  var list = PROMPTS[padType]; var k = "padPrompt:" + padType;
+  var p = store.get(k, null);
+  if (newOne || p === null || !list[p]) { var i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === p); p = i; store.set(k, p); }
+  $("#padPrompt").textContent = list[p];
+}
+function padCount(){
+  var t = $("#padText").value.trim(); var w = t ? t.split(/\s+/).length : 0; var min = PADCFG[padType].min;
+  $("#padCount").textContent = w + " words";
+  $("#padCount").style.color = w >= min ? "var(--good)" : "var(--bad)";
+  $("#padHint").textContent = w >= min ? "Above the " + min + "-word minimum." : (min - w) + " more words to reach the minimum of " + min + ".";
+}
+$("#padType").value = padType;
+$("#padText").value = store.get("pad:" + padType, "");
+padPrompt(false); padCount();
+$("#padType").addEventListener("change", function(){ padType = $("#padType").value; store.set("padType", padType); $("#padText").value = store.get("pad:" + padType, ""); padPrompt(false); padCount(); });
+$("#padText").addEventListener("input", function(){ store.set("pad:" + padType, $("#padText").value); padCount(); });
+$("#padNew").addEventListener("click", function(){ padPrompt(true); });
+$("#padTimer").addEventListener("click", function(){ openTimer(PADCFG[padType].secs); });
+$("#padCopy").addEventListener("click", function(){ copyText($("#padText").value.trim(), $("#padText")); });
+twoTap($("#padClear"), "Clear", function(){ $("#padText").value = ""; store.set("pad:" + padType, ""); padCount(); });
+
+/* ---------- Speaking self-rating ---------- */
+var SPK = ["Fluency & Coherence", "Lexical Resource", "Grammatical Range & Accuracy", "Pronunciation"];
+var spk = store.get("spk", {});
+function renderSpk(){
+  var box = $("#spkRubric"); if (!box) return; var h = "";
+  SPK.forEach(function(c, i){
+    h += '<div class="rrow"><div class="rl" id="sl-' + i + '">' + esc(c) + '</div><div class="scale" role="group" aria-labelledby="sl-' + i + '" style="flex-wrap:wrap">';
+    for (var s = 4; s <= 9; s++) h += '<button type="button" data-c="' + i + '" data-s="' + s + '" aria-pressed="' + (spk[i] === s ? "true" : "false") + '">' + s + "</button>";
+    h += "</div></div>";
+  });
+  box.innerHTML = h;
+  var vals = SPK.map(function(_, i){ return spk[i] || 0; });
+  if (vals.every(function(v){ return v > 0; })) {
+    var avg = vals.reduce(function(a, b){ return a + b; }, 0) / 4;
+    $("#spkTotal").textContent = "≈ " + bf(roundBand(avg));
+    $("#spkNote").textContent = "Average " + b1(avg) + ". Your lowest criterion is your next focus.";
+  } else { $("#spkTotal").textContent = "–"; $("#spkNote").textContent = "Rate all four criteria."; }
+}
+var spkBox = $("#spkRubric");
+if (spkBox) { spkBox.addEventListener("click", function(e){ var b = e.target.closest("button[data-c]"); if (!b) return; var i = +b.dataset.c, s = +b.dataset.s; spk[i] = spk[i] === s ? 0 : s; store.set("spk", spk); renderSpk(); }); renderSpk(); }
+
+/* ---------- Band calculator ---------- */
+var SK = [["L","Listening"],["R","Reading"],["W","Writing"],["S","Speaking"]];
+var cv = store.get("calc", {L:7, R:7, W:7, S:7});
+var bandOpts = ""; for (var b = 9; b >= 0; b -= 0.5) bandOpts += '<option value="' + b + '">' + bf(b) + "</option>";
+$("#calcIn").innerHTML = SK.map(function(s){ return '<label for="c' + s[0] + '">' + s[1] + '<select id="c' + s[0] + '" data-sk="' + s[0] + '">' + bandOpts + "</select></label>"; }).join("");
+SK.forEach(function(s){ $("#c" + s[0]).value = String(cv[s[0]]); });
+function calcRender(){
+  var sum = 0; SK.forEach(function(s){ sum += +cv[s[0]]; });
+  var avg = sum / 4, ov = roundBand(avg);
+  $("#calcOut").textContent = bf(ov);
+  var r = avg - Math.floor(avg), why = "Average " + b1(avg);
+  if (Math.abs(r - 0.25) < 1e-9) why += " ends in .25, so it rounds up to the next half band.";
+  else if (Math.abs(r - 0.75) < 1e-9) why += " ends in .75, so it rounds up to the next whole band.";
+  else if (r === 0 || r === 0.5) why += ", no rounding needed.";
+  else why += " rounds to " + bf(ov) + ".";
+  $("#calcWhy").textContent = why;
+  var tgt = +$("#tgt").value, sk = $("#tgtSkill").value, others = 0;
+  SK.forEach(function(s){ if (s[0] !== sk) others += +cv[s[0]]; });
+  var need = null; for (var x = 0; x <= 9; x += 0.5) { if (roundBand((others + x) / 4) >= tgt) { need = x; break; } }
+  var name = SK.filter(function(s){ return s[0] === sk; })[0][1];
+  $("#tgtOut").textContent = need === null ? "Not reachable with these other three scores, even with 9.0 in " + name + "." : "You need at least " + bf(need) + " in " + name + " for " + bf(tgt) + " overall.";
+}
+$$("#calcIn select").forEach(function(sel){ sel.addEventListener("change", function(){ cv[sel.dataset.sk] = +sel.value; store.set("calc", cv); calcRender(); }); });
+$("#tgt").addEventListener("change", calcRender); $("#tgtSkill").addEventListener("change", calcRender);
+calcRender();
+
+var RAW = {
+  L: [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,0]],
+  AR:[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,0]]
+};
+var rn = ""; for (var n = 40; n >= 0; n--) rn += '<option value="' + n + '">' + n + "</option>";
+$("#rawN").innerHTML = rn; $("#rawN").value = "35";
+function rawRender(){ var t = RAW[$("#rawType").value], n = +$("#rawN").value, band = 0; for (var i = 0; i < t.length; i++) { if (n >= t[i][0]) { band = t[i][1]; break; } } $("#rawOut").textContent = n < 4 ? "below 2.5" : bf(band); }
+$("#rawType").addEventListener("change", rawRender); $("#rawN").addEventListener("change", rawRender); rawRender();
+
+/* ---------- 8-week plan ---------- */
+var PLAN = [
+  ["Week 1 · Diagnose and foundations", ["Read Modules 1 and 2.","Take the British Council familiarisation test, timed.","Record a full Speaking mock (Parts 1–3).","Enter your baseline in the calculator; start an error log.","Module 3, plus the dictation drill.","Module 5, plus the practice passage in Module 6."]],
+  ["Week 2 · Listening and Reading strategy", ["Module 4: the ten habits; dictation drill to 13/15.","Module 6: timing plan; start a paraphrase notebook.","Full Listening test; log every error.","Full Reading test (17/20/23); log every error.","Second full Listening and Reading tests.","Review the log: list your top 3 error types and a rule for each."]],
+  ["Week 3 · Writing foundations", ["Module 7: read the official band descriptors.","Modules 8 and 9: learn the Task 1 structure for every visual type.","Write two Task 1 answers in the pad (20 minutes each).","Module 10: essay types and planning.","Write one Task 2 essay, timed (40 minutes).","Listening and Reading: one section of each, every day this week."]],
+  ["Week 4 · Writing to band 8", ["Module 11: vocabulary and grammar; fix your recurring errors.","Write a Task 2 essay of each of 3 types, timed.","Get at least two essays marked against the four criteria.","Rewrite both marked essays, fixing every comment.","Write two more Task 1 answers.","Full Listening and Reading test; update the log."]],
+  ["Week 5 · Speaking", ["Module 13: rate yourself on all four criteria.","Module 14: practise 10 Part 1 topics with A + R + E.","Module 15: 5 cue cards with the timers; record each.","5 more cue cards; aim for 1:45+ each.","Shadowing, 10 minutes (Module 17).","One essay plus one Task 1, timed."]],
+  ["Week 6 · Speaking depth and writing polish", ["Module 16: answer all 8 Part 3 sample questions.","Module 17: pronunciation features; shadowing daily.","Full speaking mock with a partner or teacher.","Two Task 2 essays, timed; one marked.","Full Listening test.","Full Reading test."]],
+  ["Week 7 · Full mock tests", ["Full mock test 1: all four skills, real timing, no breaks.","Analyse mock 1: calculate bands; update the log.","Targeted practice on the weakest skill.","Full mock test 2.","Analyse mock 2; compare with your baseline.","Targeted practice on the weakest skill."]],
+  ["Week 8 · Final polish", ["Module 18: test-day checklist; check your ID.","Final full mock about 5 days before the test.","Review your error log and personal rules.","Light practice: one section of each skill.","Read the cheat sheet; prepare your documents.","Rest the day before. Sleep well."]]
+];
+(function(){
+  var box = $("#planList"), h = "", d = 0;
+  PLAN.forEach(function(w){ h += '<div class="week">' + esc(w[0]) + "</div>"; w[1].forEach(function(t){ d++; h += '<label for="pl-' + d + '"><input type="checkbox" id="pl-' + d + '" data-plan="' + d + '"><b>' + d + "</b><span>" + esc(t) + "</span></label>"; }); });
+  box.innerHTML = h;
+  $$("input[data-plan]", box).forEach(function(i){ i.checked = !!store.get("plan:" + i.dataset.plan, false); i.addEventListener("change", function(){ store.set("plan:" + i.dataset.plan, i.checked); }); });
+})();
+
+/* ---------- Vocabulary bank ---------- */
+var V = [
+  ["Trends","surge (v/n)","Online sales surged during the period."],["Trends","plummet","Profits plummeted to just 2% in 2019."],["Trends","level off","The figure levelled off at around 60%."],["Trends","fluctuate","Prices fluctuated between $20 and $30."],["Trends","peak at","Visitor numbers peaked at 2.4 million in July."],["Trends","a gradual decline","There was a gradual decline in attendance."],["Trends","edge up","Unemployment edged up to 5.2%."],["Trends","remain stable","The proportion remained stable throughout."],
+  ["Comparison","twice as many as","Twice as many women as men used the service."],["Comparison","by contrast","By contrast, rural areas saw little change."],["Comparison","whereas","Country A grew, whereas Country B declined."],["Comparison","the second largest","Housing was the second largest expense."],["Comparison","considerably higher than","Costs were considerably higher than expected."],["Comparison","a similar pattern","Both cities followed a similar pattern."],
+  ["Linking","Consequently,","Fees rose. Consequently, applications fell."],["Linking","Nevertheless,","The plan is costly. Nevertheless, it is necessary."],["Linking","In addition,","In addition, it reduces pollution."],["Linking","This is because","This is because rents have risen sharply."],["Linking","As a result,","As a result, many families left the city."],["Linking","Conversely,","Conversely, older people prefer face-to-face services."],["Linking","For instance,","For instance, many schools now teach coding."],["Linking","That said,","That said, the benefits are not universal."],
+  ["Opinion & hedging","I firmly believe that","I firmly believe that education should be free."],["Opinion & hedging","It could be argued that","It could be argued that fees encourage commitment."],["Opinion & hedging","to some extent","I agree with this view to some extent."],["Opinion & hedging","there is little doubt that","There is little doubt that technology has transformed work."],["Opinion & hedging","arguably","This is arguably the most effective solution."],["Opinion & hedging","tend to","Younger people tend to adopt new technology faster."],
+  ["Education","tuition fees","Rising tuition fees deter many applicants."],["Education","rote learning","Rote learning does little to develop critical thinking."],["Education","vocational training","Vocational training prepares students for skilled trades."],["Education","academic performance","Sleep has a clear effect on academic performance."],["Education","a well-rounded education","Sport and the arts contribute to a well-rounded education."],["Education","lifelong learning","Lifelong learning is essential in a changing economy."],["Education","drop out of","Many students drop out of university in the first year."],
+  ["Environment","carbon emissions","Aviation is a major source of carbon emissions."],["Environment","renewable energy","Investment in renewable energy has increased."],["Environment","deplete resources","Overfishing depletes marine resources."],["Environment","a sustainable alternative","Cycling is a sustainable alternative to driving."],["Environment","biodiversity","Deforestation threatens biodiversity."],["Environment","tackle climate change","Governments must cooperate to tackle climate change."],["Environment","single-use plastics","Several countries have banned single-use plastics."],
+  ["Health","a sedentary lifestyle","A sedentary lifestyle increases the risk of heart disease."],["Health","preventive care","Preventive care is cheaper than treatment."],["Health","place a strain on","An ageing population places a strain on health services."],["Health","life expectancy","Life expectancy has risen steadily."],["Health","mental well-being","Exercise benefits mental well-being."],["Health","obesity rates","Obesity rates among children are rising."],["Health","access to healthcare","Rural communities often lack access to healthcare."],
+  ["Technology","remote work","Remote work has become common in many industries."],["Technology","data privacy","Users are increasingly concerned about data privacy."],["Technology","the digital divide","The digital divide excludes many older people."],["Technology","automate","Many routine tasks can now be automated."],["Technology","screen time","Parents worry about children's screen time."],["Technology","cutting-edge","The hospital uses cutting-edge equipment."],["Technology","be addicted to","Some teenagers are addicted to their phones."],
+  ["Work & economy","job security","Many young workers lack job security."],["Work & economy","the gig economy","The gig economy offers flexibility but few benefits."],["Work & economy","work-life balance","Long hours damage work-life balance."],["Work & economy","unemployment rate","The unemployment rate fell to 4%."],["Work & economy","boost the economy","Tourism can boost the local economy."],["Work & economy","a skills shortage","The country faces a skills shortage in nursing."],
+  ["Society","an ageing population","An ageing population raises pension costs."],["Society","social cohesion","Community events strengthen social cohesion."],["Society","affordable housing","There is a severe shortage of affordable housing."],["Society","widen the gap","Fees may widen the gap between rich and poor."],["Society","role model","Athletes can be positive role models."],["Society","peer pressure","Peer pressure strongly influences teenagers."],
+  ["Crime & law","a deterrent","Harsh sentences may not be an effective deterrent."],["Crime & law","reoffend","Education reduces the likelihood that prisoners reoffend."],["Crime & law","rehabilitation","Rehabilitation programmes help offenders return to society."],["Crime & law","law enforcement","Law enforcement agencies need more funding."],["Crime & law","juvenile crime","Juvenile crime is often linked to poverty."],["Crime & law","commit a crime","Most people who commit a crime are young men."],
+  ["Government","allocate funds","The government allocated more funds to schools."],["Government","impose a tax","Some countries impose a tax on sugary drinks."],["Government","regulate","Governments should regulate advertising to children."],["Government","public services","Higher taxes fund better public services."],["Government","subsidise","The state subsidises public transport."],["Government","implement a policy","The policy was implemented nationwide."],
+  ["Cities & transport","traffic congestion","Traffic congestion costs cities billions."],["Cities & transport","urban sprawl","Urban sprawl destroys farmland."],["Cities & transport","public transport","Reliable public transport reduces car use."],["Cities & transport","pedestrianise","The city pedestrianised its main square."],["Cities & transport","commute","Many workers commute over an hour each way."],["Cities & transport","infrastructure","Poor infrastructure limits growth."],
+  ["Culture & media","globalisation","Globalisation has spread Western culture."],["Culture & media","cultural heritage","Museums preserve cultural heritage."],["Culture & media","mass media","The mass media shapes public opinion."],["Culture & media","misinformation","Misinformation spreads quickly online."],["Culture & media","censorship","Some governments impose strict censorship."],["Culture & media","traditional customs","Young people are abandoning traditional customs."],
+  ["Speaking phrases","It depends, really.","It depends, really. On weekdays I barely have time."],["Speaking phrases","I'd say…","I'd say I'm more of a morning person."],["Speaking phrases","To be honest,","To be honest, I've never been a big fan of sport."],["Speaking phrases","Not as much as I used to.","I read, but not as much as I used to."],["Speaking phrases","That's an interesting question.","That's an interesting question. I suppose…"],["Speaking phrases","Having said that,","Having said that, there are some downsides."],["Speaking phrases","It's hard to say, but","It's hard to say, but I suspect it'll change."],["Speaking phrases","What I mean is","What I mean is that it's become more accessible."],["Speaking phrases","catch up on","At weekends I catch up on sleep."],["Speaking phrases","end up","I usually end up staying later than planned."]
+];
+var vcats = ["All"].concat(V.map(function(v){ return v[0]; }).filter(function(c, i, a){ return a.indexOf(c) === i; }));
+var vcur = "All";
+$("#vocFilters").innerHTML = vcats.map(function(c){ return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === vcur ? "true" : "false") + '">' + esc(c) + "</button>"; }).join("");
+function vRender(){
+  var q = ($("#vocSearch").value || "").toLowerCase().trim();
+  var list = V.filter(function(v){ return (vcur === "All" || v[0] === vcur) && (!q || (v[0] + " " + v[1] + " " + v[2]).toLowerCase().indexOf(q) > -1); });
+  $("#vocList").innerHTML = list.map(function(v){ return "<li><span><b>" + esc(v[1]) + "</b> — " + esc(v[2]) + "</span><small>" + esc(v[0]) + "</small></li>"; }).join("") || "<li>No matches. Try another word.</li>";
+  $("#vocCount").textContent = list.length + " entries";
+}
+$("#vocFilters").addEventListener("click", function(e){ var b = e.target.closest("button[data-cat]"); if (!b) return; vcur = b.dataset.cat; $$("#vocFilters button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); vRender(); });
+$("#vocSearch").addEventListener("input", vRender);
+vRender();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak with Impact: The Public Speaking Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one readable column like a coach's workbook; bold display type for every framework letter; tools (timer, roulette, builders) sit inline where you practise. */
+:root{
+  --bg:#F2F4F8;
+  --surface:#FFFFFF;
+  --ink:#0C1424;
+  --muted:#4B5567;
+  --line:#D3D8E2;
+  --accent:#2340D3;
+  --accent-ink:#FFFFFF;
+  --tint:#E7ECFC;
+  --hot:#E2512A;
+  --hot-tint:#FDEBE4;
+  --good:#0A7559;
+  --good-tint:#E1F3EC;
+  --bad:#B42F27;
+  --bad-tint:#FBE7E5;
+  --display:"Bricolage Grotesque","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;
+  --fs:1;
+  --bw:400;
+  --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0F17;--surface:#141A25;--ink:#F1F4F9;--muted:#A9B3C4;--line:#2A3242;
+    --accent:#7F9BFF;--accent-ink:#0B0F17;--tint:#1C2540;--hot:#FF7B52;--hot-tint:#3A1E15;
+    --good:#41C9A0;--good-tint:#10291F;--bad:#FF6F63;--bad-tint:#33171A;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0F17;--surface:#141A25;--ink:#F1F4F9;--muted:#A9B3C4;--line:#2A3242;
+  --accent:#7F9BFF;--accent-ink:#0B0F17;--tint:#1C2540;--hot:#FF7B52;--hot-tint:#3A1E15;
+  --good:#41C9A0;--good-tint:#10291F;--bad:#FF6F63;--bad-tint:#33171A;color-scheme:dark;
+}
+:root.boldmode{--bw:700}
+*{box-sizing:border-box}
+html{font-size:calc(18px * var(--fs));scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:var(--bw);line-height:1.62;-webkit-text-size-adjust:100%}
+strong,b{font-weight:700}
+a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:2rem}
+h3{font-size:1.38rem;margin-top:.2rem}
+h4{font-size:1.1rem}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25rem;display:grid;gap:.45rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.prog{flex:1;min-width:140px;display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--good);border-radius:99px;transition:width .4s}
+.prog span{font-weight:700;font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:6px}
+.chipbtn{border:2px solid var(--ink);background:var(--surface);border-radius:10px;padding:5px 10px;font-weight:700;font-size:.85rem;line-height:1.2}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Hero */
+.hero{padding:36px 0 18px;display:grid;gap:16px}
+.eyebrow{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+.hero h1{font-size:clamp(2.3rem,7vw,3.7rem);letter-spacing:-.02em}
+.hero .lede{font-size:1.15rem;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:10px 12px}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1}
+.stat span{font-size:.82rem;font-weight:700;color:var(--muted)}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.howto{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:18px 20px;display:grid;gap:10px}
+.howto h2{font-size:1.3rem;color:var(--bg)}
+.howto ol{gap:.35rem}
+.howto a{color:var(--bg)}
+
+/* Course map */
+.map{display:grid;gap:18px;margin:26px 0}
+.map h2{font-size:1.6rem}
+.partmap{display:grid;gap:8px}
+.partmap h3{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.chips a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;line-height:1.25}
+.chips a .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-family:var(--display);font-size:.95rem}
+.chips a.done{border-color:var(--good)}
+.chips a.done .n{background:var(--good);color:var(--surface)}
+
+/* Parts and modules */
+.part{margin:44px 0 10px;padding:22px 20px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink)}
+.part .eyebrow{color:inherit;opacity:.85}
+.part h2{font-size:clamp(1.7rem,5vw,2.4rem);color:inherit}
+.part p{margin-top:6px;max-width:60ch}
+.module{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 20px;margin:18px 0;display:grid;gap:22px}
+@media (max-width:480px){.module{padding:20px 14px}}
+.mod-head{display:grid;gap:8px}
+.mod-num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num{font-family:var(--display);font-weight:800;font-size:.95rem;background:var(--ink);color:var(--surface);border-radius:8px;padding:2px 9px}
+.badge{font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;border:1.5px solid currentColor}
+.badge.src{color:var(--hot)}
+.badge.add{color:var(--accent)}
+.badge.time{color:var(--muted)}
+.mod-head h2{font-size:clamp(1.7rem,5vw,2.2rem)}
+.mod-head .lede{font-size:1.08rem;color:var(--muted);font-weight:700}
+.block{display:grid;gap:12px}
+.block>p,.block>ul,.block>ol{max-width:66ch}
+.kicker{font-weight:700;color:var(--hot);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* Framework tiles */
+.frame{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.tile{border:2px solid var(--ink);background:var(--surface);border-radius:12px;padding:10px;text-align:left;display:grid;gap:4px;align-content:start}
+.tile .L{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--hot)}
+.tile .w{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.tile .d{font-size:.86rem;color:var(--muted);line-height:1.4}
+.tile[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tile[aria-pressed="true"] .d{color:var(--surface);opacity:.85}
+.hint{font-size:.85rem;color:var(--muted);font-weight:700}
+
+/* Annotated examples */
+.anatomy{display:grid;gap:10px}
+.say{background:var(--good-tint);border-left:6px solid var(--good);border-radius:10px;padding:14px 16px;font-size:1.06rem}
+.seg{transition:opacity .2s,background .2s;border-radius:4px}
+.seg sup{font-family:var(--display);font-weight:800;color:var(--good);font-size:.72rem;margin-right:3px;vertical-align:.45em}
+.anatomy.focus .seg{opacity:.28}
+.anatomy.focus .seg.on{opacity:1;background:color-mix(in srgb,var(--hot) 22%,transparent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.ex{border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.ex .tag{font-weight:800;font-family:var(--display);font-size:.9rem;letter-spacing:.04em}
+.ex.weak{background:var(--bad-tint);border:2px solid var(--bad)}
+.ex.weak .tag{color:var(--bad)}
+.ex.strong{background:var(--good-tint);border:2px solid var(--good)}
+.ex.strong .tag{color:var(--good)}
+.ex .why{font-size:.92rem}
+.callout{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:var(--surface);box-shadow:5px 5px 0 var(--ink)}
+.callout .kicker{color:var(--accent)}
+.callout p{font-weight:700;font-size:1.08rem;margin-top:4px}
+
+/* Tables */
+.tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:700;font-family:var(--display)}
+tr:last-child td{border-bottom:0}
+td .q{font-style:italic}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;background:var(--surface)}
+.card h4{font-size:1.08rem}
+.card .steps{font-family:var(--display);font-weight:800;color:var(--hot);font-size:.95rem}
+.card .use{font-size:.88rem;color:var(--muted);font-weight:700}
+
+/* Quiz */
+.quiz{border:2px dashed var(--accent);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.quiz .q{font-weight:700;font-size:1.05rem}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-weight:700}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-tint)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.quiz .why{display:none;border-left:5px solid var(--accent);padding:6px 12px;background:var(--tint);border-radius:6px}
+.quiz.answered .why{display:block}
+
+/* Exercises */
+.exercise{background:var(--hot-tint);border-radius:12px;padding:16px;display:grid;gap:10px}
+.exercise h4{color:var(--hot)}
+.exercise .prompt{font-weight:700}
+textarea,input[type=text],input[type=search]{width:100%;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;line-height:1.5}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--accent);outline:none}
+details{border:2px solid var(--ink);border-radius:10px;background:var(--surface)}
+details summary{cursor:pointer;padding:10px 12px;font-weight:700;list-style:none}
+details summary::before{content:"+ ";font-family:var(--display);color:var(--hot)}
+details[open] summary::before{content:"− "}
+details .ans{padding:0 14px 14px;display:grid;gap:8px}
+
+/* Builder */
+.builder{border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:12px;background:var(--surface)}
+.builder h4{font-size:1.2rem}
+.bfield{display:grid;gap:4px}
+.bfield label{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.bfield label .L{font-family:var(--display);font-weight:800;color:var(--hot);font-size:1.25rem}
+.bfield .h{font-size:.85rem;color:var(--muted)}
+.bfield textarea{min-height:64px}
+.preview{background:var(--tint);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:1.05rem;min-height:48px}
+.preview:empty::before{content:"Your script appears here as you type.";color:var(--muted)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:.9rem}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--surface);border-radius:10px;padding:8px 14px;font-weight:700}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:var(--surface)}
+
+/* Checklists */
+.check{display:grid;gap:6px;list-style:none;padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--good);flex:none}
+.check input:checked+span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+
+/* Videos */
+.vids{display:grid;gap:10px}
+.vid{display:grid;grid-template-columns:auto 1fr;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.vid .play{width:44px;height:44px;border-radius:12px;background:var(--bad);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+.vid .play.read{background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.66rem;font-family:var(--display)}
+.vid .play.read::after{content:none}
+.vid .ttl{font-weight:700;font-size:1.02rem;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.vid .by{font-size:.85rem;color:var(--muted);font-weight:700}
+.vid .look{font-size:.92rem}
+.vid label{font-size:.85rem;font-weight:700;display:flex;gap:6px;align-items:center}
+.vid input{accent-color:var(--good);width:18px;height:18px}
+
+.done-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:2px solid var(--line);padding-top:16px}
+.done-btn{border:2px solid var(--good);background:var(--surface);color:var(--good);border-radius:12px;padding:10px 16px;font-weight:800;font-family:var(--display);font-size:1rem}
+.done-btn[aria-pressed="true"]{background:var(--good);color:var(--surface)}
+.tonext{font-weight:700}
+
+/* Gym */
+.gym{display:grid;gap:16px}
+.roulette{border:3px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:12px;background:var(--surface)}
+.spin-out{display:grid;gap:8px}
+.spin-out .p{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.2}
+.spin-out .s{font-weight:700;color:var(--hot)}
+.rubric{display:grid;gap:10px}
+.rrow{display:grid;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.rrow .rl{font-weight:700}
+.rrow .rd{font-size:.86rem;color:var(--muted)}
+.scale{display:flex;gap:6px}
+.scale button{width:42px;height:38px;border-radius:9px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-family:var(--display)}
+.scale button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.total{font-family:var(--display);font-weight:800;font-size:1.4rem}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.plan label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);font-size:.95rem}
+.plan label b{font-family:var(--display);color:var(--accent);min-width:2.4em}
+.plan input{accent-color:var(--good);width:18px;height:18px;margin-top:3px;flex:none}
+.week{grid-column:1/-1;font-family:var(--display);font-weight:800;margin-top:6px}
+
+/* Phrase bank */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-weight:700;font-size:.85rem}
+.filters button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.phrases{list-style:none;padding:0;display:grid;gap:6px}
+.phrases li{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.phrases li small{color:var(--muted);font-weight:700;white-space:nowrap;font-size:.75rem}
+
+/* Timer */
+.timer{position:fixed;right:14px;bottom:14px;z-index:40;width:min(340px,calc(100vw - 28px));background:var(--surface);border:3px solid var(--ink);border-radius:18px;padding:14px;box-shadow:6px 6px 0 var(--ink);display:none;gap:10px}
+.timer.open{display:grid}
+.timer .t{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.timer.over .t{color:var(--bad)}
+.timer .presets,.timer .ctrl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.timer .presets button{border:2px solid var(--line);background:var(--surface);border-radius:9px;padding:4px 10px;font-weight:700}
+.timer .lbl{text-align:center;font-weight:700;font-size:.9rem;color:var(--muted)}
+.timer .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:1.4rem;font-weight:800}
+
+footer{margin:40px 0 80px;color:var(--muted);font-size:.9rem;display:grid;gap:8px}
+.src-list{font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.show{opacity:1}
+</style>
+</head>
+<body><div id="pv-bar" style="background:#10213f;color:#fff;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between">
+<span>🔓 <b style="color:#F7931E">FREE PREVIEW</b> · Speak with Impact · 2 of 24 modules</span>
+<a href="../index.html?buy=speak-with-impact#pricing" style="background:#F7931E;color:#10213f;text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800">Unlock all 24 for ₦2,800 →</a></div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Speak with Impact</a>
+    <div class="prog" aria-label="Course progress"><div class="bar"><i id="barFill"></i></div><span id="progText">0 of 24 done</span></div>
+    <div class="tools">
+      <button class="chipbtn" id="fsDown" aria-label="Smaller text">A−</button>
+      <button class="chipbtn" id="fsUp" aria-label="Larger text">A+</button>
+      <button class="chipbtn" id="boldBtn" aria-pressed="false">Bold</button>
+      <button class="chipbtn" data-open-timer="60">Timer</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+<section class="hero">
+  <div class="eyebrow">Self-study course · public speaking and professional communication</div>
+  <h1>Speak with Impact</h1>
+  <p class="lede">A complete, practical course for speaking with confidence in meetings, classrooms, interviews, conferences and on stage. Every framework is broken into steps, with real examples from West African workplaces and communities, builders that turn your notes into a script, and drills you can do on your phone in ten minutes a day.</p>
+  <div class="stats">
+    <div class="stat"><b>24</b><span>modules</span></div>
+    <div class="stat"><b>40+</b><span>frameworks and tools</span></div>
+    <div class="stat"><b>90+</b><span>exercises <b>150+</b><span>exercises &amp; quiz questions</span>amp; quiz questions</span></div>
+    <div class="stat"><b>20+</b><span>linked videos</span></div>
+  </div>
+  <div class="howto">
+    <h2>How to use this course</h2>
+    <ol>
+      <li><b>Record a baseline first.</b> Module 1 asks for a 60-second recording. You will compare against it in a month.</li>
+      <li><b>Do one module per sitting</b> (20 to 50 minutes). Read, tap the framework letters, then do every exercise out loud, not just in your head.</li>
+      <li><b>Use the builders.</b> Type into each step of a framework and your script assembles itself, with a speaking-time estimate.</li>
+      <li><b>Practise daily in the <a href="#gym">Practice Gym</a>:</b> spin a random topic, start the timer, speak, then rate yourself.</li>
+      <li><b>Tap "Mark module complete"</b> at the end of each module. Your progress, notes and ticks are saved in this browser.</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="map" aria-label="Course map">
+  <h2>Course map</h2>
+  <div class="partmap"><h3>Part 1 · Foundations</h3><div class="chips">
+    <a href="#m1" data-mod="m1"><span class="n">1</span>Start here: how speakers improve</a>
+    <a href="#m2" data-mod="m2"><span class="n">2</span>How communication really works</a>
+    <a href="#m3" data-mod="m3"><span class="n">3</span>Nerves and mindset</a>
+    <a href="#m4" data-mod="m4"><span class="n">4</span>The structure toolbox</a>
+  </div></div>
+  <div class="partmap"><h3>Part 2 · Building a speech</h3><div class="chips">
+    <a href="#m5" data-mod="m5"><span class="n">5</span>Purpose and delivery method</a>
+    <a href="#m6" data-mod="m6"><span class="n">6</span>Openings that grab attention</a>
+    <a href="#m7" data-mod="m7"><span class="n">7</span>Introducing yourself (4P)</a>
+    <a href="#m8" data-mod="m8"><span class="n">8</span>Transitions</a>
+    <a href="#m9" data-mod="m9"><span class="n">9</span>Closing memorably (LAST)</a>
+  </div></div>
+  <div class="partmap"><h3>Part 3 · Meetings and Q&amp;A</h3><div class="chips">
+    <a href="#m10" data-mod="m10"><span class="n">10</span>Asking questions (CLEAR)</a>
+    <a href="#m11" data-mod="m11"><span class="n">11</span>Answering questions (ARC)</a>
+    <a href="#m12" data-mod="m12"><span class="n">12</span>Tough and hostile questions</a>
+    <a href="#m13" data-mod="m13"><span class="n">13</span>Welcome remarks (HOST)</a>
+    <a href="#m14" data-mod="m14"><span class="n">14</span>Summarising (SNAP)</a>
+    <a href="#m15" data-mod="m15"><span class="n">15</span>Sharing an opinion (RAISE)</a>
+    <a href="#m16" data-mod="m16"><span class="n">16</span>Agreeing and disagreeing</a>
+  </div></div>
+  <div class="partmap"><h3>Part 4 · Delivery</h3><div class="chips">
+    <a href="#m17" data-mod="m17"><span class="n">17</span>Your voice: pace, pause, pitch</a>
+    <a href="#m18" data-mod="m18"><span class="n">18</span>Emphasis and rhetorical devices</a>
+    <a href="#m19" data-mod="m19"><span class="n">19</span>Body language and presence</a>
+    <a href="#m20" data-mod="m20"><span class="n">20</span>Listening</a>
+    <a href="#m21" data-mod="m21"><span class="n">21</span>Storytelling</a>
+  </div></div>
+  <div class="partmap"><h3>Part 5 · Persuasion and real situations</h3><div class="chips">
+    <a href="#m22" data-mod="m22"><span class="n">22</span>Persuasion</a>
+    <a href="#m23" data-mod="m23"><span class="n">23</span>Impromptu speaking and interviews</a>
+    <a href="#m24" data-mod="m24"><span class="n">24</span>Special occasions</a>
+  </div></div>
+  <div class="partmap"><h3>Part 6 · Practice and reference</h3><div class="chips">
+    <a href="#gym"><span class="n">G</span>Practice Gym</a>
+    <a href="#cheats"><span class="n">C</span>Framework cheat sheet</a>
+    <a href="#phrases"><span class="n">P</span>Phrase bank</a>
+    <a href="#library"><span class="n">V</span>Video library</a>
+  </div></div>
+</nav>
+
+<div class="part" id="part1"><div class="eyebrow">Part 1</div><h2>Foundations</h2><p>How speaking skill grows, how a message travels from your head to someone else's action, how to handle nerves, and the handful of structures that make any message easy to follow.</p></div>
+
+<!-- MODULE 1 -->
+<section class="module" id="m1">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Module 1</span><span class="badge time">20 min</span></div>
+    <h2>Start here: how speakers actually improve</h2>
+    <p class="lede">Confident speakers are not born. They repeat a simple loop: learn a structure, rehearse aloud, watch themselves back, fix one thing, repeat.</p>
+  </div>
+
+  <div class="block">
+    <h3>Every message has three layers</h3>
+    <div class="cards">
+      <div class="card"><div class="steps">1 · Structure</div><h4>What order you say it in</h4><p>The frameworks in this course (CLEAR, ARC, RAISE, LAST and others). Structure is what makes you sound clear and prepared, even when you are nervous.</p></div>
+      <div class="card"><div class="steps">2 · Language</div><h4>The words you choose</h4><p>Short sentences, concrete examples, respectful phrasing. "Here is another way of looking at the evidence" instead of "You are wrong."</p></div>
+      <div class="card"><div class="steps">3 · Delivery</div><h4>How you sound and look</h4><p>Pace, pauses, volume, eye contact, posture. Delivery decides whether people believe and remember what you said.</p></div>
+    </div>
+    <p>Most people try to fix delivery first. Fix structure first: once you know exactly what you will say next, your voice and body relax on their own.</p>
+  </div>
+
+  <div class="block">
+    <h3>The practice loop you will use in every module</h3>
+    <div class="frame">
+      <div class="tile"><span class="L">1</span><span class="w">Learn</span><span class="d">Read one framework and its examples.</span></div>
+      <div class="tile"><span class="L">2</span><span class="w">Draft</span><span class="d">Fill the builder or write on paper.</span></div>
+      <div class="tile"><span class="L">3</span><span class="w">Say it</span><span class="d">Out loud, standing, with the timer.</span></div>
+      <div class="tile"><span class="L">4</span><span class="w">Record</span><span class="d">Use your phone camera.</span></div>
+      <div class="tile"><span class="L">5</span><span class="w">Review</span><span class="d">Three passes (see below).</span></div>
+      <div class="tile"><span class="L">6</span><span class="w">Repeat</span><span class="d">Fix one thing, record again.</span></div>
+    </div>
+    <div class="callout"><div class="kicker">The three-pass review</div><p>Communication coach Vinh Giang suggests reviewing a recording three ways: first with the sound off (body language only), then audio only without looking (voice and tone), then reading a transcript (structure and repeated words).</p></div>
+    <p>Your phone can make the transcript: most recorders and voice-note apps now offer automatic transcription. Read it and circle every "um", "so", "you know" and every sentence that wanders.</p>
+  </div>
+
+  <div class="block">
+    <h3>Two ideas to carry through the whole course</h3>
+    <ul>
+      <li><b>Your ability to speak shapes your career.</b> MIT professor Patrick Winston opened his famous lecture by saying success depends on how well you speak, how well you write and the quality of your ideas, in that order.</li>
+      <li><b>A talk is a gift of one idea.</b> TED's Chris Anderson argues that the best talks build a single idea inside the listener's mind, step by step, using language they already understand.</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1.1 · Record your baseline (do this now)</h4>
+    <p class="prompt">Record yourself for 60 seconds answering: "Tell us about the work you do and why it matters." Do not prepare. Then rate the recording with the <a href="#gym">self-assessment rubric</a> and write your three biggest observations below.</p>
+    <textarea id="tx-m1-baseline" data-save placeholder="Example: I said 'so' 11 times. I looked down at the start. My point only became clear at the end."></textarea>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1.2 · Spot the layers</h4>
+    <p class="prompt">For each problem, decide whether it is a Structure, Language or Delivery problem. Write your answers, then check.</p>
+    <ol>
+      <li>The speaker's main point came in the last 10 seconds.</li>
+      <li>He said "Basically, honestly, at the end of the day" in every answer.</li>
+      <li>She spoke so fast that nobody caught the figures.</li>
+      <li>The summary listed everything said in the meeting, in order.</li>
+      <li>He kept his hands in his pockets and looked at the ceiling.</li>
+    </ol>
+    <textarea id="tx-m1-layers" data-save placeholder="1. ... 2. ... 3. ..."></textarea>
+    <details><summary>Show answers</summary><div class="ans">
+      <p>1 Structure (state the point first). 2 Language (filler phrases). 3 Delivery (pace). 4 Structure (a summary distils, it does not transcribe). 5 Delivery (body language and eye contact).</p>
+    </div></details>
+  </div>
+
+  <div class="quiz">
+    <p class="q">In the three-pass review, what do you check when you watch with the sound off?</p>
+    <div class="opts">
+      <button class="opt">Your filler words</button>
+      <button class="opt" data-c>Your posture, gestures and eye contact</button>
+      <button class="opt">Your tone of voice</button>
+    </div>
+    <p class="why">Muting removes the words, so you notice only what your body is doing. Audio-only is for the voice; the transcript is for words and structure.</p>
+  </div>
+
+  <div class="block"><h3>Watch</h3><div class="vids" data-vids="winston,anderson"></div></div>
+
+  <div class="block">
+    <h3>Module 1 checklist</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="ck-m1-1" data-save><span>I recorded my 60-second baseline.</span></label></li>
+      <li><label><input type="checkbox" id="ck-m1-2" data-save><span>I rated it with the rubric in the Practice Gym.</span></label></li>
+      <li><label><input type="checkbox" id="ck-m1-3" data-save><span>I can name the three layers of a message.</span></label></li>
+    </ul>
+  </div>
+  <div class="done-row"><button class="done-btn" data-mod="m1" aria-pressed="false">Mark module complete</button><a class="tonext" href="#m2">Next: How communication really works →</a></div>
+</section>
+
+<!-- MODULE 2 -->
+<section id="m2" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 2: How communication really works is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 3 -->
+<section id="m3" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 3: Nerves and mindset is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+<!-- MODULE 4 -->
+<section id="m4" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 4: The structure toolbox is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part2"><div class="eyebrow">Part 2</div><h2>Building a speech</h2><p>How to choose the right kind of speech, open so people lean in, introduce yourself with authority, move smoothly between ideas and finish so your message stays with them.</p></div>
+
+<!-- MODULE 5 -->
+<section id="m5" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 5: Know your speech: purpose and delivery method is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 6 -->
+<section class="module" id="m6">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Module 6</span><span class="badge time">50 min</span></div>
+    <h2>Openings that grab attention</h2>
+    <p class="lede">Your audience decides in the first 30 seconds whether to listen or to check their phones. This module gives you eight openers, each with a template and examples you can adapt tonight.</p>
+  </div>
+
+  <div class="block">
+    <h3>The rule: hook first, then greet</h3>
+    <p>Most speakers waste their strongest moment on "Good morning, everybody, my name is…, I'm happy to be here." Everyone has heard it, so nobody listens. Instead, give the audience a reason to pay attention <b>before</b> the routine part.</p>
+    <div class="say">
+      <span class="seg"><b>1 · Hook:</b> "Sixty-three per cent of people in this country are poor in more than one way: health, education, living standards or work."</span>
+      <span class="seg"><b>2 · Pause.</b> Three seconds. Let it land.</span>
+      <span class="seg"><b>3 · Greet and name:</b> "Good morning, ladies and gentlemen. I'm Dr Bello, and for the next ten minutes I want to show you what that number looks like in our own clinic."</span>
+    </div>
+    <div class="callout"><div class="kicker">West African protocol</div><p>At formal events (a chairman, royal fathers, a commissioner present), protocol is expected and skipping it can offend. You have two good options: (1) open with a <b>one-line hook</b>, then recognise the dignitaries briefly; or (2) do brisk protocol first ("Protocols observed" after naming the chairman and chief guest), then go straight to your hook. Never spend two minutes on protocol and then start with "So, my topic is…".</p></div>
+  </div>
+
+  <div class="block">
+    <h3>The eight openers at a glance</h3>
+    <div class="cards">
+      <div class="card"><div class="steps">1 · Question</div><p>Make them think, or ask them to respond.</p></div>
+      <div class="card"><div class="steps">2 · Quotation</div><p>Borrow the authority of a famous voice.</p></div>
+      <div class="card"><div class="steps">3 · Statistic</div><p>A number that shocks, from a source they trust.</p></div>
+      <div class="card"><div class="steps">4 · Bold claim</div><p>A daring statement that makes them ask "How can you say that?"</p></div>
+      <div class="card"><div class="steps">5 · Story</div><p>A real moment with a person, a place and a problem.</p></div>
+      <div class="card"><div class="steps">6 · Humour</div><p>A light, safe laugh to relax the room.</p></div>
+      <div class="card"><div class="steps">7 · Poem or proverb</div><p>A few beautiful words that carry your theme.</p></div>
+      <div class="card"><div class="steps">8 · "Imagine…"</div><p>Put the audience inside a scene.</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>1 · The question opener</h3>
+    <p>There are two kinds. Use one, not both.</p>
+    <div class="cards">
+      <div class="card"><h4>The thinking question (no answer expected)</h4><p>Works best as a <b>run of three</b> questions that start the same way. Three feels complete; two feels unfinished; four feels like a list.</p><p><i>"When did you last check your blood pressure? When did you last check your father's? When did anyone in your family last talk about it?"</i></p><p><i>"What if the next pandemic starts in our state? What if our clinics are the first to see it? What if we are not ready?"</i></p></div>
+      <div class="card"><h4>The hands-up question (an answer expected)</h4><p>Ask for a visible response. It wakes the room and gives you information.</p><p><i>"Raise your hand if you have ever been given a prescription you didn't fully understand."</i></p><p>A stronger variation: make a statement and split the room. <i>"Some people say mobile phones have made us better informed. If you agree, raise your right hand. If you disagree, raise your left."</i></p></div>
+    </div>
+    <div class="pair">
+      <div class="ex weak"><span class="tag">WEAK</span><p>"Does anybody here know what hypertension is?" (Silence. Someone answers wrongly. You lose control in the first minute.)</p></div>
+      <div class="ex strong"><span class="tag">STRONG</span><p>"Raise your hand if someone in your family takes medicine for high blood pressure. (Pause, look around.) Keep your hand up if they take it every single day. (Most hands go down.) That gap is what we're here to close."</p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>2 · The quotation opener</h3>
+    <p>A quotation lends you borrowed credibility, but only if you handle it properly.</p>
+    <div class="cards">
+      <div class="card"><div class="steps">Rule 1 · Relevant</div><p>It must lead straight into your topic, not just sound wise.</p></div>
+      <div class="card"><div class="steps">Rule 2 · Verified</div><p>Check that the person really said it. Many famous quotes are misattributed. "Be the change you wish to see in the world" has no reliable record of Gandhi saying it. "A lie can travel halfway around the world while the truth is putting on its shoes" is often credited to Mark Twain, without evidence.</p></div>
+      <div class="card"><div class="steps">Rule 3 · Exact</div><p>Quote word for word. If you can't, paraphrase and say so: "Mandela once said, in essence, that…"</p></div>
+      <div class="card"><div class="steps">Rule 4 · Unsure? Be honest</div><p>For proverbs or unknown sources, say "As an old proverb puts it…" or "As the saying goes…".</p></div>
+    </div>
+    <h4>Six ways to frame a quotation</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Pattern</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Credit first</b><br>Name + who they are + quote, then pause</td><td>"Nelson Mandela, the first president of a democratic South Africa, said: 'Education is the most powerful weapon which you can use to change the world.' (pause)"</td></tr>
+        <tr><td><b>Quote first, reveal after</b><br>Quote, pause, then name the speaker</td><td>"'The single story creates stereotypes, and the problem with stereotypes is not that they are untrue, but that they are incomplete.' (pause) Those are the words of Chimamanda Ngozi Adichie."</td></tr>
+        <tr><td><b>The proverb frame</b></td><td>"There is an African proverb Chinua Achebe loved to quote: 'Until the lions have their own historians, the history of the hunt will always glorify the hunter.'"</td></tr>
+        <tr><td><b>"Said it best"</b></td><td>"Wole Soyinka said it best: 'The man dies in all who keep silent in the face of tyranny.'"</td></tr>
+        <tr><td><b>The question frame</b></td><td>"Was it not President Kennedy who told his nation: 'Ask not what your country can do for you; ask what you can do for your country'?"</td></tr>
+        <tr><td><b>The personal frame</b></td><td>"My late grandmother used to say, 'The one who asks the way does not get lost.' I didn't understand her until my first week as a doctor."</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><div class="kicker">After every quote</div><p>Pause for two to three seconds, then <b>connect</b>: say in one sentence why that quote matters for today's topic. A quote with no connection is decoration.</p></div>
+  </div>
+
+  <div class="block">
+    <h3>3 · The statistic opener: Number, Picture, Meaning</h3>
+    <p>An average number from an unknown source does nothing. A striking number from a trusted source, made visible, can silence a hall.</p>
+    <div class="cards">
+      <div class="card"><div class="steps">1 · Number</div><p>State it with its source: "According to the National Bureau of Statistics…"</p></div>
+      <div class="card"><div class="steps">2 · Picture</div><p>Make it visible: a fraction of the room, a comparison, a human scale.</p></div>
+      <div class="card"><div class="steps">3 · Meaning</div><p>Say why it matters to these listeners, today.</p></div>
+    </div>
+    <div class="say">
+      <span class="seg"><sup>Number</sup>"According to the World Health Organization's 2023 report, about 82,000 Nigerian women died from pregnancy and childbirth in 2020. That is more than a quarter of all maternal deaths in the world.</span>
+      <span class="seg"><sup>Picture</sup>Think of it this way: more than one in every four mothers who died giving birth anywhere on earth was Nigerian.</span>
+      <span class="seg"><sup>Meaning</sup>Every one of them was someone's wife, daughter or sister. Most of those deaths can be prevented, and that is why we are here."</span>
+    </div>
+    <h4>Four rules for numbers</h4>
+    <ul>
+      <li><b>Relevant:</b> it must connect directly to your point.</li>
+      <li><b>Verifiable:</b> name the source and the year. "Studies show" is not a source.</li>
+      <li><b>Current:</b> use the latest figure you can find, and say its year.</li>
+      <li><b>Consistent:</b> if another well-known figure seems to contradict yours, explain the difference before someone else does. For example, poverty measured by income and poverty measured across health, education and living standards give different numbers.</li>
+    </ul>
+    <p>More ways to make a number visible: "Out of every ten people in this hall, six…" · "That's enough people to fill the National Stadium in Abuja many times over" · "Every hour while we sit here…" · "In the time it takes me to give this talk…" (only if you have calculated it correctly).</p>
+  </div>
+
+  <div class="block">
+    <h3>4 · The bold claim</h3>
+    <p>A short, confident, slightly shocking statement that seems incomplete. It forces the audience to keep listening to find out what you mean. It must be a <b>statement</b>, not a question.</p>
+    <div class="cards">
+      <div class="card"><h4>For a talk on study habits</h4><p><i>"Reading your textbook three times is one of the worst ways to prepare for an exam."</i></p><p>The completion, later: "…unless you close the book and test yourself after each reading."</p></div>
+      <div class="card"><h4>For a talk on hospital safety</h4><p><i>"The most dangerous place in this hospital is not the theatre. It's the handover."</i></p></div>
+      <div class="card"><h4>For a business talk</h4><p><i>"Your best product is the one you haven't advertised."</i></p></div>
+      <div class="card"><h4>For a leadership talk</h4><p><i>"Most managers in this country are not leaders, and that's not their fault."</i></p></div>
+    </div>
+    <div class="callout"><div class="kicker">Always pay off the claim</div><p>A bold claim is a promise. Later in the speech, return to it with the condition that completes it, using words like <b>unless, until, only if</b> or <b>except</b>: "Nigeria's health system will keep losing doctors <i>unless</i> we fix three things." If you never pay it off, the audience remembers only the shock and feels misled.</p></div>
+  </div>
+
+  <div class="block">
+    <h3>5 · The story opener</h3>
+    <p>Start in the middle of the action, with a real person and a specific detail. No "Once upon a time" and no "I want to tell you a story."</p>
+    <div class="pair">
+      <div class="ex weak"><span class="tag">WEAK</span><p>"I want to tell you a story about a patient I once saw who had a problem with her medication."</p></div>
+      <div class="ex strong"><span class="tag">STRONG</span><p>"It was 2 a.m. on my second night as a house officer. A woman in bed 14 grabbed my hand and said, 'Doctor, I've been taking the white tablets and the yellow ones together for a year. Is that why I feel like this?'"</p></div>
+    </div>
+    <p>Keep opening stories under 60 seconds. Use the story structure in Module 21 for longer stories.</p>
+  </div>
+
+  <div class="block">
+    <h3>6 · The humour opener</h3>
+    <p>"If you want to tell people the truth, make them laugh" is a line often credited to Oscar Wilde, though the attribution is uncertain. Humour relaxes everyone, but it's the riskiest opener. Use these rules:</p>
+    <ul>
+      <li><b>Laugh at yourself, not others.</b> Self-mocking humour is the safest. Never joke about tribe, religion, gender, disability or someone in the room.</li>
+      <li><b>If it needs explaining, drop it.</b></li>
+      <li><b>Never try a new joke on an important audience.</b> Test it on friends first.</li>
+      <li><b>Have a recovery line</b> in case nobody laughs: "That was funnier in my head this morning."</li>
+      <li><b>If in doubt, leave it out.</b></li>
+    </ul>
+    <div class="cards">
+      <div class="card"><h4>Self-mocking</h4><p><i>"I was told I have twenty minutes. As a doctor, I'm trained to say 'this won't take long' and then take forty. Please hold me to twenty."</i></p></div>
+      <div class="card"><h4>Situational</h4><p><i>"I see some of you came straight from the traffic on the expressway. Welcome. You have already shown more endurance than this talk will require."</i></p></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>7 · The poem or proverb opener</h3>
+    <p>Keep it short: one or two lines is ideal, never more than a short stanza. Use this five-step frame:</p>
+    <div class="cards">
+      <div class="card"><div class="steps">1 · Set it up</div><p>One sentence of context.</p></div>
+      <div class="card"><div class="steps">2 · Credit it</div><p>Who wrote it, or "an old proverb".</p></div>
+      <div class="card"><div class="steps">3 · Say the lines</div><p>Slowly. Then smile and pause.</p></div>
+      <div class="card"><div class="steps">4 · Explain it</div><p>One sentence on what it means.</p></div>
+      <div class="card"><div class="steps">5 · Bridge</div><p>One sentence into your topic.</p></div>
+    </div>
+    <div class="say"><span class="seg">"Before any community project begins, my father would remind us of something (set-up). It's an African proverb you've probably heard (credit): 'If you want to go fast, go alone. If you want to go far, go together.' (lines, pause) He meant that speed impresses people but partnership lasts (explanation). And partnership is exactly what today's outreach plan depends on (bridge)."</span></div>
+    <p class="hint">A note on proverbs: widely shared proverbs often have no single source. Say "an African proverb" or "as the saying goes" rather than inventing a precise origin.</p>
+  </div>
+
+  <div class="block">
+    <h3>8 · The "Imagine…" opener</h3>
+    <p>Put the audience inside a scene before you explain anything. It works because pictures arrive before arguments.</p>
+    <div class="cards">
+      <div class="card"><div class="steps">1 · Invite</div><p>"Imagine you're…"</p></div>
+      <div class="card"><div class="steps">2 · Intensify</div><p>Add two or three sensory details.</p></div>
+      <div class="card"><div class="steps">3 · Reveal</div><p>Tell them what the scene really represents.</p></div>
+      <div class="card"><div class="steps">4 · Connect</div><p>Greet, introduce yourself and your topic.</p></div>
+    </div>
+    <div class="say">
+      <span class="seg"><sup>Invite</sup>"Imagine your phone rings at midnight. It's your mother, and her voice sounds wrong.</span>
+      <span class="seg"><sup>Intensify</sup>She says one side of her face feels heavy. Her words are coming out slowly. You're two hours away.</span>
+      <span class="seg"><sup>Reveal</sup>What you do in the next few minutes could decide whether she walks again. Most families don't know what those minutes require.</span>
+      <span class="seg"><sup>Connect</sup>Good evening. I'm Dr Bello, and tonight I'll give you three steps to take when a stroke happens."</span>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Twelve openers you can adapt</h3>
+    <div class="cards">
+      <div class="card"><h4>Graduation</h4><p>"Four years ago, most of you couldn't find this hall. Today, you could run it."</p></div>
+      <div class="card"><h4>Staff training</h4><p>"Raise your hand if you've ever written a report nobody read."</p></div>
+      <div class="card"><h4>Fundraising</h4><p>"For the price of a plate of jollof rice, one child in Ilorin West gets a full course of malaria treatment."<br><i>(Check the real cost before you use a line like this.)</i></p></div>
+      <div class="card"><h4>Mental health</h4><p>"The bravest sentence I ever heard in my clinic had five words: 'Doctor, I'm not okay.'"</p></div>
+      <div class="card"><h4>Youth empowerment</h4><p>"Nobody is coming to save you. That is the best news you will hear today."</p></div>
+      <div class="card"><h4>Data skills</h4><p>"Every hospital in this state is sitting on a gold mine and using it as a doorstop: its own records."</p></div>
+      <div class="card"><h4>Road safety</h4><p>"Imagine leaving this hall, getting on a motorcycle and never reaching home."</p></div>
+      <div class="card"><h4>Leadership</h4><p>"The title on your door means nothing until someone follows you through it."</p></div>
+      <div class="card"><h4>Entrepreneurship</h4><p>"What would you start tomorrow if you knew you couldn't fail? What would you start if you knew you might? Which one will you actually start?"</p></div>
+      <div class="card"><h4>Education</h4><p>"Mandela called education the most powerful weapon which you can use to change the world. Today I want to ask who in our community is still unarmed."</p></div>
+      <div class="card"><h4>Community outreach</h4><p>"Last Saturday, we checked 200 blood pressures in one market. Forty-one people had never been told theirs was high."<br><i>(Use your own real figures.)</i></p></div>
+      <div class="card"><h4>Women's health</h4><p>"Nigeria carries more than a quarter of the world's maternal deaths. That is not a statistic. That is a scandal we can end."</p></div>
+    </div>
+  </div>
+
+  <div class="builder" data-builder="hook"></div>
+
+  <div class="exercise">
+    <h4>Exercise 6.1 · One topic, four openers</h4>
+    <p class="prompt">Take one topic, for example "Why every young person needs a savings habit". Write four different openings: a question run, a quotation, a statistic (with a real source) and an "Imagine…" scene. Read each aloud and time it. Which one makes you sit up?</p>
+    <textarea id="tx-m6-four" data-save placeholder="Question: ...&#10;Quote: ...&#10;Statistic: ...&#10;Imagine: ..."></textarea>
+    <details><summary>Show model openings</summary><div class="ans">
+      <p><b>Question:</b> "How much did you earn last year? How much of it do you still have? How much of it is working for you right now?"</p>
+      <p><b>Quote:</b> "Benjamin Franklin is credited with the line 'A penny saved is a penny earned.' He was being modest. A penny saved and invested earns more pennies."</p>
+      <p><b>Statistic:</b> use a current figure from the Central Bank of Nigeria, the NBS or a reputable survey on savings, and state the year.</p>
+      <p><b>Imagine:</b> "Imagine it's five years from now. Your phone buzzes: 'Your account balance is…' What number would make you smile?"</p>
+    </div></details>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6.2 · Fix the opening</h4>
+    <p class="prompt">Rewrite this opening: "Good afternoon everyone. My name is Tolu and I am a nurse. Today I will be talking about hand hygiene, which is very important. Let us begin."</p>
+    <textarea id="tx-m6-fix" data-save placeholder="Your new opening..."></textarea>
+    <details><summary>Show a model answer</summary><div class="ans"><p>"The most effective medical device in this hospital costs almost nothing and is in your pocket right now: your hands. (pause) Good afternoon. I'm Tolu, a nurse on the medical ward, and in the next ten minutes I'll show you the three moments when clean hands save the most lives."</p></div></details>
+  </div>
+
+  <div class="quiz">
+    <p class="q">Which opening follows "hook first, then greet"?</p>
+    <div class="opts">
+      <button class="opt">"Good morning. My name is Ada. I'm happy to be here. My topic is sleep."</button>
+      <button class="opt" data-c>"Last night, one in three of you slept less than six hours. (pause) Good morning, I'm Ada…"</button>
+      <button class="opt">"Before I start, let me thank the organisers, the chairman, the…"</button>
+    </div>
+    <p class="why">The hook earns attention; the greeting and name follow once people are listening. (If you use a figure like "one in three", make sure you have a source for it.)</p>
+  </div>
+  <div class="quiz">
+    <p class="q">You want to open with a famous quote but can't confirm who said it. What should you do?</p>
+    <div class="opts">
+      <button class="opt">Credit the most famous person it's linked to</button>
+      <button class="opt" data-c>Say "As the saying goes…" or choose a quote you can verify</button>
+      <button class="opt">Say "Scientists have proven…"</button>
+    </div>
+    <p class="why">A wrong attribution can be challenged and damages your credibility.</p>
+  </div>
+  <div class="quiz">
+    <p class="q">What are the three parts of the statistic opener?</p>
+    <div class="opts">
+      <button class="opt">Number, Source, Thanks</button>
+      <button class="opt" data-c>Number, Picture, Meaning</button>
+      <button class="opt">Problem, Solution, Benefit</button>
+    </div>
+    <p class="why">State it with its source, make it visible, then say why it matters to this audience.</p>
+  </div>
+  <div class="quiz">
+    <p class="q">You open with "This country's schools are failing our children." What must you do later in the speech?</p>
+    <div class="opts">
+      <button class="opt">Nothing. Bold claims speak for themselves.</button>
+      <button class="opt" data-c>Return to it and complete it with a condition, such as "…unless we fix teacher training."</button>
+      <button class="opt">Apologise for being dramatic</button>
+    </div>
+    <p class="why">A bold claim is a promise. Paying it off makes it powerful rather than merely shocking.</p>
+  </div>
+  <div class="quiz">
+    <p class="q">How many questions work best in a thinking-question run?</p>
+    <div class="opts">
+      <button class="opt">One</button>
+      <button class="opt" data-c>Three</button>
+      <button class="opt">Six</button>
+    </div>
+    <p class="why">Three feels complete and rhythmic. More starts to feel like a list.</p>
+  </div>
+
+  <div class="block"><h3>Watch</h3><div class="vids" data-vids="winston,adichie"></div></div>
+  <div class="block">
+    <h3>Module 6 checklist</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="ck-m6-1" data-save><span>I wrote four different openers for one topic and chose the strongest.</span></label></li>
+      <li><label><input type="checkbox" id="ck-m6-2" data-save><span>I verified every quote and statistic I plan to use, with its source and year.</span></label></li>
+      <li><label><input type="checkbox" id="ck-m6-3" data-save><span>I memorised my opening two sentences and practised the pause after the hook.</span></label></li>
+    </ul>
+  </div>
+  <div class="done-row"><button class="done-btn" data-mod="m6" aria-pressed="false">Mark module complete</button><a class="tonext" href="#m7">Next: Introducing yourself →</a></div>
+</section>
+
+<!-- MODULE 7 -->
+<section id="m7" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 7: Introducing yourself with authority is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 8 -->
+<section id="m8" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 8: Transitions: the bridges between your ideas is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 9 -->
+<section id="m9" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 9: Closing memorably is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+
+<div class="part" id="part3"><div class="eyebrow">Part 3</div><h2>Meetings, Q&amp;A and everyday professional speaking</h2><p>The short speaking moments that shape your reputation: asking and answering questions, welcoming people, summarising, giving your opinion, and agreeing or disagreeing with grace.</p></div>
+
+<!-- MODULE 10 -->
+<section id="m10" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 10: Asking questions in public: the CLEAR question is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 11 -->
+<section id="m11" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 11: Answering questions: the ARC answer is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 12 -->
+<section id="m12" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 12: Tough and hostile questions is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 13 -->
+<section id="m13" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 13: Welcome remarks and opening a meeting: the HOST welcome is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 14 -->
+<section id="m14" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 14: Summarising: the SNAP summary is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 15 -->
+<section id="m15" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 15: Sharing an opinion: the RAISE method is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 16 -->
+<section id="m16" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 16: How to agree and how to disagree is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part4"><div class="eyebrow">Part 4</div><h2>Delivery</h2><p>Structure decides what you say. Delivery decides whether people believe it, follow it and remember it: voice, emphasis, rhetorical devices, body language, listening and story.</p></div>
+
+<!-- MODULE 17 -->
+<section id="m17" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 17: Your voice: pace, pause, pitch and filler words is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 18 -->
+<section id="m18" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 18: Emphasis and rhetorical devices is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<!-- MODULE 19 -->
+<section id="m19" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 19: Body language and presence is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+<!-- MODULE 20 -->
+<section id="m20" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 20: Listening: the skill behind every good response is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+<!-- MODULE 21 -->
+<section id="m21" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 21: Storytelling for professionals is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+<div class="part" id="part5"><div class="eyebrow">Part 5</div><h2>Persuasion and real situations</h2><p>Putting it all together: persuasive talks, speaking on the spot, interviews and the occasions you will meet as a professional.</p></div>
+
+<!-- MODULE 22 -->
+<section id="m22" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 22: Persuasive talks is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+<!-- MODULE 23 -->
+<section id="m23" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 23: Impromptu speaking and interviews is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+<!-- MODULE 24 -->
+<section id="m24" class="module" style="padding:18px"><p style="font:600 15px system-ui;color:#5b6477;margin:0">🔒 Module 24: Special occasions is in the full course. <a href="../index.html?buy=speak-with-impact#pricing">Unlock it →</a></p></section>
+
+<div class="part" id="part6"><div class="eyebrow">Part 6</div><h2>Practice and reference</h2><p>Your daily training ground and the quick references you'll come back to before every talk.</p></div>
+
+<section class="module" id="gym">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Practice Gym</span><span class="badge time">10 min a day</span></div>
+    <h2>Practice Gym</h2>
+    <p class="lede">Ten minutes a day beats two hours once a month. Spin a topic, speak, rate yourself, repeat.</p>
+  </div>
+
+  <div class="roulette" aria-live="polite">
+    <h3>Impromptu Roulette</h3>
+    <p>Spin for a random topic and structure. Think for 10 seconds, then speak until the timer ends.</p>
+    <div class="spin-out">
+      <div class="kicker">Your topic</div>
+      <div class="p" id="spinPrompt">Spin to get a topic.</div>
+      <div class="kicker">Use this structure</div>
+      <div class="s" id="spinStruct"></div>
+      <div id="spinSteps" class="hint"></div>
+    </div>
+    <div class="meta">
+      <button class="btn" type="button" id="spinBtn">Spin</button>
+      <span>Speak for:</span>
+      <div class="filters" id="spinLen" role="group" aria-label="Speaking time">
+        <button type="button" data-s="30" aria-pressed="false">30s</button>
+        <button type="button" data-s="60" aria-pressed="true">60s</button>
+        <button type="button" data-s="90" aria-pressed="false">90s</button>
+        <button type="button" data-s="120" aria-pressed="false">2 min</button>
+      </div>
+      <button class="btn good" type="button" id="spinGo">Start timer</button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Self-assessment rubric</h3>
+    <p>Rate a recording of yourself: 1 = needs a lot of work, 5 = excellent. Save the total with today's date so you can compare against your baseline from Module 1.</p>
+    <div class="rubric" id="rubric"></div>
+    <div class="meta">
+      <span class="total" id="rubTotal">0 / 40</span>
+      <span id="rubBand" class="hint"></span>
+    </div>
+    <div class="meta">
+      <button class="btn good" type="button" id="rubSave">Save today's score</button>
+      <button class="btn ghost" type="button" id="rubReset">Clear ratings</button>
+    </div>
+    <div id="rubHist" class="hint"></div>
+  </div>
+
+  <div class="block">
+    <h3>Record and review: the three-pass checklist</h3>
+    <ul class="check">
+      <li><label><input type="checkbox" id="ck-g-1" data-save><span>Pass 1, sound off: posture, hands, eye contact, fidgeting.</span></label></li>
+      <li><label><input type="checkbox" id="ck-g-2" data-save><span>Pass 2, audio only: pace, pauses, volume, monotone, fillers.</span></label></li>
+      <li><label><input type="checkbox" id="ck-g-3" data-save><span>Pass 3, transcript: is the point first? Is there a clear structure? Repeated words?</span></label></li>
+      <li><label><input type="checkbox" id="ck-g-4" data-save><span>I chose ONE thing to fix in the next recording.</span></label></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>Your 30-day plan</h3>
+    <p>About 15 minutes a day. Tick each day as you go. On day 30, re-record your baseline and compare.</p>
+    <div class="plan" id="plan"></div>
+  </div>
+</section>
+
+<section class="module" id="cheats">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Reference</span></div>
+    <h2>Framework cheat sheet</h2>
+    <p class="lede">Every structure in this course on one table. Screenshot it before your next event.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Framework</th><th>Steps</th><th>Use when</th><th>Module</th></tr></thead>
+    <tbody>
+<tr><td><b>Think → Shape → Feel → Act</b></td><td>Core idea · structure · one emotion · one action</td><td>Planning any message</td><td><a href="#m2">2</a></td></tr>
+<tr><td><b>Replay review</b></td><td>What went well · why · what didn't · one change</td><td>After every talk</td><td><a href="#m3">3</a></td></tr>
+<tr><td><b>PREP</b></td><td>Point · Reason · Example · Point</td><td>Any short opinion or answer</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>What? So what? Now what?</b></td><td>Fact · why it matters · next step</td><td>Updates, recaps, impromptu answers</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>Problem–Solution–Benefit</b></td><td>Problem · solution · benefit</td><td>Proposals and pitches</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>Past–Present–Future</b></td><td>Then · now · next</td><td>Progress reports; "Tell me about yourself"</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>BLUF / Minto Pyramid</b></td><td>Answer · key points · detail</td><td>Senior audiences, emails, briefings</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>SCQA</b></td><td>Situation · Complication · Question · Answer</td><td>Making a case to a decision-maker</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>Compare–Contrast–Conclude</b></td><td>Similarities · differences · verdict</td><td>Choosing between options</td><td><a href="#m4">4</a></td></tr>
+<tr><td><b>One-sentence test</b></td><td>"When I sit down, I want them to ___."</td><td>Before writing any talk</td><td><a href="#m5">5</a></td></tr>
+<tr><td><b>Hook first, then greet</b></td><td>Hook · pause · greeting and name · promise</td><td>Every opening</td><td><a href="#m6">6</a></td></tr>
+<tr><td><b>Eight openers</b></td><td>Question · quote · statistic · bold claim · story · humour · poem/proverb · "Imagine…"</td><td>Choosing how to begin</td><td><a href="#m6">6</a></td></tr>
+<tr><td><b>Number, Picture, Meaning</b></td><td>State it with source · make it visible · say why it matters</td><td>Opening with a statistic</td><td><a href="#m6">6</a></td></tr>
+<tr><td><b>4P introduction</b></td><td>Person · Plain purpose · Proof · Path</td><td>Introducing yourself</td><td><a href="#m7">7</a></td></tr>
+<tr><td><b>Big bridges</b></td><td>Preview · sequence · recap-and-preview · question · story</td><td>Moving between sections</td><td><a href="#m8">8</a></td></tr>
+<tr><td><b>LAST close</b></td><td>Look back · Ask for action · Say thanks · Top it off</td><td>Closing any talk</td><td><a href="#m9">9</a></td></tr>
+<tr><td><b>CLEAR question</b></td><td>Credentials · Link · Explain · Ask · Rest</td><td>Asking a question in public</td><td><a href="#m10">10</a></td></tr>
+<tr><td><b>ARC answer</b></td><td>Answer first · Reason and proof · Close the loop</td><td>Answering a question</td><td><a href="#m11">11</a></td></tr>
+<tr><td><b>Calm-response sequence</b></td><td>Listen · Acknowledge · Paraphrase · Answer · Bridge</td><td>Hostile or loaded questions</td><td><a href="#m12">12</a></td></tr>
+<tr><td><b>HOST welcome</b></td><td>Here and now · Open arms · Set the purpose · Turn it over</td><td>Welcome remarks</td><td><a href="#m13">13</a></td></tr>
+<tr><td><b>Opening a meeting</b></td><td>Goal · Agenda · Time · Roles · How we work</td><td>Chairing</td><td><a href="#m13">13</a></td></tr>
+<tr><td><b>SNAP summary</b></td><td>Scope · Nuggets · Agreed actions · Point of it all</td><td>Summarising a meeting, talk or report</td><td><a href="#m14">14</a></td></tr>
+<tr><td><b>RAISE</b></td><td>Respect · Assert · Illustrate · Shared ground · End with a way forward</td><td>Sharing an opinion or concern</td><td><a href="#m15">15</a></td></tr>
+<tr><td><b>Yes–Because–And</b></td><td>Agree · your reason · build on it</td><td>Agreeing</td><td><a href="#m16">16</a></td></tr>
+<tr><td><b>FAIR</b></td><td>Find common ground · Acknowledge · Introduce your concern · Recommend</td><td>Disagreeing</td><td><a href="#m16">16</a></td></tr>
+<tr><td><b>HAIL (Julian Treasure)</b></td><td>Honesty · Authenticity · Integrity · Love</td><td>Foundations of being listened to</td><td><a href="#m17">17</a></td></tr>
+<tr><td><b>Five emphasis techniques</b></td><td>Stress and stop · the drop · word spotlight · gear change · volume dial</td><td>Making key words land</td><td><a href="#m18">18</a></td></tr>
+<tr><td><b>Rhetorical devices</b></td><td>Anaphora · epistrophe · rule of three · antithesis · chiasmus · the climb · callback</td><td>Memorable lines</td><td><a href="#m18">18</a></td></tr>
+<tr><td><b>Left–centre–right</b></td><td>One sentence per section · pause · turn</td><td>Working a large room</td><td><a href="#m19">19</a></td></tr>
+<tr><td><b>RASA (Julian Treasure)</b></td><td>Receive · Appreciate · Summarise · Ask</td><td>Listening</td><td><a href="#m20">20</a></td></tr>
+<tr><td><b>Story spine</b></td><td>Situation · Complication · Turning point · Result · Lesson</td><td>Telling a story with a point</td><td><a href="#m21">21</a></td></tr>
+<tr><td><b>Ethos · Pathos · Logos</b></td><td>Credibility · emotion · reason</td><td>Any persuasive message</td><td><a href="#m22">22</a></td></tr>
+<tr><td><b>LEAD</b></td><td>Learn · Engage their world · Answer the doubts · Demonstrate and direct</td><td>Persuading one person or a small group</td><td><a href="#m22">22</a></td></tr>
+<tr><td><b>Monroe's Motivated Sequence</b></td><td>Attention · Need · Satisfaction · Visualisation · Action</td><td>Persuasive talks</td><td><a href="#m22">22</a></td></tr>
+<tr><td><b>What is / What could be</b></td><td>Contrast reality with a better future · call to action</td><td>Vision and fundraising talks</td><td><a href="#m22">22</a></td></tr>
+<tr><td><b>Golden Circle (Simon Sinek)</b></td><td>Why · How · What</td><td>Inspiring buy-in</td><td><a href="#m22">22</a></td></tr>
+<tr><td><b>STAR</b></td><td>Situation · Task · Action · Result</td><td>"Tell me about a time…" interview questions</td><td><a href="#m23">23</a></td></tr>
+<tr><td><b>T-I-S</b></td><td>Topic · Importance · Speaker</td><td>Introducing a speaker</td><td><a href="#m24">24</a></td></tr>
+<tr><td><b>Vote of thanks</b></td><td>Host · speakers · organisers · audience · good wish</td><td>Formal closings</td><td><a href="#m24">24</a></td></tr>
+<tr><td><b>10-minute talk template</b></td><td>Hook · Promise · 3 PREP points · Close</td><td>Any planned presentation</td><td><a href="#m22">22</a></td></tr>
+</tbody>
+  </table></div>
+</section>
+
+<section class="module" id="phrases">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Reference</span></div>
+    <h2>Phrase bank</h2>
+    <p class="lede">Ready-made lines for every moment. Filter by situation or search.</p>
+  </div>
+  <label for="phraseSearch" class="kicker">Search phrases</label>
+  <input type="search" id="phraseSearch" placeholder="Try: disagree, time, question">
+  <div class="filters" id="phraseFilters" role="group" aria-label="Phrase categories"></div>
+  <p class="hint" id="phraseCount"></p>
+  <ul class="phrases" id="phraseList"></ul>
+</section>
+
+<section class="module" id="library">
+  <div class="mod-head">
+    <div class="mod-num"><span class="num">Reference</span></div>
+    <h2>Video library</h2>
+    <p class="lede">Every video and source linked in this course, with what to watch for. Tick each one as you watch it. Links open on YouTube, TED or the publisher's site.</p>
+  </div>
+  <div class="vids" id="libraryList"></div>
+</section>
+
+<footer>
+  <p><b>About this course.</b> All explanations, frameworks with original names (Think–Shape–Feel–Act, CLEAR, ARC, HOST, SNAP, LAST, RAISE, FAIR, 4P, LEAD and others) and examples were written for this course. Well-known public frameworks are credited to their authors. Names in examples are fictional unless they refer to the public speakers cited.</p>
+  <p><b>Your data.</b> Notes, ticks and scores are saved only in this browser on this device. They will not appear on another phone or computer.</p>
+  <p class="src-list"><b>Sources:</b>
+    <a href="https://ocw.mit.edu/resources/res-tll-005-how-to-speak-january-iap-2018/how-to-speak/index.htm">MIT OpenCourseWare: How to Speak</a> ·
+    <a href="https://www.gsb.stanford.edu/insights/be-better-spontaneous-speaking">Stanford GSB: Be better at spontaneous speaking</a> ·
+    <a href="https://www.rolandberger.com/en/Insights/Publications/Matt-Abrahams-on-speaking-well-when-on-the-spot.html">Roland Berger: Matt Abrahams on speaking well when on the spot</a> ·
+    <a href="https://toastmasters.org/magazine/magazine-issues/2023/sept/impromptu-speaking">Toastmasters: Improve your impromptu speaking</a> ·
+    <a href="https://www.jayshetty.me/blog/jay-shetty-vinh-giang-on-why-you-keep-getting-interrupted">Jay Shetty and Vinh Giang: record-and-review</a> ·
+    <a href="https://www.vinhgiang.com/2025/11/11/">Vinh Giang: How to stop saying um</a> ·
+    <a href="https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen">TED: Julian Treasure</a> ·
+    <a href="https://www.ted.com/talks/27383">TED: Julia Dhar</a> ·
+    <a href="https://www.duarte.com/resources/secret-structure-great-talks/">Duarte: The secret structure of great talks</a> ·
+    <a href="https://untools.co/minto-pyramid/">untools: Minto Pyramid</a> ·
+    <a href="https://courses.lumenlearning.com/wm-publicspeaking/chapter/monroes-motivated-sequence/">Lumen: Monroe's Motivated Sequence</a> ·
+    <a href="https://datacolada.org/37">Data Colada: Power posing</a> ·
+    <a href="https://www.scientificamerican.com/podcast/episode/power-poses-dont-stand-up/">Scientific American: Power poses don't stand up</a> ·
+    <a href="https://www.jfklibrary.org/learn/about-jfk/historic-speeches/inaugural-address">JFK Library: Inaugural Address (1961)</a> ·
+    <a href="https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story">TED: Chimamanda Ngozi Adichie, The danger of a single story</a> ·
+    <a href="https://nigerianstat.gov.ng/elibrary/read/1241254">NBS: Nigeria Multidimensional Poverty Index (2022)</a> ·
+    <a href="https://www.who.int/publications-detail-redirect/9789240068759">WHO: Trends in maternal mortality 2000–2020 (2023)</a>
+  </p>
+</footer>
+<section id="pv-lock" style="margin:18px auto;max-width:860px;background:#fff;border:2px dashed #F7931E;border-radius:18px;padding:18px 18px 20px;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#1d2433">
+<p style="margin:0 0 4px;font-weight:800;font-size:1.15rem">🔒 22 more modules are waiting in the full course</p>
+<p style="margin:0 0 10px;color:#5b6477">You've tried the preview. Unlock everything in Speak with Impact: all 24 modules, all exercises and your progress tracker, for life.</p>
+<ul style="list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto"><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 2: How communication really works</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 3: Nerves and mindset</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 4: The structure toolbox</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 5: Know your speech: purpose and delivery method</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 7: Introducing yourself with authority</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 8: Transitions: the bridges between your ideas</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 9: Closing memorably</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 10: Asking questions in public: the CLEAR question</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 11: Answering questions: the ARC answer</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 12: Tough and hostile questions</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 13: Welcome remarks and opening a meeting: the HOST welcome</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 14: Summarising: the SNAP summary</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 15: Sharing an opinion: the RAISE method</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 16: How to agree and how to disagree</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 17: Your voice: pace, pause, pitch and filler words</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 18: Emphasis and rhetorical devices</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 19: Body language and presence</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 20: Listening: the skill behind every good response</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 21: Storytelling for professionals</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 22: Persuasive talks</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 23: Impromptu speaking and interviews</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Module 24: Special occasions</li></ul>
+<a href="../index.html?buy=speak-with-impact#pricing" style="display:inline-block;background:#F7931E;color:#10213f;text-decoration:none;border-radius:12px;padding:13px 18px;font-weight:800">Unlock the full course for ₦2,800 →</a>
+<a href="../index.html?buy=bundle#pricing" style="display:inline-block;margin:8px 0 0 4px;color:#10213f;font-weight:700">or get all 6 courses for ₦14,000</a></section></main>
+
+<aside class="timer" id="timer" aria-label="Practice timer">
+  <button class="x" type="button" id="tClose" aria-label="Close timer">×</button>
+  <div class="lbl" id="tLbl">Set for 1:00</div>
+  <div class="t" id="tDisp">1:00</div>
+  <div class="presets">
+    <button type="button" data-t="30">30s</button>
+    <button type="button" data-t="60">1m</button>
+    <button type="button" data-t="90">1.5m</button>
+    <button type="button" data-t="120">2m</button>
+    <button type="button" data-t="180">3m</button>
+    <button type="button" data-t="300">5m</button>
+  </div>
+  <div class="ctrl">
+    <button class="btn good" type="button" id="tStart">Start</button>
+    <button class="btn ghost" type="button" id="tReset">Reset</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+
+<script>
+(function(){
+"use strict";
+var P = "psp2:";
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem(P + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function(k, v){ try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} }
+};
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function toast(msg){ var t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 1700); }
+function fmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+
+/* ---------- Reading settings ---------- */
+var fs = store.get("fs", 1), bold = store.get("bold", false);
+function applySettings(){
+  document.documentElement.style.setProperty("--fs", fs);
+  document.documentElement.classList.toggle("boldmode", !!bold);
+  $("#boldBtn").setAttribute("aria-pressed", bold ? "true" : "false");
+}
+$("#fsUp").addEventListener("click", function(){ fs = Math.min(1.4, Math.round((fs + 0.1) * 10) / 10); store.set("fs", fs); applySettings(); });
+$("#fsDown").addEventListener("click", function(){ fs = Math.max(0.8, Math.round((fs - 0.1) * 10) / 10); store.set("fs", fs); applySettings(); });
+$("#boldBtn").addEventListener("click", function(){ bold = !bold; store.set("bold", bold); applySettings(); });
+applySettings();
+
+/* ---------- Builders ---------- */
+var BUILDERS = {
+  hook: { title: "Builder: your opening", intro: "Write a hook for your next talk, then the greeting that follows it. Aim for 20 to 40 seconds.", fields: [
+    {k:"1", w:"Opener type", h:"Question, quote, statistic, bold claim, story, humour, proverb or 'Imagine…'", ph:"Statistic"},
+    {k:"2", w:"The hook", h:"Your first words. No greeting yet.", ph:"According to the NBS, 63% of people in Nigeria are poor in more than one way."},
+    {k:"3", w:"The pause and picture", h:"Make it land: a picture, a comparison, a beat of silence.", ph:"(pause) That's six out of every ten people you passed on your way here."},
+    {k:"4", w:"Greet and name", h:"Now greet them and say who you are.", ph:"Good morning. I'm Dr Bello, a medical doctor in Ilorin."},
+    {k:"5", w:"Promise", h:"What they'll get from listening.", ph:"In ten minutes, I'll show you three things our clinic can do about it."}
+  ]}};
+
+$$(".builder[data-builder]").forEach(function(el){
+  var key = el.dataset.builder, cfg = BUILDERS[key];
+  if (!cfg) return;
+  var h = "<h4>" + esc(cfg.title) + "</h4><p>" + esc(cfg.intro) + "</p>";
+  cfg.fields.forEach(function(f, i){
+    var id = "b-" + key + "-" + i;
+    h += '<div class="bfield"><label for="' + id + '"><span class="L">' + esc(f.k) + "</span>" + esc(f.w) + '</label><span class="h">' + esc(f.h) + '</span><textarea id="' + id + '" data-save data-bf="' + i + '" placeholder="' + esc(f.ph) + '"></textarea></div>';
+  });
+  h += '<div><div class="kicker">' + (cfg.lines ? "Your plan" : "Your script") + '</div><div class="preview" aria-live="polite"></div></div>';
+  h += '<div class="meta"><span class="wc"></span><button class="btn" type="button" data-copy>Copy</button><button class="btn ghost" type="button" data-practise>Practise with timer</button><button class="btn ghost" type="button" data-clear>Clear</button></div>';
+  el.innerHTML = h;
+});
+
+function builderText(el){
+  var cfg = BUILDERS[el.dataset.builder];
+  var parts = [];
+  $$("textarea[data-bf]", el).forEach(function(t){
+    var v = t.value.trim(); if (!v) return;
+    var f = cfg.fields[+t.dataset.bf];
+    parts.push(cfg.lines ? (f.w + ": " + v) : v);
+  });
+  return parts.join(cfg.lines ? "\n" : " ");
+}
+function updateBuilder(el){
+  var text = builderText(el);
+  $(".preview", el).textContent = text;
+  var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+  var secs = Math.round(words / 130 * 60);
+  $(".wc", el).textContent = words ? (words + " words · about " + fmt(secs) + " spoken at a calm pace") : "";
+  el.dataset.secs = secs;
+}
+
+/* ---------- Saved fields and checkboxes ---------- */
+$$("[data-save]").forEach(function(el){
+  if (!el.id) return;
+  if (el.type === "checkbox") {
+    var k = "cb:" + el.id;
+    el.checked = !!store.get(k, false);
+    el.addEventListener("change", function(){ store.set(k, el.checked); });
+  } else {
+    var k2 = "tx:" + el.id;
+    el.value = store.get(k2, "");
+    el.addEventListener("input", function(){ store.set(k2, el.value); });
+  }
+});
+
+$$(".builder[data-builder]").forEach(function(el){
+  if (!BUILDERS[el.dataset.builder]) return;
+  updateBuilder(el);
+  el.addEventListener("input", function(){ updateBuilder(el); });
+  $("[data-copy]", el).addEventListener("click", function(){
+    var text = builderText(el);
+    if (!text) { toast("Type something first"); return; }
+    try {
+      navigator.clipboard.writeText(text).then(function(){ toast("Copied"); }, function(){ selectPreview(el); });
+    } catch (e) { selectPreview(el); }
+  });
+  $("[data-practise]", el).addEventListener("click", function(){
+    var s = +el.dataset.secs || 60;
+    openTimer(Math.max(30, Math.ceil(s / 15) * 15));
+  });
+  var clearBtn = $("[data-clear]", el), armed = false;
+  clearBtn.addEventListener("click", function(){
+    if (!armed) { armed = true; clearBtn.textContent = "Tap again to clear"; setTimeout(function(){ armed = false; clearBtn.textContent = "Clear"; }, 3000); return; }
+    $$("textarea[data-bf]", el).forEach(function(t){ t.value = ""; store.set("tx:" + t.id, ""); });
+    armed = false; clearBtn.textContent = "Clear"; updateBuilder(el);
+  });
+});
+function selectPreview(el){
+  try { var r = document.createRange(); r.selectNodeContents($(".preview", el)); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); toast("Text selected. Copy it from your menu."); } catch (e) { toast("Select the text to copy it"); }
+}
+
+/* ---------- Tap-a-letter examples ---------- */
+$$(".anatomy").forEach(function(a){
+  var tiles = $$(".tile[data-k]", a);
+  tiles.forEach(function(t){
+    t.addEventListener("click", function(){
+      var wasOn = t.getAttribute("aria-pressed") === "true";
+      tiles.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+      $$(".seg", a).forEach(function(s){ s.classList.remove("on"); });
+      if (wasOn) { a.classList.remove("focus"); return; }
+      t.setAttribute("aria-pressed", "true");
+      a.classList.add("focus");
+      $$('.seg[data-k="' + t.dataset.k + '"]', a).forEach(function(s){ s.classList.add("on"); });
+    });
+  });
+});
+
+/* ---------- Quizzes ---------- */
+$$(".quiz").forEach(function(q){
+  var opts = $$(".opt", q);
+  opts.forEach(function(o){ o.type = "button"; });
+  var reset = document.createElement("button");
+  reset.type = "button"; reset.className = "btn ghost"; reset.textContent = "Try again"; reset.hidden = true;
+  q.appendChild(reset);
+  opts.forEach(function(o){
+    o.addEventListener("click", function(){
+      if (q.classList.contains("answered")) return;
+      q.classList.add("answered");
+      if (o.hasAttribute("data-c")) { o.classList.add("right"); toast("Correct"); }
+      else { o.classList.add("wrong"); opts.forEach(function(x){ if (x.hasAttribute("data-c")) x.classList.add("right"); }); }
+      reset.hidden = false;
+    });
+  });
+  reset.addEventListener("click", function(){ q.classList.remove("answered"); opts.forEach(function(x){ x.classList.remove("right", "wrong"); }); reset.hidden = true; });
+});
+
+/* ---------- Progress ---------- */
+var mods = $$("section.module").map(function(s){ return s.id; }).filter(function(id){ return /^m\d+$/.test(id); });
+var done = store.get("done", {});
+function renderProgress(){
+  var n = mods.filter(function(m){ return done[m]; }).length;
+  $("#barFill").style.width = (n / mods.length * 100) + "%";
+  $("#progText").textContent = n + " of " + mods.length + " done";
+  $$(".chips a[data-mod]").forEach(function(a){ a.classList.toggle("done", !!done[a.dataset.mod]); });
+  $$(".done-btn").forEach(function(b){
+    var d = !!done[b.dataset.mod];
+    b.setAttribute("aria-pressed", d ? "true" : "false");
+    b.textContent = d ? "✓ Completed" : "Mark module complete";
+  });
+}
+$$(".done-btn").forEach(function(b){
+  b.type = "button";
+  b.addEventListener("click", function(){
+    var m = b.dataset.mod; done[m] = !done[m]; store.set("done", done); renderProgress();
+    if (done[m]) { var n = mods.filter(function(x){ return done[x]; }).length; toast(n === mods.length ? "All 18 modules complete. Re-record your baseline!" : "Module complete: " + n + " of " + mods.length); }
+  });
+});
+renderProgress();
+
+/* ---------- Videos ---------- */
+var VIDS = {
+  winston: {t:"How to Speak", by:"Patrick Winston · MIT OpenCourseWare · about 1 hour", u:"https://www.youtube.com/watch?v=Unzc731iCUY", look:"How to start (a promise of what people will learn, not a joke), repeating key ideas, and ending with a salute rather than a weak thank-you."},
+  anderson: {t:"TED's secret to great public speaking", by:"Chris Anderson · TED · about 8 min", u:"https://www.youtube.com/watch?v=-FOCpMAww28", look:"The idea that a talk builds one idea in the listener's mind, using concepts they already know."},
+  abrahams: {t:"Think Fast, Talk Smart: Communication Techniques", by:"Matt Abrahams · Stanford Graduate School of Business · full workshop", u:"https://www.youtube.com/watch?v=HAnw168huqA", look:"Managing anxiety, seeing spontaneous speaking as an opportunity, and simple structures for on-the-spot answers."},
+  kowan: {t:"How I beat stage fright", by:"Joe Kowan · TED · about 8 min", u:"https://www.ted.com/talks/joe_kowan_how_i_beat_stage_fright", look:"How naming his nerves openly turned them into a connection with the audience."},
+  minto: {t:"Minto Pyramid (bottom line up front)", by:"untools.co · short article", u:"https://untools.co/minto-pyramid/", look:"Answer first, then key points, then supporting detail.", kind:"Read"},
+  headlee: {t:"10 ways to have a better conversation", by:"Celeste Headlee · TED · about 12 min", u:"https://www.youtube.com/watch?v=R1vskiVDwl4", look:"Open-ended questions, being present, and keeping it brief."},
+  rasa: {t:"5 ways to listen better", by:"Julian Treasure · TED · about 8 min", u:"https://www.youtube.com/watch?v=cSohjlYQI2A", look:"RASA near the end: Receive, Appreciate, Summarise, Ask."},
+  alper: {t:"From monologue to dialogue: how to handle a skeptical audience", by:"Matt Abrahams with Burt Alper · Stanford GSB podcast and transcript", u:"https://www.gsb.stanford.edu/insights/monologue-dialogue-how-handle-skeptical-audience", look:"Paraphrasing objections accurately, and reframing them so you can respond.", kind:"Listen"},
+  dhar: {t:"How to disagree productively and find common ground", by:"Julia Dhar · TED · about 15 min", u:"https://www.youtube.com/watch?v=phgjouv0BUA", look:"Finding common ground, separating ideas from identity, and being open to persuasion."},
+  emcee: {t:"How to be the perfect emcee at an event or wedding", by:"Kwesi Millington · YouTube", u:"https://www.youtube.com/watch?v=X72gsMtUCUs", look:"How a host opens, links segments and keeps the energy up."},
+  tracy: {t:"4 ways to end a speech with a bang", by:"Brian Tracy · YouTube", u:"https://www.youtube.com/watch?v=EucZKuqaVEE", look:"Call-to-action endings and how to make the final line memorable."},
+  treasure: {t:"How to speak so that people want to listen", by:"Julian Treasure · TED · about 10 min", u:"https://www.youtube.com/watch?v=eIho2S0ZahI", look:"The seven habits that stop people listening, HAIL, the vocal toolbox, and his warm-up exercises."},
+  giang: {t:"This speaking mistake makes people dislike you", by:"Vinh Giang on The Diary of a CEO · about 2.5 hours", u:"https://www.youtube.com/watch?v=oIiv_335yus", look:"Vocal variety, the siren exercise and the record-and-review method. Watch it in parts."},
+  tedum: {t:"Why do we, like, hesitate when we, um, speak?", by:"Lorenzo García-Amaya · TED-Ed lesson", u:"https://ed.ted.com/lessons/why-do-we-like-hesitate-when-we-um-speak-lorenzo-garcia-amaya", look:"Why filler words happen, which helps you replace them with pauses instead of fighting them."},
+  vanedwards: {t:"You are contagious", by:"Vanessa Van Edwards · TEDxLondon · about 18 min", u:"https://www.youtube.com/watch?v=cef35Fk7YD8", look:"How hand gestures, confidence and emotion spread to an audience."},
+  powerpose: {t:"Power posing: reassessing the evidence", by:"Data Colada · research blog", u:"https://datacolada.org/37", look:"Why the hormone claims behind power posing did not hold up.", kind:"Read"},
+  stanton: {t:"The clues to a great story", by:"Andrew Stanton · TED · about 19 min", u:"https://www.youtube.com/watch?v=KxDwieKpawg", look:"\"Make me care\", anticipation, and how stories make a promise to the listener. Note: crude language, including the opening joke."},
+  duarte: {t:"The secret structure of great talks", by:"Nancy Duarte · TEDxEast · about 18 min", u:"https://www.youtube.com/watch?v=1nYFpuc2Umk", look:"The \"what is / what could be\" contrast, mapped onto famous speeches."},
+  sinek: {t:"How great leaders inspire action", by:"Simon Sinek · TEDx · about 18 min", u:"https://www.youtube.com/watch?v=qp0HIF3SfI4", look:"The Golden Circle: start with why, then how, then what."},
+  monroe: {t:"Monroe's Motivated Sequence", by:"Eric Robertson · Communication Studies · about 16 min", u:"https://youtu.be/NdrJX5b4R-0", look:"Each of the five steps explained with examples."},
+  adichie: {t:"The danger of a single story", by:"Chimamanda Ngozi Adichie · TED · about 19 min", u:"https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story", look:"A masterclass in opening with a personal story, then widening it into a big idea."},
+  kennedy: {t:"Inaugural address, 1961", by:"John F. Kennedy · JFK Presidential Library (text and video)", u:"https://www.jfklibrary.org/learn/about-jfk/historic-speeches/inaugural-address", look:"Chiasmus, antithesis and a closing call to action, including \"Ask not what your country can do for you…\"", kind:"Read and watch"},
+  toastmasters: {t:"Impromptu speaking", by:"Toastmasters International · with 2018 World Champion Ramona Smith", u:"https://toastmasters.org/Resources/Video-Library/impromptu-speaking", look:"Practical advice for when you're put on the spot."}
+};
+var vidSeq = 0;
+function vidHTML(k){
+  var v = VIDS[k]; if (!v) return "";
+  vidSeq++;
+  var id = "w-" + k + "-" + vidSeq;
+  var icon = v.kind ? '<div class="play read">' + esc(v.kind) + "</div>" : '<div class="play" aria-hidden="true"></div>';
+  return '<div class="vid">' + icon + '<div><a class="ttl" href="' + esc(v.u) + '" target="_blank" rel="noopener">' + esc(v.t) + '</a><div class="by">' + esc(v.by) + '</div><p class="look"><b>Watch for:</b> ' + esc(v.look) + '</p><label for="' + id + '"><input type="checkbox" id="' + id + '" data-vid="' + k + '"> ' + (v.kind === "Read" ? "Read it" : v.kind === "Listen" ? "Listened" : "Watched") + "</label></div></div>";
+}
+var vidMods = {};
+$$(".vids[data-vids]").forEach(function(el){
+  var mod = el.closest("section.module"); var mid = mod ? mod.id : "";
+  el.innerHTML = el.dataset.vids.split(",").map(function(k){ k = k.trim(); (vidMods[k] = vidMods[k] || []).push(mid); return vidHTML(k); }).join("");
+});
+var lib = $("#libraryList");
+if (lib) {
+  lib.innerHTML = Object.keys(VIDS).map(function(k){
+    var used = (vidMods[k] || []).map(function(m){ return '<a href="#' + m + '">Module ' + m.slice(1) + "</a>"; }).join(", ");
+    return vidHTML(k).replace('<p class="look">', '<p class="by">Used in: ' + (used || "—") + '</p><p class="look">');
+  }).join("");
+}
+function syncVids(){ $$("input[data-vid]").forEach(function(i){ i.checked = !!store.get("vid:" + i.dataset.vid, false); }); }
+document.addEventListener("change", function(e){
+  var i = e.target.closest && e.target.closest("input[data-vid]");
+  if (!i) return;
+  store.set("vid:" + i.dataset.vid, i.checked); syncVids();
+});
+syncVids();
+
+/* ---------- Timer ---------- */
+var tTotal = 60, tLeft = 60, tRun = false, tEnd = 0, tInt = null, half = false, ac = null;
+function tDraw(){
+  $("#tDisp").textContent = fmt(tLeft);
+  $("#timer").classList.toggle("over", tLeft <= 0);
+  $("#tStart").textContent = tRun ? "Pause" : (tLeft > 0 && tLeft < tTotal ? "Resume" : "Start");
+}
+function tSet(s){ tTotal = s; tLeft = s; tRun = false; half = false; clearInterval(tInt); $("#tLbl").textContent = "Set for " + fmt(s); tDraw(); }
+function openTimer(s){ $("#timer").classList.add("open"); if (s) tSet(s); }
+function beep(){
+  try { if (!ac) return; var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.15, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.6); o.start(); o.stop(ac.currentTime + 0.6); } catch (e) {}
+}
+$("#tStart").addEventListener("click", function(){
+  try { if (!ac) { var C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); } if (ac && ac.state === "suspended") ac.resume(); } catch (e) { ac = null; }
+  if (tLeft <= 0) tSet(tTotal);
+  tRun = !tRun;
+  clearInterval(tInt);
+  if (tRun) {
+    $("#tLbl").textContent = "Speaking…";
+    tEnd = Date.now() + tLeft * 1000;
+    tInt = setInterval(function(){
+      tLeft = (tEnd - Date.now()) / 1000;
+      if (!half && tLeft <= tTotal / 2) { half = true; $("#tLbl").textContent = "Halfway"; }
+      if (tLeft <= 10 && tLeft > 0) $("#tLbl").textContent = "Start closing";
+      if (tLeft <= 0) { tLeft = 0; tRun = false; clearInterval(tInt); $("#tLbl").textContent = "Time! Finish your sentence and stop."; beep(); }
+      tDraw();
+    }, 200);
+  } else { $("#tLbl").textContent = "Paused"; }
+  tDraw();
+});
+$("#tReset").addEventListener("click", function(){ tSet(tTotal); });
+$("#tClose").addEventListener("click", function(){ $("#timer").classList.remove("open"); });
+$$("#timer .presets button").forEach(function(b){ b.addEventListener("click", function(){ tSet(+b.dataset.t); }); });
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-open-timer]");
+  if (b) openTimer(+b.dataset.openTimer || 60);
+});
+tDraw();
+
+/* ---------- Impromptu Roulette ---------- */
+var PROMPTS = [
+  "Should doctors be on social media?","What makes a good teacher?","Describe the best advice you've ever received.","Should Nigerian medical schools teach data science?",
+  "What would you change about your hospital tomorrow if you could?"];
+var STRUCTS = [
+  {n:"PREP", s:"Point → Reason → Example → Point"},
+  {n:"What? So what? Now what?", s:"What it is → why it matters → what happens next"},
+  {n:"Problem – Solution – Benefit", s:"The problem → your solution → the benefit"},
+  {n:"Past – Present – Future", s:"How it was → how it is → where it's going"},
+  {n:"Compare – Contrast – Conclude", s:"What's similar → what's different → your verdict"},
+  {n:"ARC", s:"Answer first → Reason and proof → Close the loop"},
+  {n:"RAISE", s:"Respect → Assert → Illustrate → Shared ground → End with a way forward"},
+  {n:"SCQA", s:"Situation → Complication → Question → Answer"}
+];
+var SPECIAL = {
+  "Tell us about a time": {n:"STAR", s:"Situation → Task → Action → Result"},
+  "Summarise": {n:"SNAP summary", s:"Scope → Nuggets → Agreed actions → Point of it all"},
+  "Introduce": {n:"T-I-S", s:"Topic → Importance → Speaker (name last)"},
+  "Give a 60-second welcome": {n:"HOST welcome", s:"Here and now → Open arms → Set the purpose → Turn it over"},
+  "Close a workshop": {n:"LAST close", s:"Look back → Ask for action → Say thanks → Top it off"}
+};
+var spinLen = 60, lastP = -1;
+function spin(){
+  var i; do { i = Math.floor(Math.random() * PROMPTS.length); } while (i === lastP && PROMPTS.length > 1);
+  lastP = i;
+  var p = PROMPTS[i], st = null;
+  Object.keys(SPECIAL).forEach(function(k){ if (p.indexOf(k) === 0) st = SPECIAL[k]; });
+  if (!st) st = STRUCTS[Math.floor(Math.random() * STRUCTS.length)];
+  $("#spinPrompt").textContent = p;
+  $("#spinStruct").textContent = st.n;
+  $("#spinSteps").textContent = st.s;
+}
+$("#spinBtn").addEventListener("click", spin);
+$$("#spinLen button").forEach(function(b){
+  b.addEventListener("click", function(){ spinLen = +b.dataset.s; $$("#spinLen button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+});
+$("#spinGo").addEventListener("click", function(){ openTimer(spinLen); });
+spin();
+
+/* ---------- Rubric ---------- */
+var CRIT = [
+  ["Clear structure", "I used a framework; the listener always knew where I was going."],
+  ["Strong opening", "My first sentence earned attention; no apology or long preamble."],
+  ["Strong close", "I signalled the end, gave a clear takeaway and stopped cleanly."],
+  ["Pace and pauses", "Calm pace, slowed for key points, used deliberate pauses."],
+  ["Few filler words", "Few um, so, you know; pauses instead."],
+  ["Eye contact", "One thought, one person; looked at the audience or lens."],
+  ["Posture and gestures", "Feet planted, hands visible and purposeful, no fidgeting."],
+  ["Audience focus", "Relevant to this audience; concrete examples; within time."]
+];
+var rub = store.get("rub", {});
+function bandText(t){
+  if (t === 0) return "Tap a score for each line.";
+  if (t <= 16) return "Foundation: focus on structure first (Modules 4 to 9).";
+  if (t <= 28) return "Developing: make your two lowest lines this week's focus.";
+  if (t <= 35) return "Strong: polish delivery and add stories (Modules 17 to 21).";
+  return "Excellent: now teach these frameworks to someone else.";
+}
+function renderRubric(){
+  var box = $("#rubric"); var h = "";
+  CRIT.forEach(function(c, i){
+    h += '<div class="rrow"><div class="rl" id="rl-' + i + '">' + esc(c[0]) + '</div><div class="rd">' + esc(c[1]) + '</div><div class="scale" role="group" aria-labelledby="rl-' + i + '">';
+    for (var s = 1; s <= 5; s++) h += '<button type="button" data-c="' + i + '" data-s="' + s + '" aria-pressed="' + (rub[i] === s ? "true" : "false") + '">' + s + "</button>";
+    h += "</div></div>";
+  });
+  box.innerHTML = h;
+  var total = 0; Object.keys(rub).forEach(function(k){ total += rub[k] || 0; });
+  $("#rubTotal").textContent = total + " / 40";
+  $("#rubBand").textContent = bandText(total);
+  var hist = store.get("rubHist", []);
+  $("#rubHist").innerHTML = hist.length ? "<b>Your saved scores:</b> " + hist.map(function(x){ return esc(x.d) + ": " + x.t + "/40"; }).join(" · ") : "No saved scores yet. Save your baseline first.";
+}
+$("#rubric").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-c]"); if (!b) return;
+  var i = +b.dataset.c, s = +b.dataset.s;
+  rub[i] = rub[i] === s ? 0 : s; store.set("rub", rub); renderRubric();
+});
+$("#rubSave").addEventListener("click", function(){
+  var total = 0, n = 0; Object.keys(rub).forEach(function(k){ if (rub[k]) { total += rub[k]; n++; } });
+  if (n < CRIT.length) { toast("Score all 8 lines first"); return; }
+  var hist = store.get("rubHist", []);
+  hist.push({d: new Date().toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"}), t: total});
+  store.set("rubHist", hist.slice(-12)); renderRubric(); toast("Score saved");
+});
+var rubArmed = false;
+$("#rubReset").addEventListener("click", function(){
+  var b = $("#rubReset");
+  if (!rubArmed) { rubArmed = true; b.textContent = "Tap again to clear"; setTimeout(function(){ rubArmed = false; b.textContent = "Clear ratings"; }, 3000); return; }
+  rub = {}; store.set("rub", rub); rubArmed = false; b.textContent = "Clear ratings"; renderRubric();
+});
+renderRubric();
+
+/* ---------- 30-day plan ---------- */
+var PLAN = [
+  ["Week 1 · Foundations and openings", [
+    "Record your 60-second baseline and rate it (Module 1).",
+    "Plan one real message with Think, Shape, Feel, Act (Module 2).",
+    "Write your nerves plan and do your first replay review (Module 3).",
+    "Learn PREP and What? So what? Now what? (Module 4).",
+    "Write a one-sentence goal for your next talk (Module 5).",
+    "Write four different openers for one topic (Module 6).",
+    "Roulette: three topics, each with a hook first."
+  ]]];
+(function(){
+  var box = $("#plan"); var h = "", d = 0;
+  PLAN.forEach(function(w){
+    h += '<div class="week">' + esc(w[0]) + "</div>";
+    w[1].forEach(function(task){
+      d++;
+      h += '<label for="pl-' + d + '"><input type="checkbox" id="pl-' + d + '" data-plan="' + d + '"><b>Day ' + d + "</b><span>" + esc(task) + "</span></label>";
+    });
+  });
+  box.innerHTML = h;
+  $$("input[data-plan]", box).forEach(function(i){
+    i.checked = !!store.get("plan:" + i.dataset.plan, false);
+    i.addEventListener("change", function(){ store.set("plan:" + i.dataset.plan, i.checked); });
+  });
+})();
+
+/* ---------- Phrase bank ---------- */
+var PHRASES = [
+  ["Asking","Could you explain what you meant by…?"],["Asking","How would this work for…?"],["Asking","What has shown you that…?"],
+  ["Asking","I see it slightly differently because… How would you respond to that?"],["Asking","What should we be doing in the next year to…?"],
+  ["Asking","Thank you. If I may, a quick follow-up: …"],["Asking","You mentioned… For someone in my position, what is the first step?"],
+  ["Answering","If I understand correctly, you are asking about… Is that right?"],["Answering","Give me a moment to gather my thoughts."],
+  ["Answering","I don't have that figure now, but I'll confirm and get back to you by…"]];
+var AVOID = ["With all due respect… (as a warning shot)","Honestly…","Everyone knows…","No offence, but…","I don't want to take much of your time…","I think that's all I have.","Sorry I took too long."];
+var cats = ["All"].concat(PHRASES.map(function(p){ return p[0]; }).filter(function(c, i, a){ return a.indexOf(c) === i; })).concat(["Avoid"]);
+var curCat = "All";
+function renderPhrases(){
+  var q = ($("#phraseSearch").value || "").toLowerCase().trim();
+  var list = curCat === "Avoid" ? AVOID.map(function(t){ return ["Avoid", t]; }) : PHRASES.filter(function(p){ return curCat === "All" || p[0] === curCat; });
+  if (q) list = list.filter(function(p){ return (p[0] + " " + p[1]).toLowerCase().indexOf(q) > -1; });
+  $("#phraseList").innerHTML = list.map(function(p){ return "<li><span>" + esc(p[1]) + "</span><small>" + esc(p[0]) + "</small></li>"; }).join("") || "<li>No phrases match. Try another word.</li>";
+  $("#phraseCount").textContent = list.length + " phrase" + (list.length === 1 ? "" : "s");
+}
+$("#phraseFilters").innerHTML = cats.map(function(c){ return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === curCat ? "true" : "false") + '">' + esc(c) + "</button>"; }).join("");
+$("#phraseFilters").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-cat]"); if (!b) return;
+  curCat = b.dataset.cat; $$("#phraseFilters button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderPhrases();
+});
+$("#phraseSearch").addEventListener("input", renderPhrases);
+renderPhrases();
+})();
+</script>
+</body>
+</html>

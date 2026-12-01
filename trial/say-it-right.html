@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say It Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm pronunciation coach; short, exact tips
+   IDEA: a pocket pronouncing dictionary: one word, large, with its beat marked
+   PICTURE: the word itself, huge, split into syllables with the stressed beat in tangerine
+   COLOUR: plum screen band and tangerine stress, as in the scenes app; white pages
+   TYPE: Lexend for words and UI; Noto Sans for IPA symbols. LAYOUT: one phone column, max 560px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130b17);--ink:light-dark(#1d1424,#f3eef6);--mut:light-dark(#6b5f73,#b3a6bb);--plum:#3b1f4a;--soft:light-dark(#f3edf6,#24152c);--acc:#ff6b2c;--line:light-dark(#e6dfea,#3a2b42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.band{background:var(--plum);color:#fff;padding:16px 0 22px}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:12px}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;min-height:52px;font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#fff;color:#1d1424}
+input:focus,button:focus-visible,select:focus{outline:3px solid var(--acc);outline-offset:2px}
+.go{min-height:52px;padding:0 18px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.card{margin-top:18px;background:#ffffff12;border-radius:18px;padding:16px}
+.big{font-size:clamp(34px,10vw,52px);font-weight:700;line-height:1.1;word-break:break-word}
+.syl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.syl span{padding:4px 10px;border-radius:10px;background:#ffffff22;font-size:20px}
+.syl span.s{background:var(--acc);font-weight:700}
+.ipa{font-family:"Noto Sans","Lucida Sans Unicode",sans-serif;font-size:18px;color:#e8dcef}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid #ffffff55;background:none;color:#fff;font-weight:600;cursor:pointer}
+.btn.main{background:#fff;color:var(--plum);border-color:#fff}
+.tip{margin-top:12px;background:#00000026;border-radius:12px;padding:10px 12px;font-size:15px}
+.tip b{color:#ffd2bd}
+.note{font-size:13px;color:var(--mut)}.band .note{color:#d6c6df}
+main h2{font-size:21px;margin:26px 0 8px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.cats button{flex:none;scroll-snap-align:start;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.list button{text-align:left;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.list b{display:block}.list small{color:var(--mut);font-size:13px}
+.set{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.set label{display:block;font-size:14px;color:var(--mut);margin:8px 0 4px}
+select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.warn{background:#ff6b2c22;border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.recent{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.recent button{border:1px solid #ffffff44;background:none;color:#fff;border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px;cursor:pointer}
+footer{padding:28px 0 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div id="pv-bar" style="background:#10213f;color:#fff;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between">
+<span>🔓 <b style="color:#F7931E">FREE PREVIEW</b> · Say It Right · 14 of 97 problem words</span>
+<a href="../index.html?buy=say-it-right#pricing" style="background:#F7931E;color:#10213f;text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800">Unlock all 97 for ₦2,800 →</a></div>
+<section class="band"><div class="wrap">
+  <div class="brand"><span class="dot">♪</span>Say It Right · British English</div>
+  <form id="f" autocomplete="off"><input type="text" id="q" placeholder="Type any English word" aria-label="Type any English word" enterkeyhint="go"><button class="go" type="submit">Hear it</button></form>
+  <div class="card" id="out"></div>
+  <div class="recent" id="recent"></div>
+</div></section>
+
+<main class="wrap">
+  <h2>Words people often get wrong</h2>
+  <div class="cats" id="cats" role="group" aria-label="Word groups"></div>
+  <div class="list" id="list"></div>
+
+  <h2>Voice and speed</h2>
+  <div class="set">
+    <label for="voice">British voice on this phone</label>
+    <select id="voice"></select>
+    <label for="rate">Speed: <span id="rv">normal</span></label>
+    <input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="0.95">
+    <div id="vwarn"></div>
+    <details><summary>No British voice? Set it up once</summary>
+      <p><b>Android:</b> Settings → System → Languages &amp; input → Text-to-speech output → Google speech services (gear) → Language → <b>English (United Kingdom)</b>. Then reopen this page.</p>
+      <p><b>iPhone:</b> Settings → Accessibility → Spoken Content → Voices → English → choose a <b>United Kingdom</b> voice and download it.</p>
+      <p class="note">Menu names differ a little between phone makers.</p>
+    </details>
+  </div>
+
+  <h2>How to practise</h2>
+  <div class="set">
+    <p style="margin:0"><b>Shadowing:</b> tap <b>Hear it</b>, then say the word straight after the voice, three times. Clap on the orange syllable: that beat is louder, longer and higher. Then try it slowly, then at normal speed, then inside a short sentence.</p>
+  </div>
+  <footer class="note">Sound comes from the voice built into your phone, so it works offline and costs nothing. The guide covers <span id="cnt"></span> problem words; any other word can still be heard.</footer>
+<section id="pv-lock" style="margin:18px auto;max-width:860px;background:#fff;border:2px dashed #F7931E;border-radius:18px;padding:18px 18px 20px;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#1d2433">
+<p style="margin:0 0 4px;font-weight:800;font-size:1.15rem">🔒 83 more problem words are waiting in the full course</p>
+<p style="margin:0 0 10px;color:#5b6477">You've tried the preview. Unlock everything in Say It Right: all 97 problem words, all exercises and your progress tracker, for life.</p>
+<ul style="list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto"><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 February</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 interesting</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 category</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 develop</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 development</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 determine</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 photograph</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 photographer</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 economy</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 economic</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 committee</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 advertisement</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 hotel</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 career</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 success</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 event</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 pronunciation</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 mischievous</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 record (noun)</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 record (verb)</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 present (noun)</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 present (verb)</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 doubt</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 subtle</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 receipt</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 island</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 salmon</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 almond</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 honest</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 hour</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 climb</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 plumber</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 comb</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 tomb</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 bomb</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 thumb</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 sword</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 answer</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 listen</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 castle</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 fasten</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Christmas</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 mortgage</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 knowledge</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 psychology</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 pneumonia</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 asthma</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 colonel</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 queue</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 stomach</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 ache</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 recipe</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 epitome</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 women</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 woman</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 says</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 said</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 busy</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 business</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 bury</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 foreign</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 height</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 lettuce</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 purpose</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 clothes</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 months</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 thank you</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 this</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 mother</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 world</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 work</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 walk</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 bird</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 full</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 fool</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 live (verb)</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 leave</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 sit</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 seat</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 haemoglobin</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 anaemia</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 cough</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 throat</li></ul>
+<a href="../index.html?buy=say-it-right#pricing" style="display:inline-block;background:#F7931E;color:#10213f;text-decoration:none;border-radius:12px;padding:13px 18px;font-weight:800">Unlock the full course for ₦2,800 →</a>
+<a href="../index.html?buy=bundle#pricing" style="display:inline-block;margin:8px 0 0 4px;color:#10213f;font-weight:700">or get all 6 courses for ₦14,000</a></section></main>
+
+<script>
+{
+// w | say (spoken text, if different) | cat | syllables (stressed in CAPS) | IPA (British) | common slip | tip
+const RAW=`comfortable||stress|KUMF·tuh·bl|ˈkʌmftəbl|com-FOR-ta-ble|Three beats, not four: the "or" disappears.
+vegetable||stress|VEJ·tuh·bl|ˈvedʒtəbl|ve-ge-TA-ble|Three beats: VEJ-tuh-bl.
+Wednesday||silent|WENZ·day|ˈwenzdeɪ|WED-nes-day|The first "d" and the "e" after it are silent.
+debt||silent|DET|det|debt with a "b"|The "b" is silent.
+suite||vowel|SWEET|swiːt|suit|Sounds like "sweet", not "suit".
+chaos||vowel|KAY·os|ˈkeɪɒs|CHA-os|Starts with a "k" sound.
+ask||added|AHSK|ɑːsk|aks|Say "s" before "k": a-s-k.
+film||added|FILM|fɪlm|fi-lim|One beat: no extra vowel between "l" and "m".
+three||th|THREE|θriː|tree|Put your tongue between your teeth for "th".
+think||th|THINK|θɪŋk|tink|Tongue between your teeth: "th", not "t".
+ship||pairs|SHIP|ʃɪp|sheep|Short "i". Sheep has a long "ee".
+sheep||pairs|SHEEP|ʃiːp|ship|Long "ee". Ship has a short "i".
+diarrhoea||health|dai·uh·REE·uh|ˌdaɪəˈrɪə|dia-RHO-ea|British spelling; stress the third beat.
+paracetamol||health|pa·ruh·SEE·tuh·mol|ˌpærəˈsiːtəmɒl|para-ce-TA-mol|Stress the third beat: SEE.`;
+const CATS=[["all","All"],["stress","Stress traps"],["silent","Silent letters"],["vowel","Tricky vowels"],["th","The th sound"],["pairs","Sound pairs"],["added","Added sounds"],["health","Health words"]];
+const W=RAW.trim().split("\n").map(l=>{const [w,say,cat,syl,ipa,wrong,tip]=l.split("|");return {w,say:say||w.replace(/ \(.*\)$/,""),cat,syl,ipa,wrong,tip}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem("sayit:"+k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem("sayit:"+k,JSON.stringify(v))}catch(e){}};
+const synth=window.speechSynthesis;let voices=[],voice=null,rate=+(get("rate")||0.95);
+$("rate").value=rate;$("cnt").textContent=W.length;
+
+function loadVoices(){
+  if(!synth){$("vwarn").innerHTML='<div class="warn">This browser cannot speak. Open the page in Chrome or Safari.</div>';return}
+  const all=synth.getVoices();voices=all.filter(v=>/^en[-_]GB/i.test(v.lang));
+  const saved=get("voice");
+  $("voice").innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join(""):'<option>No British voice found</option>';
+  const idx=Math.max(0,voices.findIndex(v=>v.name===saved));voice=voices[idx]||null;if(voices.length)$("voice").value=idx;
+  $("vwarn").innerHTML=voices.length||!all.length?"":'<div class="warn">No British voice is installed, so you will hear another English accent. Open “No British voice?” below to add one.</div>';
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;setTimeout(loadVoices,800)}
+$("voice").onchange=e=>{voice=voices[+e.target.value]||null;if(voice)put("voice",voice.name)};
+const rlabel=()=>{$("rv").textContent=rate<0.75?"slow":rate>1?"fast":"normal"};rlabel();
+$("rate").oninput=e=>{rate=+e.target.value;put("rate",rate);rlabel()};
+
+function speak(text,r){try{if(!synth)return;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";if(voice)u.voice=voice;u.rate=r||rate;synth.speak(u)}catch(e){}}
+
+function find(q){q=q.trim().toLowerCase();return W.filter(x=>x.w.toLowerCase()===q||x.w.toLowerCase().replace(/ \(.*\)$/,"")===q)}
+
+function show(q,quiet){
+  q=q.trim();if(!q)return;const hits=find(q);const out=$("out");
+  const syl=x=>`<div class="syl">${x.syl.split("·").map(s=>`<span class="${s===s.toUpperCase()&&/[A-Z]/.test(s)?"s":""}">${esc(s.toLowerCase())}</span>`).join("")}</div>`;
+  if(hits.length){out.innerHTML=hits.map((x,i)=>`<div style="${i?"margin-top:18px;border-top:1px solid #ffffff33;padding-top:14px":""}">
+    <div class="big">${esc(x.w)}</div>${syl(x)}<div class="ipa">/${esc(x.ipa)}/</div>
+    <div class="row"><button class="btn main" data-say="${esc(x.say)}">▶ Hear it</button><button class="btn" data-say="${esc(x.say)}" data-slow="1">Slowly</button>${x.say!==x.w.replace(/ \(.*\)$/,"")?"":`<button class="btn" data-sent="${esc(x.say)}">In a sentence</button>`}</div>
+    <div class="tip">${x.wrong?`<b>Not:</b> ${esc(x.wrong)}<br>`:""}<b>Tip:</b> ${esc(x.tip)}</div></div>`).join("");
+  }else{out.innerHTML=`<div class="big">${esc(q)}</div><div class="row"><button class="btn main" data-say="${esc(q)}">▶ Hear it</button><button class="btn" data-say="${esc(q)}" data-slow="1">Slowly</button><button class="btn" data-spell="${esc(q)}">Spell it</button></div>
+    <p class="note" style="margin:12px 0 0">No stress guide for this word yet. Listen slowly, notice which beat sounds strongest, then shadow it three times.</p>`}
+  const rec=(get("recent")||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());rec.unshift(q);put("recent",rec.slice(0,8));drawRecent();
+  if(!quiet)speak(hits.length?hits[0].say:q);
+}
+$("out").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.say)speak(b.dataset.say,b.dataset.slow?0.6:rate);
+  else if(b.dataset.spell)speak(b.dataset.spell.split("").join(", "),0.8);
+  else if(b.dataset.sent)speak(`Please say the word ${b.dataset.sent} again. ${b.dataset.sent}.`);};
+$("f").onsubmit=e=>{e.preventDefault();show($("q").value);$("q").blur()};
+function drawRecent(){const r=get("recent")||[];$("recent").innerHTML=r.length?r.map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join(""):""}
+$("recent").onclick=e=>{const b=e.target.closest("button");if(b){$("q").value=b.dataset.w;show(b.dataset.w)}};
+
+let cat="all";
+function drawCats(){$("cats").innerHTML=CATS.map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===cat}">${n}</button>`).join("");
+  $("list").innerHTML=W.filter(x=>cat==="all"||x.cat===cat).map(x=>`<button data-w="${esc(x.w)}"><b>${esc(x.w)}</b><small>${esc(x.syl.replace(/·/g,"-"))}</small></button>`).join("")}
+$("cats").onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawCats()}};
+$("list").onclick=e=>{const b=e.target.closest("button");if(b){const w=b.dataset.w;$("q").value=w.replace(/ \(.*\)$/,"");show(w);window.scrollTo({top:0,behavior:"smooth"})}};
+drawCats();drawRecent();
+const day=W[Math.floor(Date.now()/864e5)%W.length];
+$("q").value="";show(day.w,true);$("out").insertAdjacentHTML("afterbegin",'<div class="note" style="margin-bottom:6px">Word of the day</div>');
+}
+</script>
+</body>
+</html>

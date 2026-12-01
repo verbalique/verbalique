@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The English Clinic: Basic to Advanced English</title>
+<style>
+:root{--bg:#F3F6F4;--surface:#FFFFFF;--ink:#10201B;--muted:#55645E;--line:#D5DED9;--brand:#0B7A62;--brand-ink:#FFFFFF;--accent:#E4572E;--ok:#11794B;--okbg:#DDF2E6;--no:#B3261E;--nobg:#FBE4E1;--soft:#E7F1EC;--fs:1;--wc:#0B7A62}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1614;--surface:#17221F;--ink:#EAF2EE;--muted:#9FB0A9;--line:#2B3A35;--brand:#35C29E;--brand-ink:#06231B;--accent:#FF8A65;--ok:#5ED39A;--okbg:#143526;--no:#FF8F86;--nobg:#3E1C1A;--soft:#1D2C28}}
+:root[data-theme="dark"]{--bg:#0E1614;--surface:#17221F;--ink:#EAF2EE;--muted:#9FB0A9;--line:#2B3A35;--brand:#35C29E;--brand-ink:#06231B;--accent:#FF8A65;--ok:#5ED39A;--okbg:#143526;--no:#FF8F86;--nobg:#3E1C1A;--soft:#1D2C28}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px*var(--fs))/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.boldmode body{font-weight:600}
+a{color:var(--brand)}
+h1,h2,h3,h4{line-height:1.15;margin:0;text-wrap:balance}
+p{margin:.5em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}
+.top b{font-size:16px}.top .cross{width:22px;height:22px;flex:none}
+.top .sp{flex:1}
+.top .stat{font-size:13px;font-weight:700;white-space:nowrap}
+.top button{background:none;border:2px solid currentColor;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;min-height:32px;color:inherit}
+main{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+.hero .eyebrow{font-size:.74em;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{font-size:2.5em;font-weight:800;letter-spacing:-.02em;margin:.2em 0}
+.hero h1 span{color:var(--brand)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.box>h3{font-size:1.1em;margin-bottom:8px}
+svg text{fill:var(--ink);font-family:inherit}
+.stairs rect{fill:var(--soft);stroke:var(--brand);stroke-width:2}
+.stairs .topstep{fill:var(--brand)}
+.wards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:560px){.wards{grid-template-columns:repeat(4,1fr)}}
+.wt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 4px;font-size:.76em;font-weight:700;line-height:1.2}
+.wt svg{width:50px;height:50px}
+.wt .ring{fill:none;stroke:var(--line);stroke-width:6}
+.wt .prog{fill:none;stroke:var(--wc);stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.wt text{font-size:15px;font-weight:800}
+.ward{margin:34px 0 0;border-top:6px solid var(--wc);padding-top:12px}
+.ward .no{font-size:.74em;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--wc)}
+.ward h2{font-size:1.75em;font-weight:800;margin:.1em 0 .2em}
+.ward .lead{color:var(--muted);margin:0}
+.badge{display:none;margin-top:6px;font-size:.8em;font-weight:800;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:2px 8px;transform:rotate(-2deg)}
+.ward.done .badge{display:inline-block}
+.grid{display:grid;gap:8px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--soft);border-radius:12px;padding:10px 12px}
+.card h4{font-size:.95em;margin-bottom:3px}
+.card p{margin:0;font-size:.93em}
+.scale{display:flex;border-radius:10px;overflow:hidden;margin:8px 0}
+.scale span{flex:1;padding:8px 2px;text-align:center;font-size:.72em;font-weight:800;color:#fff;background:var(--wc)}
+.thermo{display:grid;gap:6px}
+.thermo div{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:.9em}
+.thermo b{background:var(--wc);color:#fff;border-radius:8px;padding:4px 6px;text-align:center;font-size:.8em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:.88em}
+.chip b{color:var(--wc)}
+/* deck */
+.deck{text-align:center}
+.fc{width:100%;min-height:150px;border:2px solid var(--wc);border-radius:16px;background:var(--surface);padding:14px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fc .lab{font-size:.7em;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.fc .big{font-size:1.3em;font-weight:800;line-height:1.25}
+.fc.on{background:var(--wc);color:#fff;border-color:var(--wc)}
+.fc.on .lab{color:#fff;opacity:.85}
+.fc .eg{font-style:italic;font-size:.95em}
+.ctl{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:42px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cnt{font-size:.85em;color:var(--muted);font-weight:700;min-width:56px}
+details{margin-top:8px;text-align:left}
+summary{cursor:pointer;font-weight:700;font-size:.92em;padding:6px 0}
+.list{display:grid;gap:6px;font-size:.92em}
+.list div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.list s{color:var(--muted)}.list b{color:var(--wc)}.list i{display:block;color:var(--muted)}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match>div{display:grid;gap:6px;align-content:start}
+.mb{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:8px;min-height:48px;font-size:.88em;font-weight:600;text-align:left}
+.mb.sel{border-color:var(--accent);background:var(--soft)}
+.mb.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.mb.bad{border-color:var(--no);background:var(--nobg)}
+/* quiz */
+.score{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+.score .sc,.score .end{font-weight:800;font-size:.92em}
+.meter{flex:1;min-width:80px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--wc);transition:width .3s}
+.exs{counter-reset:q;display:grid;gap:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;counter-increment:q}
+.q.c{background:var(--okbg);border-color:var(--ok)}.q.w{background:var(--nobg);border-color:var(--no)}
+.kind{font-size:.68em;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.q .t{font-weight:700;margin:.2em 0 .5em}
+.q .t::before{content:counter(q) ". ";color:var(--accent)}
+.opts{display:grid;gap:6px}
+.opt{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-weight:600;min-height:44px;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tiles.ans{min-height:46px;border:2px dashed var(--line);border-radius:10px;padding:6px}
+.tile{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;min-height:40px;color:var(--ink)}
+.tile.right{border-color:var(--ok);background:var(--okbg)}.tile.wrong{border-color:var(--no);background:var(--nobg);text-decoration:line-through}
+.fb{margin:.5em 0 0;font-size:.93em}.fb:empty{display:none}
+.fb .ok{color:var(--ok)}.fb .no{color:var(--no)}
+/* paragraphs */
+.sw{display:inline-flex;border:2px solid var(--wc);border-radius:10px;overflow:hidden;margin:6px 0}
+.sw button{border:0;background:none;padding:6px 14px;font-weight:800;min-height:40px;color:var(--ink)}
+.sw button[aria-pressed="true"]{background:var(--wc);color:#fff}
+.para{background:var(--soft);border-radius:12px;padding:12px;min-height:120px}
+.chg{font-size:.88em;color:var(--muted)}
+/* builder */
+.field{display:grid;gap:4px;margin:8px 0;font-size:.9em;font-weight:700}
+select,input[type=text]{font:inherit;width:100%;padding:9px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:44px}
+.out{background:var(--soft);border-left:5px solid var(--wc);border-radius:10px;padding:12px;margin-top:8px}
+.week label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93em}
+.week input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--brand)}
+.mw{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:.92em}
+.mw button{border:0;background:none;font-weight:800;color:var(--no);min-height:36px}
+.note{font-size:.86em;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.dept{margin:44px 0 0;padding:14px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.dept .no{font-size:.74em;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.8}
+.dept h2{font-size:1.5em;font-weight:800;margin:.15em 0}
+.dept p{margin:0;opacity:.9;font-size:.95em}
+.mapdept{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:12px 0 6px}
+.mapdept:first-child{margin-top:0}
+.ward .tag{font-size:.74em;font-weight:700;color:var(--muted);margin-left:6px}
+.found{display:grid;gap:6px;margin-top:8px;font-size:.92em}
+.found a{display:block;background:var(--soft);border-radius:10px;padding:8px 10px;color:var(--ink);text-decoration:none}
+.found a i{display:block;color:var(--muted);font-size:.88em}
+.found a span{font-size:.78em;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div id="pv-bar" style="background:#10213f;color:#fff;font:600 14px/1.4 system-ui,-apple-system,sans-serif;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between">
+<span>🔓 <b style="color:#F7931E">FREE PREVIEW</b> · The English Clinic · 3 of 26 wards</span>
+<a href="../index.html?buy=english-clinic#pricing" style="background:#F7931E;color:#10213f;text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800">Unlock all 26 for ₦2,800 →</a></div>
+<header class="top">
+  <svg class="cross" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="20" rx="1.5" fill="#35C29E"/><rect x="2" y="9" width="20" height="6" rx="1.5" fill="#35C29E"/></svg>
+  <b>The English Clinic</b><span class="sp"></span>
+  <span class="stat"><span id="xp">0</span> XP · <span id="dis">0</span>/<span id="tot">26</span></span>
+  <button id="fsDown" type="button" aria-label="Smaller text">A−</button><button id="fsUp" type="button" aria-label="Larger text">A+</button><button id="boldBtn" type="button" aria-pressed="false">Bold</button>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">Basic to Advanced English · interactive edition · 26 wards in 3 departments</p>
+  <h1>The English <span>Clinic</span></h1>
+  <p>Every plain sentence is a patient. In each ward you examine it, prescribe the stronger word, repair the grammar and discharge it sounding professional. Flip the cards, play the match game, then take the ward test. Everything marks itself.</p>
+  <div class="box"><h3>How the Clinic is organised</h3>
+    <div class="thermo"><div><b>Dept 1</b><span><b>Foundations.</b> Grammar, extra words, Nigerian English, confused words and pronunciation.</span></div><div><b>Dept 2</b><span><b>Vocabulary.</b> Word upgrades, word partners, describing places, people and feelings, vivid verbs, C1 and C2 words, idioms.</span></div><div><b>Dept 3</b><span><b>Professional and academic.</b> Formal style, linking, flow, hedging, reporting verbs, academic words, talks and whole paragraphs.</span></div></div>
+    <p class="note">Each ward: read the graphic, flip the cards, clear a match board, then pass the test with 80% to be discharged. About 20 minutes per ward.</p>
+  </div>
+  <div class="box"><h3>The three upgrades that started it</h3>
+    <svg class="stairs" viewBox="0 0 320 150" role="img" aria-label="Three steps from basic to advanced">
+      <rect x="6" y="104" width="100" height="40" rx="6"/><rect x="110" y="64" width="100" height="80" rx="6"/><rect class="topstep" x="214" y="24" width="100" height="120" rx="6"/>
+      <text x="56" y="122" text-anchor="middle" font-size="10" font-weight="700">It is hard</text><text x="56" y="135" text-anchor="middle" font-size="10" font-weight="700">to say</text>
+      <text x="160" y="88" text-anchor="middle" font-size="10" font-weight="700">It is difficult</text><text x="160" y="101" text-anchor="middle" font-size="10" font-weight="700">to know</text>
+      <text x="264" y="60" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">It is difficult</text><text x="264" y="74" text-anchor="middle" font-size="10.5" font-weight="800" style="fill:#fff">to determine</text>
+      <text x="56" y="98" text-anchor="middle" font-size="9">BASIC</text><text x="160" y="58" text-anchor="middle" font-size="9">BETTER</text><text x="264" y="18" text-anchor="middle" font-size="9">ADVANCED</text>
+    </svg>
+    <div class="list">
+      <div><s>It is hard to say</s> → <b>It is difficult to determine</b><i>It is difficult to determine the exact cause of death without an autopsy.</i></div>
+      <div><s>This is a big problem</s> → <b>This constitutes a significant challenge</b><i>High staff turnover constitutes a significant challenge for continuity of care.</i></div>
+      <div><s>We need to study this</s> → <b>This warrants further investigation</b><i>The sharp rise in cases among teenagers warrants further investigation.</i></div>
+    </div>
+    <p class="note">The pattern: swap general verbs (is, say, get, do, make) and vague adjectives (big, good, bad) for exact ones.</p>
+  </div>
+  <div class="box"><h3>Ward map</h3><div id="map"></div></div>
+  <div class="box"><h3>Find a word</h3><label class="field">Type any word or phrase to see where it is taught<input type="text" id="find" placeholder="e.g. affect, bustling, hedge, hit it off" autocomplete="off"></label><div class="found" id="found"></div></div>
+</section>
+<div id="wards"></div>
+
+<section id="pv-lock" style="margin:18px auto;max-width:860px;background:#fff;border:2px dashed #F7931E;border-radius:18px;padding:18px 18px 20px;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#1d2433">
+<p style="margin:0 0 4px;font-weight:800;font-size:1.15rem">🔒 23 more wards are waiting in the full course</p>
+<p style="margin:0 0 10px;color:#5b6477">You've tried the preview. Unlock everything in The English Clinic: all 26 wards, all exercises and your progress tracker, for life.</p>
+<ul style="list-style:none;padding:0;margin:0 0 14px;max-height:260px;overflow:auto"><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 2: Extra words</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 3: Nigerian to international English</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 4: Confused words</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 5: Pronunciation</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 7: Everyday word partners</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 8: Strong pairs</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 9: Describing places</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 10: Describing people</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 11: Feelings, senses and weather</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 12: Vivid verbs</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 13: Advanced words: C1</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 14: Advanced words: C2</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 15: Rare and powerful words</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 16: Idioms and expressions</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 18: Formal and objective style</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 19: Linking words</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 20: Cohesion and coherence</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 21: Hedging</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 22: Reporting verbs</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 23: Academic word bank</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 24: Research word partners</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 25: Talks and presentations</li><li style="padding:6px 0;border-bottom:1px solid #e9edf3">🔒 Ward 26: Whole paragraphs</li></ul>
+<a href="../index.html?buy=english-clinic#pricing" style="display:inline-block;background:#F7931E;color:#10213f;text-decoration:none;border-radius:12px;padding:13px 18px;font-weight:800">Unlock the full course for ₦2,800 →</a>
+<a href="../index.html?buy=bundle#pricing" style="display:inline-block;margin:8px 0 0 4px;color:#10213f;font-weight:700">or get all 6 courses for ₦14,000</a></section><section class="ward" id="daily" style="--wc:#E4572E">
+  <span class="no">Daily dose</span><h2>Five a day</h2><p class="lead">Five random questions from all wards. Fifteen minutes a day is enough.</p>
+  <div class="score"><span class="sc" id="dScore">0 / 5</span><button class="btn" id="dGo" type="button">New dose</button></div>
+  <div class="exs" id="dList"></div>
+</section>
+
+<section class="ward" id="plan" style="--wc:#3066BE">
+  <span class="no">Treatment plan</span><h2>Your practice week</h2><p class="lead">Tick each day as you finish it.</p>
+  <div class="box week" id="week"></div>
+  <div class="box"><h3>My words</h3><p class="note">Tap the star on any flip card to save it here.</p><div id="mywords"></div></div>
+  <div class="box"><h3>Free lessons worth following</h3>
+    <div class="chips"><a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/user/bbclearningenglish">BBC Learning English</a><a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/c/EnglishwithLucy">English with Lucy</a><a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/c/Oxfordonlineenglish1">Oxford Online English</a><a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/@BritishCouncilEnglish">British Council</a></div>
+    <p class="note">A word of caution: advanced does not always mean better. Use the advanced word only when it is more precise, and never stack several in one sentence.</p>
+  </div>
+  <p><button class="btn ghost" id="resetAll" type="button">Reset all progress</button></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var P="eclinic2:";
+var store={get:function(k,d){try{var v=localStorage.getItem(P+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));}catch(e){}}};
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;if(tag==="button")e.type="button";return e;}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},1800);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+var canSpeak=false;try{canSpeak=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance==="function";}catch(e){}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).split(" / ")[0]);u.lang="en-GB";u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
+
+var PAL=["#0B7A62","#1F7AC2","#6A3FB5","#C2255C","#D7263D","#B26A00","#3F51B5","#A0349C","#2E8B57","#00838F","#E4572E","#7A4FA3","#5C6B00"];
+function card(t,b){return '<div class="card"><h4>'+t+'</h4><p>'+b+'</p></div>';}
+function grid(a){return '<div class="grid">'+a.join("")+'</div>';}
+
+/* deck rows: [front, back, example]   quiz: ["m",q,[opts],0,why] · ["x",sentence,extraWord,why] · ["o",sentence,why] · ["s",word,[syllables],stressIndex] */
+var DEPT=[["Foundations", "Fix the errors that cost marks and credibility: grammar, extra words, Nigerian English, confused words and pronunciation."], ["Vocabulary", "Build a wide, precise vocabulary: upgrades, natural word partners, describing places, people and feelings, vivid verbs, C1 and C2 words, and idioms."], ["Professional and academic English", "Write and speak like a professional: formal style, linking, flow, hedging, reporting verbs, academic words, talks and whole paragraphs."]];
+var W=[
+{d:0,t:"Grammar repairs",s:"Grammar",lead:"Uncountable nouns, tenses, agreement and prepositions.",yt:"common grammar mistakes English uncountable nouns present perfect since for subject verb agreement",lab:["Wrong","Right"],
+gfx:'<div class="box"><h3>Four quick rules</h3>'+grid([card("No plural -s","advice · information · equipment · furniture · research · evidence · feedback · staff"),card("since or for?","<b>since</b> + a point: since 2024<br><b>for</b> + a length: for two years<br>Both need <i>have been</i>."),card("Singular subjects","each · everybody · one of my friend<b>s</b> + singular verb: <i>has, is, does</i>"),card("Fixed prepositions","congratulations <b>on</b> · interested <b>in</b> · good <b>at</b> · married <b>to</b> · look forward to hear<b>ing</b>")])+'</div>',
+deck:[["He gave me good advices","He gave me good advice","Uncountable. Or: some pieces of advice."],["The equipments are new","The equipment is new","Uncountable, singular verb."],["The staffs are on strike","The staff are on strike","Or: the staff members."],["He has many researches","He has done a lot of research","Or: many studies."],["We need more evidences","We need more evidence","Uncountable."],["The trainings were useful","The training was useful","Or: the training sessions were useful."],["I have seen him yesterday","I saw him yesterday","A finished time takes the simple past."],["I am working here since 2024","I have been working here since 2024","'Since' + ongoing action needs the present perfect."],["Did you went there?","Did you go there?","After 'did', use the base verb."],["I am knowing the answer","I know the answer","State verbs do not take -ing."],["He has went home","He has gone home","The past participle of go is gone."],["If I was you","If I were you","Unreal conditions use 'were'."],["If I will see him, I will tell him","If I see him, I will tell him","No 'will' in the if-clause."],["I use to wake up at 5","I usually wake up at 5","'Used to' is only for past habits."],["Each of the patients have a file","Each of the patients has a file","'Each' is singular."],["One of my friend is a nurse","One of my friends is a nurse","one of + plural noun + singular verb."],["Me and my wife went","My wife and I went","Subject form 'I'; put yourself last."],["Between you and I","Between you and me","After a preposition, use 'me'."],["Congratulations for your promotion","Congratulations on your promotion","congratulations on."],["I look forward to hear from you","I look forward to hearing from you","'to' is a preposition here: + -ing."],["He is good in statistics","He is good at statistics","good at."],["I will call you on Monday by 10am","I will call you on Monday at 10 a.m.","at = exact time; by = not later than."],["She made me to sign the form","She made me sign the form","make + person + base verb."],["Can you tell me where is the lab?","Can you tell me where the lab is?","Indirect questions use statement order."]],
+q:[["m","Which is correct?",["She gave me a lot of useful advice.","She gave me many useful advices.","She gave me an useful advice."],0,"'Advice' is uncountable."],
+["m","The new equipment ___ arrived.",["has","have","are"],0,"'Equipment' is uncountable and singular."],
+["m","I ___ the patient yesterday.",["saw","have seen","have saw"],0,"'Yesterday' is a finished time: simple past."],
+["m","I ___ at this clinic since 2024.",["have been working","am working","work"],0,"since + ongoing action: present perfect continuous."],
+["m","I have lived in Ilorin ___ ten years.",["for","since","from"],0,"for + a length of time."],
+["m","Did you ___ the results?",["see","saw","seen"],0,"After 'did', use the base verb."],
+["m","Each of the nurses ___ a uniform.",["has","have","are having"],0,"'Each' takes a singular verb."],
+["m","One of my ___ is a pharmacist.",["friends","friend","friend's"],0,"one of + plural noun."],
+["m","___ will present tomorrow.",["Tunde and I","Me and Tunde","Myself and Tunde"],0,"Subject form, and yourself last."],
+["m","Congratulations ___ your new appointment!",["on","for","to"],0,"congratulations on."],
+["m","I look forward to ___ from you.",["hearing","hear","heard"],0,"look forward to + -ing."],
+["m","If I ___ you, I would apply now.",["were","was being","am"],0,"Unreal condition: if I were you."],
+["x","She made me to sign the consent form.","to","make + person + base verb, no 'to'."],
+["o","Can you tell me where the lab is?","Indirect question: statement word order."],
+["m","By next year, I ___ my master's.",["will have finished","will finish","am finishing"],0,"Completed before a future time: will have + past participle."],
+["m","You are a doctor, ___?",["aren't you","isn't it","are you not it"],0,"The tag must match the subject and verb."]]},
+
+{d:1,t:"Word upgrades",s:"Words",lead:"One exact verb, adjective, adverb or noun in place of a vague one.",yt:"advanced English vocabulary instead of very formal synonyms academic words",lab:["Basic","Advanced"],
+gfx:'<div class="box"><h3>Four word families</h3>'+grid([card("Verbs","get → <b>obtain, secure</b><br>show → <b>demonstrate, reveal</b>"),card("Adjectives","big → <b>substantial</b><br>bad → <b>adverse, detrimental</b>"),card("Adverbs","very → <b>highly</b><br>about → <b>approximately</b>"),card("Nouns","problem → <b>challenge, concern</b><br>reason → <b>rationale</b>")])+'</div>',
+deck:[["show","demonstrate, illustrate, reveal","The data reveal a sharp rise in cases."],["say","state, assert, contend","The authors contend that screening saves lives."],["get","obtain, acquire, secure","We secured funding for the second phase."],["give","provide, offer, allocate","The ministry allocated funds to rural clinics."],["help","facilitate, support, assist","Training facilitates early diagnosis."],["make worse","exacerbate, aggravate","Poor sanitation exacerbates cholera outbreaks."],["make better","improve, enhance, optimise","The new protocol enhanced patient outcomes."],["reduce","mitigate, alleviate, curb","Nets help curb malaria transmission."],["stop","halt, prevent, avert","Early treatment can avert complications."],["look into","investigate, explore, scrutinise","The panel scrutinised every report."],["point out","highlight, underscore","This underscores the need for surveillance."],["set up","establish, implement","We implemented a new referral system."],["depend on","hinge on, be contingent on","Success is contingent on community buy-in."],["buy","purchase, procure","The state procured 10,000 test kits."],["speed up","accelerate, expedite","Digital records expedite referrals."],["big","substantial, considerable","A substantial number of patients defaulted."],["small","minor, marginal, negligible","The difference was negligible."],["bad","adverse, detrimental","Smoking has detrimental effects."],["very bad","severe, dire, critical","The situation in the ward is dire."],["important","crucial, essential, pivotal","Nurses play a pivotal role."],["hard","challenging, arduous","Data collection was arduous."],["enough","adequate, sufficient","The sample size was sufficient."],["new","novel, innovative","This is a novel approach."],["common","prevalent, widespread","Hypertension is prevalent among adults."],["strong","robust, compelling","The evidence is robust."],["possible","feasible, viable, plausible","Is this plan feasible?"],["careful","meticulous, thorough","Her note-taking is meticulous."],["cheap","affordable, cost-effective","This test is cost-effective."],["very","highly, remarkably","The test is highly sensitive."],["a lot","considerably, substantially","Costs rose considerably."],["mostly","predominantly, largely","Patients were predominantly female."],["about","approximately, roughly","Approximately 40% responded."],["quickly","rapidly, promptly","Patients were promptly referred."],["problem","challenge, concern, setback","Funding remains a major concern."],["reason","rationale, justification","State the rationale for the study."],["way","approach, method, strategy","We used a mixed-methods approach."],["chance","likelihood, probability","The likelihood of relapse is high."],["gap","shortfall, disparity","A disparity in access persists."],["lack","shortage, scarcity, paucity","There is a shortage of trained staff."],["workers","personnel, workforce","The health workforce is shrinking."]],
+q:[["m","Poor sanitation ___ cholera outbreaks. (makes worse)",["exacerbates","alleviates","facilitates"],0,"exacerbate = make worse. alleviate = make less severe."],
+["m","Nets help ___ malaria transmission. (reduce)",["curb","boost","escalate"],0,"curb = limit or reduce."],
+["m","The difference was so small it did not matter. It was ___.",["negligible","substantial","pivotal"],0,"negligible = too small to matter."],
+["m","Hypertension is ___ among adults. (common)",["prevalent","sporadic","obsolete"],0,"prevalent = widespread."],
+["m","The evidence is ___. (strong)",["robust","tenuous","modest"],0,"robust = strong and reliable. tenuous = weak."],
+["m","Success is ___ on community buy-in.",["contingent","consistent","compliant"],0,"contingent on = dependent on."],
+["m","'State the ___ for the study.' (reason)",["rationale","remedy","outcome"],0,"rationale = the reasoning behind a decision."],
+["m","The state ___ 10,000 test kits. (bought)",["procured","prevented","presumed"],0,"procure = obtain or buy, especially officially."],
+["m","Which is the most formal?",["Approximately 40% responded.","About 40% responded.","Like 40% responded."],0,"approximately is the formal form of about."],
+["m","Data collection in the rainy season was ___. (very hard)",["arduous","accessible","adequate"],0,"arduous = needing great effort."],
+["m","'Nurses play a ___ role.' Choose the strongest word.",["pivotal","marginal","minor"],0,"pivotal = central, of crucial importance."],
+["m","Early treatment can ___ complications. (stop before they happen)",["avert","amplify","assert"],0,"avert = prevent something bad."],
+["o","The panel scrutinised every report.","scrutinise = examine very closely."],
+["o","The new protocol enhanced patient outcomes.","enhance = make better."]]},
+
+{d:2,t:"Phrase upgrades",s:"Phrases",lead:"Whole phrases for research writing, talks, meetings and emails.",yt:"formal English phrases academic writing professional emails",lab:["Basic","Advanced"],
+gfx:'<div class="box"><h3>Match the phrase to the room</h3><div class="thermo"><div><b>Chat</b><span>We need to look at this again.</span></div><div><b>Meeting</b><span>I think we should review this.</span></div><div><b>Email</b><span>I would suggest that we revisit this.</span></div><div><b>Report</b><span>This warrants further investigation.</span></div></div><p class="note">The more formal the setting, the more exact the phrase.</p></div>',
+deck:[["We found that","Our findings indicate that","Our findings indicate that adherence drops after the third month."],["This shows that","This suggests / demonstrates that","This suggests that distance is the main barrier."],["This proves","This provides strong evidence that","This provides strong evidence that reminders work."],["Many people","A substantial proportion of participants","A substantial proportion of participants had never been screened."],["A lot of research","A growing body of evidence","A growing body of evidence links air pollution to stroke."],["Not much is known about","There is a paucity of data on","There is a paucity of data on adolescent mental health in Nigeria."],["This is linked to","This is associated with","Low birth weight is associated with maternal anaemia."],["This causes","This contributes to / gives rise to","Poor drainage gives rise to mosquito breeding sites."],["The results are the same as","The results are consistent with","Our results are consistent with earlier studies in Ghana."],["We looked at","We examined / assessed","We examined 1,200 case files from 2020 to 2025."],["We used","We employed","We employed a stratified random sampling technique."],["This went up","This rose markedly","Clinic attendance rose markedly after the fee waiver."],["A weak point of this study","A limitation of this study","A limitation of this study is its small sample."],["More work is needed","Further research is warranted","Further research is warranted in rural settings."],["Let me start","Allow me to begin by","Allow me to begin by sharing a short story from the ward."],["I want to talk about","Today, I would like to address","Today, I would like to address vaccine hesitancy."],["Everybody knows","It is widely acknowledged that","It is widely acknowledged that prevention is cheaper than cure."],["I think","I would argue that","I would argue that every resident doctor needs basic statistics."],["I don't agree","I respectfully disagree","I respectfully disagree; the data point the other way."],["What I mean is","To put it another way","To put it another way, one in five patients never returns."],["I want to ask","I would like to enquire","I would like to enquire about the application deadline."],["Sorry for the late reply","Apologies for the delayed response","Apologies for the delayed response; I was on call this weekend."],["Can we change the date?","Would it be possible to reschedule?","Would it be possible to reschedule our meeting to Thursday?"],["As I said before","As previously mentioned","As previously mentioned, the venue has changed."],["Tell me if you need anything","Please do not hesitate to contact me","Please do not hesitate to contact me if you need anything further."],["We have a problem","We are facing a setback","We are facing a setback with the data collection timeline."],["Please get back to me","I look forward to your response","I have attached my CV and look forward to your response."],["I need help with","I would appreciate your assistance with","I would appreciate your assistance with the ethics form."]],
+q:[["m","Choose the advanced version of: 'We found that…'",["Our findings indicate that…","We have seen that…","It was found out that…"],0,"'Our findings indicate' is the standard research phrase."],
+["m","Which fits a research paper best?",["There is a paucity of data on adolescent mental health.","Nobody really knows much about adolescent mental health.","Adolescent mental health data is not much."],0,"'A paucity of data' = very little data, in a formal register."],
+["m","You are replying to an email three days late. Start with:",["Apologies for the delayed response.","Sorry I am just seeing this.","Sorry for late reply sir."],0,"Polite, complete and standard."],
+["m","In a meeting, the politest way to disagree is:",["I respectfully disagree; the data point the other way.","You are wrong.","That is not correct at all."],0,"State the disagreement, then the reason."],
+["m","'This went up' in a results section becomes:",["This rose markedly","This climbed up very well","This went high"],0,"'Rose markedly' is precise and formal."],
+["m","Upgrade 'More work is needed.'",["Further research is warranted.","More works are needed.","We need plenty more work."],0,"'Warranted' = justified by the evidence."],
+["o","I would like to enquire about the application deadline.","A formal opening for an email request."],
+["o","Our results are consistent with earlier studies in Ghana.","'Consistent with' replaces 'the same as'."],
+["m","Which phrase opens a talk well?",["Allow me to begin by sharing a short story.","So let me just start now.","OK, I want to talk."],0,"'Allow me to begin by' + -ing."],
+["m","'To put it another way' is used to:",["explain the same idea more simply","add a new, different point","end the talk"],0,"It signals a clarification."],
+["m","Pick the best closing line for an email:",["Please do not hesitate to contact me if you need anything further.","Tell me if you need anything.","Holla if there is anything."],0,"The standard formal closing."],
+["o","Would it be possible to reschedule our meeting to Thursday?","A polite request uses 'Would it be possible to…'."]]}];
+
+var PARAS=[["Research abstract","We did a study to look at why pregnant women don't come for antenatal care. We asked 300 women questions. We found that many of them live far away and don't have money for transport. This is a big problem and we need to do more studies.","This cross-sectional study examined the barriers to antenatal care attendance. A structured questionnaire was administered to 300 pregnant women. Our findings indicate that distance and transport costs were the principal barriers. This constitutes a significant challenge to maternal health, and warrants further investigation.","did a study to look at → examined; asked questions → administered a questionnaire; big problem → significant challenge."],
+["Professional email","Hello sir, I am sending this mail to ask about the job. I want to know if I can still apply because I saw it late. Please get back to me fast. Thanks.","Dear Dr. Okafor, I am writing to enquire about the Monitoring and Evaluation Officer position. As I came across the advertisement after the stated date, I would be grateful to know whether applications are still being accepted. I look forward to your response. Kind regards, [your name].","A named greeting; 'sending this mail to ask' → 'writing to enquire'; 'get back to me fast' → 'I look forward to your response'."],
+["Opening a health talk","Good morning everybody. Today I want to talk about high blood pressure. It is very common and a lot of people don't know they have it. So let's start.","Good morning, everyone, and thank you for being here. Today, I would like to address a condition that often goes unnoticed until it causes harm: high blood pressure. Allow me to begin with a simple question. When did you last check yours?","A thank-you; 'talk about' → 'address'; a question to engage the audience."],
+["Personal statement","I am a doctor and I like research. I have been teaching data analysis for some years. I want to study epidemiology because I want to help my country. Your school is very good so I want to come there.","As a medical doctor who has taught data analysis to healthcare professionals since [year], I have seen how sound evidence can transform clinical practice. I wish to pursue a master's in epidemiology to strengthen my methodological skills and contribute to disease surveillance in Nigeria. Your programme's emphasis on applied research aligns closely with these goals.","'I like research' became concrete experience; 'help my country' became a specific aim; 'very good' became a precise reason."],
+["M&E report summary","The project did well in some areas but not in others. More women came to the clinic but not many came back for the second visit. The workers said they don't have enough drugs. We think the project should continue but they should fix the drug problem.","The project achieved mixed results. First antenatal visits increased substantially; however, retention to the second visit remained low. Health workers consistently reported stock-outs of essential medicines. We recommend that the project be extended, contingent on a reliable supply chain for essential medicines.","'did well in some areas' → 'achieved mixed results'; 'came back' → 'retention'; a clear, conditional recommendation."],
+["Asking a senior colleague","Good afternoon sir. Please I want to beg you to help me write a reference letter. I need it urgently for my school application. I will be very grateful.","Good afternoon, Professor [name]. I am applying for a master's in epidemiology, and I would be honoured if you would consider writing a reference for me. The deadline is [date]. I am happy to send my CV and a summary of our work together. Thank you for considering this request.","No 'please I want to beg'; a specific purpose; a clear deadline; an offer to make the task easier."],
+["Hedged conclusion","Our study proves that mobile phone reminders make patients come back. All clinics should use them because they will stop people defaulting.","Our findings suggest that mobile phone reminders may improve return rates. Although further evaluation is needed, clinics could consider adopting reminders as a low-cost measure to reduce default.","proves → suggest; make → may improve; should → could consider."],
+["Essay paragraph (formal style)","I think kids in villages don't go to school because of lots of things. Their dads need them on the farm and schools are far. Why does the government not do something? It's really sad.","Rural school attendance remains low for several reasons. Many fathers rely on their children's labour on family farms, and schools are often located far from villages. Government intervention, such as school transport or flexible term dates, could address both barriers.","I think → removed; kids/dads → children/fathers; lots of things → several reasons; the question became a recommendation; 'really sad' (emotion) was deleted."],
+["IELTS Speaking: describe your city","My city is nice. It is very busy and there are many people. Some places are old and not good. But I like it because it is fun and the food is very nice.","I live in Lagos, a vibrant, cosmopolitan city that is bustling from dawn until late at night. Some older districts are rather dilapidated and overcrowded, but the city has a real energy. What I love most is the food: the street suya is tangy, fiery and absolutely delicious.","nice → vibrant, cosmopolitan; busy → bustling; old and not good → dilapidated; very nice → tangy, fiery, absolutely delicious."],
+["Complaint email","Good day. I bought a fridge from your shop and it is not working well since. I have called many times but nobody answer me. I need my money back fast or I will report you.","Dear Customer Service Manager, I am writing to complain about a refrigerator I purchased from your Ikeja branch on 3 November (receipt no. 4471). The appliance has not cooled properly since delivery, and my four calls to your service line have not been returned. I would therefore like a full refund or a replacement within ten working days. I look forward to your prompt response. Yours faithfully, [name]","Clear purpose; exact facts (date, receipt, four calls); a firm, specific request with a deadline instead of a threat."],
+["Literature review paragraph","Many people wrote about mobile money. Musa said it helps poor people. But Eze said it does not help them. I think they are both right. Mobile money is good but it has problems.","A growing body of research has examined the effects of mobile money on low-income households. Musa (2019) argues that it improves access to savings, whereas Eze (2023) contends that high transaction fees limit these benefits for the poorest users. These findings are not necessarily contradictory: the benefits of mobile money may depend on the cost of each transaction.","said → argues / contends (reporting verbs); But → whereas (one-sentence contrast); I think → hedged interpretation; 'These findings' links back to both studies."]
+];
+
+var TALK={Open:["Good morning, everyone, and thank you for being here.","Allow me to begin with a simple question.","Consider this fact before we start."],Topic:["Today, I would like to address","In the next few minutes, I want to explain","My talk today focuses on"],Move:["This brings me to my main point:","Let us now turn to what we can do:","To illustrate this, consider one example:"],Close:["To draw this to a close, I would urge each of you to act this week.","In summary, small steps taken early prevent big problems later.","I will leave you with this thought: what you do not measure, you cannot manage."]};
+
+/* ---------- state ---------- */
+var res=store.get("res",{}),bonus=store.get("bonus",0),saved=store.get("saved",[]);
+function stats(i){var r=res[i]||{},n=W[i].q.length,c=0,a=0;for(var k=0;k<n;k++){if(r[k]){a++;if(r[k]==="c")c++;}}return {n:n,c:c,a:a,done:a===n&&c/n>=0.8};}
+function xp(){var x=bonus;W.forEach(function(_,i){x+=stats(i).c*10;});return x;}
+function addBonus(n){bonus+=n;store.set("bonus",bonus);$("#xp").textContent=xp();}
+
+/* ---------- question renderer ---------- */
+function renderQ(ex,sv,onDone){
+  var q=el("div","q"),type=ex[0],fb=el("p","fb");
+  function finish(ok,ans,why,silent){q.classList.add(ok?"c":"w");fb.innerHTML=(ok?'<b class="ok">Correct.</b> ':'<b class="no">Not quite.</b> '+(ans?'Answer: <b>'+esc(ans)+'</b>'+(/[.?!]$/.test(ans)?' ':'. '):''))+esc(why||"");if(!silent)onDone(ok);}
+  if(type==="m"){
+    q.innerHTML='<span class="kind">Choose</span><p class="t">'+esc(ex[1])+'</p>';
+    var box=el("div","opts"),btns=shuffle(ex[2].map(function(_,i){return i;})).map(function(i){var b=el("button","opt",ex[2][i]);b.dataset.i=i;box.appendChild(b);return b;});
+    var lock=function(ch){btns.forEach(function(b){b.disabled=true;if(+b.dataset.i===ex[3])b.classList.add("right");else if(b===ch)b.classList.add("wrong");});};
+    btns.forEach(function(b){b.addEventListener("click",function(){var ok=+b.dataset.i===ex[3];lock(b);finish(ok,ok?"":ex[2][ex[3]],ex[4]);});});
+    q.appendChild(box);if(sv){lock(null);finish(sv==="c","",ex[4],true);}
+  } else if(type==="x"){
+    q.innerHTML='<span class="kind">Tap the word that should not be there</span><p class="t">Find the extra word.</p>';
+    var row=el("div","tiles"),fixed=ex[1].replace(new RegExp("\\s"+ex[2]+"\\b"),""),done=false;
+    var ts=ex[1].split(" ").map(function(w){var t=el("button","tile",w);row.appendChild(t);return t;});
+    var mark=function(ch){done=true;var hit=false;ts.forEach(function(t){t.disabled=true;if(!hit&&t.textContent.replace(/[.,?!]/g,"")===ex[2]){t.classList.add(ch===t||!ch?"wrong":"wrong");hit=true;t.style.opacity=".75";}else if(t===ch){t.classList.add("wrong");}});};
+    ts.forEach(function(t){t.addEventListener("click",function(){if(done)return;var ok=t.textContent.replace(/[.,?!]/g,"")===ex[2];mark(ok?null:t);if(ok)t.classList.replace("wrong","right"),t.style.textDecoration="line-through";finish(ok,fixed,ex[3]);if(ok)fb.innerHTML+=' <br>Now it reads: <b>'+esc(fixed)+'</b>';});});
+    q.appendChild(row);if(sv){mark(null);finish(sv==="c",fixed,ex[3],true);}
+  } else if(type==="o"){
+    q.innerHTML='<span class="kind">Tap the words into order</span><p class="t">Build the sentence.</p>';
+    var words=ex[1].split(" "),ans=el("div","tiles ans"),pool=el("div","tiles"),sh=shuffle(words);if(sh.join(" ")===ex[1])sh.reverse();
+    sh.forEach(function(w){var t=el("button","tile",w);t.addEventListener("click",function(){if(q.classList.contains("c")||q.classList.contains("w"))return;(t.parentNode===pool?ans:pool).appendChild(t);
+      if(!pool.children.length){var got=$$(".tile",ans).map(function(x){return x.textContent;}).join(" ");$$(".tile",ans).forEach(function(x){x.disabled=true;});finish(got===ex[1],ex[1],ex[2]);}});pool.appendChild(t);});
+    q.appendChild(ans);q.appendChild(pool);if(sv){pool.innerHTML="";ans.textContent=ex[1];finish(sv==="c","",ex[2],true);}
+  } else {
+    var say=ex[2].map(function(s,i){return i===ex[3]?s.toUpperCase():s;}).join("-");
+    q.innerHTML='<span class="kind">Tap the stressed syllable</span><p class="t">'+esc(ex[1])+'</p>';
+    var r2=el("div","tiles"),sb=ex[2].map(function(s,i){var t=el("button","tile",s);t.addEventListener("click",function(){lk(t);finish(i===ex[3],say,"Say: "+say+".");});r2.appendChild(t);return t;});
+    var lk=function(ch){sb.forEach(function(t,i){t.disabled=true;if(i===ex[3])t.classList.add("right");else if(t===ch)t.classList.add("wrong");});};
+    if(canSpeak){var l=el("button","btn ghost","Listen");l.addEventListener("click",function(){speak(ex[1]);});r2.appendChild(l);}
+    q.appendChild(r2);if(sv){lk(null);finish(sv==="c","","Say: "+say+".",true);}
+  }
+  q.appendChild(fb);return q;
+}
+
+/* ---------- deck ---------- */
+function buildDeck(host,w,wi){
+  var order=w.deck.map(function(_,i){return i;}),pos=0,flipped=false;
+  var wrap=el("div","box deck");wrap.innerHTML='<h3 style="text-align:left">Flip cards</h3>';
+  var fc=el("button","fc"),ctl=el("div","ctl"),prev=el("button","btn ghost","←"),cnt=el("span","cnt"),next=el("button","btn ghost","→"),shf=el("button","btn ghost","Shuffle"),star=el("button","btn ghost","☆ Save"),lis=el("button","btn ghost","Listen");
+  prev.setAttribute("aria-label","Previous card");next.setAttribute("aria-label","Next card");
+  function key(d){return d[0]+" → "+d[1];}
+  function draw(){var d=w.deck[order[pos]];fc.classList.toggle("on",flipped);
+    fc.innerHTML=flipped?'<span class="lab">'+esc(w.lab[1])+'</span><span class="big">'+esc(d[1])+'</span>'+(d[2]?'<span class="eg">'+esc(d[2])+'</span>':''):'<span class="lab">'+esc(w.lab[0])+' · tap to flip</span><span class="big">'+esc(d[0])+'</span>';
+    cnt.textContent=(pos+1)+" / "+order.length;var on=saved.indexOf(key(d))>-1;star.textContent=on?"★ Saved":"☆ Save";star.classList.toggle("on",on);}
+  fc.addEventListener("click",function(){flipped=!flipped;draw();});
+  prev.addEventListener("click",function(){pos=(pos+order.length-1)%order.length;flipped=false;draw();});
+  next.addEventListener("click",function(){pos=(pos+1)%order.length;flipped=false;draw();});
+  shf.addEventListener("click",function(){order=shuffle(order);pos=0;flipped=false;draw();});
+  star.addEventListener("click",function(){var k=key(w.deck[order[pos]]),i=saved.indexOf(k);if(i>-1)saved.splice(i,1);else saved.push(k);store.set("saved",saved);draw();drawWords();});
+  lis.addEventListener("click",function(){var d=w.deck[order[pos]];speak(w.sayFront?d[0]:(d[2]||d[1]));});
+  [prev,cnt,next,shf,star].forEach(function(x){ctl.appendChild(x);});if(canSpeak)ctl.appendChild(lis);
+  wrap.appendChild(fc);wrap.appendChild(ctl);
+  var det=el("details");det.innerHTML='<summary>See all '+w.deck.length+' as a list</summary><div class="list">'+w.deck.map(function(d){return '<div><s>'+esc(d[0])+'</s> → <b>'+esc(d[1])+'</b>'+(d[2]?'<i>'+esc(d[2])+'</i>':'')+'</div>';}).join("")+'</div>';
+  if(w.plain)$$("s",det).forEach(function(s){var b=document.createElement("span");b.style.fontWeight="700";b.textContent=s.textContent;s.parentNode.replaceChild(b,s);});
+  wrap.appendChild(det);host.appendChild(wrap);draw();
+}
+function buildMatch(host,w){
+  var wrap=el("div","box");wrap.innerHTML='<h3>Match game</h3><p class="note">Tap one on the left, then its partner on the right. +20 XP for a full board.</p>';
+  var board=el("div","match"),again=el("button","btn ghost","New board");
+  function deal(){board.innerHTML="";var pick=shuffle(w.deck).slice(0,5),L=el("div"),R=el("div"),sel=null,left=5;
+    pick.forEach(function(d,i){var b=el("button","mb",d[0]);b.dataset.k=i;L.appendChild(b);});
+    shuffle(pick.map(function(d,i){return [d[1],i];})).forEach(function(p){var b=el("button","mb",p[0]);b.dataset.k=p[1];R.appendChild(b);});
+    board.appendChild(L);board.appendChild(R);
+    L.addEventListener("click",function(e){var b=e.target.closest(".mb");if(!b||b.disabled)return;$$(".sel",L).forEach(function(x){x.classList.remove("sel");});b.classList.add("sel");sel=b;});
+    R.addEventListener("click",function(e){var b=e.target.closest(".mb");if(!b||b.disabled)return;if(!sel){toast("Tap a card on the left first");return;}
+      if(b.dataset.k===sel.dataset.k){[b,sel].forEach(function(x){x.classList.remove("sel");x.classList.add("ok");x.disabled=true;});sel=null;if(--left===0){addBonus(20);toast("Board cleared! +20 XP");}}
+      else{b.classList.add("bad");setTimeout(function(){b.classList.remove("bad");},500);}});
+  }
+  again.addEventListener("click",deal);wrap.appendChild(board);var p=el("p");p.appendChild(again);wrap.appendChild(p);host.appendChild(wrap);deal();
+}
+function buildPara(host){
+  PARAS.forEach(function(p){var b=el("div","box");b.innerHTML='<h3>'+esc(p[0])+'</h3>';
+    var sw=el("div","sw"),b1=el("button","","Basic"),b2=el("button","","Advanced"),para=el("p","para"),chg=el("p","chg");
+    function set(adv){b1.setAttribute("aria-pressed",adv?"false":"true");b2.setAttribute("aria-pressed",adv?"true":"false");para.textContent=p[adv?2:1];chg.textContent=adv?"What changed: "+p[3]:"Read it aloud, then switch to Advanced and notice what changed.";}
+    b1.addEventListener("click",function(){set(false);});b2.addEventListener("click",function(){set(true);});
+    sw.appendChild(b1);sw.appendChild(b2);b.appendChild(sw);b.appendChild(para);b.appendChild(chg);
+    if(canSpeak){var l=el("button","btn ghost","Listen");l.addEventListener("click",function(){speak(para.textContent);});b.appendChild(l);}
+    host.appendChild(b);set(false);});
+}
+function buildTalk(host){
+  var b=el("div","box");b.innerHTML='<h3>Build a one-minute talk</h3><label class="field">Your topic<input type="text" id="tkTopic" placeholder="e.g. why you should check your blood pressure" maxlength="90"></label>';
+  var sels={};Object.keys(TALK).forEach(function(k){var lab=el("label","field",k==="Move"?"Main point":k),s=document.createElement("select");TALK[k].forEach(function(t){var o=document.createElement("option");o.textContent=t;s.appendChild(o);});lab.appendChild(s);b.appendChild(lab);sels[k]=s;});
+  var out=el("p","out"),sp=el("button","btn ghost","Listen");
+  function draw(){var t=($("#tkTopic",b).value||"").trim()||"[your topic]";out.textContent=sels.Open.value+" "+sels.Topic.value+" "+t+". "+sels.Move.value+" [your key message in one sentence]. "+sels.Close.value+" Thank you.";}
+  b.addEventListener("input",draw);b.addEventListener("change",draw);sp.addEventListener("click",function(){speak(out.textContent.replace(/\[|\]/g,""));});
+  b.appendChild(out);if(canSpeak)b.appendChild(sp);var n=el("p","note","Fill the brackets with your own words, then say it aloud and time yourself.");b.appendChild(n);host.appendChild(b);draw();
+}
+
+/* ---------- wards ---------- */
+var host=$("#wards"),COL=W.map(function(_,i){return PAL[i%PAL.length];});
+$("#tot").textContent=W.length;
+W.forEach(function(w,i){
+  if(i===0||W[i-1].d!==w.d){var dh=el("div","dept");dh.id="dept"+(w.d+1);dh.innerHTML='<span class="no">Department '+(w.d+1)+' of '+DEPT.length+'</span><h2>'+esc(DEPT[w.d][0])+'</h2><p>'+esc(DEPT[w.d][1])+'</p>';host.appendChild(dh);}
+  var sec=el("section","ward");sec.id="w"+(i+1);sec.style.setProperty("--wc",COL[i]);
+  sec.innerHTML='<span class="no">Ward '+(i+1)+' of '+W.length+'</span><span class="tag">'+esc(DEPT[w.d][0])+'</span><h2>'+esc(w.t)+'</h2><p class="lead">'+esc(w.lead)+'</p><span class="badge">DISCHARGED ✓</span>'+(w.gfx||"");
+  if(w.custom==="para")buildPara(sec);
+  buildDeck(sec,w,i);
+  if(w.custom==="talk")buildTalk(sec);
+  buildMatch(sec,w);
+  var tail=el("div");tail.innerHTML='<p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(w.yt)+'">Search YouTube for lessons on this</a></p><div class="score"><span class="sc"></span><div class="meter"><i></i></div><button class="btn ghost rs" type="button">Retry ward</button></div><div class="exs"></div><div class="score"><span class="end"></span>'+(i<W.length-1?'<a class="btn" href="#w'+(i+2)+'">Next: '+esc(W[i+1].s)+' →</a>':'<a class="btn" href="#daily">Daily dose →</a>')+'</div>';
+  sec.appendChild(tail);host.appendChild(sec);fill(i);
+  var rs=$(".rs",sec),armed=false;
+  rs.addEventListener("click",function(){if(!armed){armed=true;rs.textContent="Tap again to reset";setTimeout(function(){armed=false;rs.textContent="Retry ward";},3000);return;}armed=false;rs.textContent="Retry ward";delete res[i];store.set("res",res);fill(i);refresh();});
+});
+function fill(i){var sec=$("#w"+(i+1)),box=$(".exs",sec);box.innerHTML="";
+  W[i].q.forEach(function(ex,k){box.appendChild(renderQ(ex,(res[i]||{})[k],function(ok){res[i]=res[i]||{};res[i][k]=ok?"c":"w";store.set("res",res);var st=stats(i);refresh();
+    if(st.a===st.n)toast(st.done?"Discharged! "+st.c+"/"+st.n:"Finished: "+st.c+"/"+st.n+". Retry for 80% to discharge.");}));});}
+function refresh(){var n=0,m="",cd=-1;
+  W.forEach(function(w,i){var st=stats(i),sec=$("#w"+(i+1));if(st.done)n++;
+    if(w.d!==cd){m+=(cd>-1?'</div>':'')+'<p class="mapdept">'+(w.d+1)+' · '+esc(DEPT[w.d][0])+'</p><div class="wards">';cd=w.d;}
+    $(".sc",sec).textContent=st.c+" / "+st.n+" correct";$(".meter i",sec).style.width=(st.a/st.n*100)+"%";sec.classList.toggle("done",st.done);
+    $(".end",sec).textContent=st.a<st.n?(st.n-st.a)+" questions left":(st.done?"Ward discharged.":"You need "+Math.ceil(st.n*0.8)+" correct to discharge.");
+    var c=2*Math.PI*20;m+='<a class="wt" href="#w'+(i+1)+'" style="--wc:'+COL[i]+'"><svg viewBox="0 0 50 50" aria-hidden="true"><circle class="ring" cx="25" cy="25" r="20"/><circle class="prog" cx="25" cy="25" r="20" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-st.a/st.n))+'"/><text x="25" y="30" text-anchor="middle">'+(st.done?"✓":(i+1))+'</text></svg>'+esc(w.s)+'</a>';});
+  $("#map").innerHTML=m+'</div>';$("#xp").textContent=xp();$("#dis").textContent=n;}
+refresh();
+
+/* ---------- find a word ---------- */
+var IDX=[];W.forEach(function(w,i){w.deck.forEach(function(d){IDX.push([d[0],d[1],d[2]||"",i]);});});
+function norm(x){return String(x).toLowerCase().replace(/[\u2019']/g,"'");}
+$("#find").addEventListener("input",function(){var v=norm(this.value.trim()),h=$("#found");h.innerHTML="";if(v.length<2)return;
+  var hits=IDX.filter(function(r){return norm(r[0]).indexOf(v)>-1||norm(r[1]).indexOf(v)>-1;});
+  if(!hits.length){h.innerHTML='<p class="note">Not in the Clinic yet. Try a shorter part of the word.</p>';return;}
+  hits.slice(0,25).forEach(function(r){var a=el("a");a.href="#w"+(r[3]+1);a.innerHTML='<span>'+esc(W[r[3]].s)+'</span><br><b>'+esc(r[0])+'</b> → '+esc(r[1])+(r[2]?'<i>'+esc(r[2])+'</i>':'');h.appendChild(a);});
+  if(hits.length>25){h.appendChild(el("p","note",(hits.length-25)+" more. Type more letters to narrow it down."));}
+});
+
+/* ---------- daily ---------- */
+function daily(){var pool=[];W.forEach(function(w,i){w.q.forEach(function(ex){pool.push([ex,i]);});});
+  var box=$("#dList"),c=0,a=0;box.innerHTML="";$("#dScore").textContent="0 / 5";
+  shuffle(pool).slice(0,5).forEach(function(p){var q=renderQ(p[0],null,function(ok){a++;if(ok){c++;addBonus(10);}$("#dScore").textContent=c+" / 5"+(a===5?(c>=4?" · Strong dose!":" · Revisit those wards."):"");});
+    q.style.setProperty("--wc",COL[p[1]]);var k=$(".kind",q);k.textContent=W[p[1]].s+" · "+k.textContent;box.appendChild(q);});}
+$("#dGo").addEventListener("click",daily);daily();
+
+/* ---------- plan ---------- */
+var WEEK=[["Monday","One Foundations ward: fix 5 grammar or confused-word errors in your own messages."],["Tuesday","One Vocabulary ward: learn 10 cards and write 5 sentences about your own life."],["Wednesday","Word partners or idioms: use 3 new pairs in conversation today."],["Thursday","One Academic ward: rewrite one paragraph you wrote before, using what you learned."],["Friday","Pronunciation: record yourself reading a paragraph and check 5 stressed words."],["Saturday","Review: retake your weakest ward test and use Find a word to revise saved words."],["Sunday","Read one article in English and note 5 new words with their word partners."]];
+var wk=store.get("week",{});
+$("#week").innerHTML=WEEK.map(function(d,i){return '<label><input type="checkbox" data-i="'+i+'"'+(wk[i]?" checked":"")+'><span><b>'+d[0]+'.</b> '+esc(d[1])+'</span></label>';}).join("")+'<p><button class="btn ghost" id="wkNew" type="button">Start a new week</button></p>';
+$("#week").addEventListener("change",function(e){if(e.target.dataset.i===undefined)return;wk[e.target.dataset.i]=e.target.checked;store.set("week",wk);});
+$("#wkNew").addEventListener("click",function(){wk={};store.set("week",wk);$$("#week input").forEach(function(x){x.checked=false;});toast("New week started");});
+function drawWords(){var h=$("#mywords");h.innerHTML="";if(!saved.length){h.innerHTML='<p class="note">Nothing saved yet.</p>';return;}
+  saved.forEach(function(k){var r=el("div","mw"),s=el("span","",k),x=el("button","","Remove");x.addEventListener("click",function(){saved.splice(saved.indexOf(k),1);store.set("saved",saved);drawWords();$$(".deck").forEach(function(){});});r.appendChild(s);r.appendChild(x);h.appendChild(r);});}
+drawWords();
+
+/* ---------- settings ---------- */
+var fs=store.get("fs",1),bold=store.get("bold",false);
+function ap(){document.documentElement.style.setProperty("--fs",fs);document.documentElement.classList.toggle("boldmode",!!bold);$("#boldBtn").setAttribute("aria-pressed",bold?"true":"false");}
+$("#fsUp").addEventListener("click",function(){fs=Math.min(1.4,Math.round((fs+0.1)*10)/10);store.set("fs",fs);ap();});
+$("#fsDown").addEventListener("click",function(){fs=Math.max(0.8,Math.round((fs-0.1)*10)/10);store.set("fs",fs);ap();});
+$("#boldBtn").addEventListener("click",function(){bold=!bold;store.set("bold",bold);ap();});ap();
+var ra=$("#resetAll"),raA=false;
+ra.addEventListener("click",function(){if(!raA){raA=true;ra.textContent="Tap again to erase everything";setTimeout(function(){raA=false;ra.textContent="Reset all progress";},3000);return;}raA=false;ra.textContent="Reset all progress";res={};bonus=0;store.set("res",res);store.set("bonus",0);W.forEach(function(_,i){fill(i);});refresh();toast("Progress reset");});
+})();
+</script>
+</body>
+</html>
