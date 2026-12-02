@@ -11,6 +11,9 @@ window.EA_CONFIG = {
   // Turn on only after Paystack has approved USD payments for your business
   USD_ENABLED: false,
 
+  // Meta (Facebook) Pixel ID for ad tracking. Leave "" to switch tracking off.
+  META_PIXEL_ID: "987116174006028",
+
   BRAND: "Verbalique",
   SUPPORT_EMAIL: "verbalique@gmail.com",
 

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js"</script>
-<script src="config.js"></script>
+<script src="config.js"></script><script src="pixel.js"></script>
 <style>
 :root{--navy:#10213f;--navy2:#162b52;--navy3:#1f3a6e;--orange:#F7931E;--orange2:#ffb347;--ink:#1d2433;--muted:#5b6477;--line:#e3e7ef;--bg:#f4f6fa;--blue:#2f6fe4;--green:#11794b;--card:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -688,6 +688,8 @@ function pay(item,emailOverride){
   if(btn){btn.disabled=false;btn.textContent='Pay securely →'}
   if(!r.ok){if(err)err.textContent=r.error||'Something went wrong. Please try again.';else open('<h3>Hmm…</h3><p>'+esc(r.error)+'</p>');return}
   try{sessionStorage.setItem('ea_ref',r.reference)}catch(e){}
+  try{localStorage.setItem('vq_ord_'+r.reference,JSON.stringify({v:r.amount/100,c:r.currency||cur,i:item}))}catch(e){}
+  window.vqTrack&&vqTrack('InitiateCheckout',{value:r.amount/100,currency:r.currency||cur,content_ids:[item],content_type:'product',num_items:item==='bundle'?6:1},'ic_'+r.reference);
   try{var pop=new PaystackPop();close();pop.resumeTransaction(r.access_code,{onSuccess:function(tx){verify((tx&&tx.reference)||r.reference)},onCancel:function(){open('<h3>Payment cancelled</h3><p>No money was taken. Whenever you are ready, your course is one tap away.</p><button class="btn btn-o full" data-buy="'+item+'">Try again</button>')},onError:function(){location.href=r.authorization_url}})}
   catch(e2){location.href=r.authorization_url}
  }).catch(function(){if(btn){btn.disabled=false;btn.textContent='Pay securely →'}if(err)err.textContent='Network problem. Check your connection and try again.'});
@@ -699,9 +701,18 @@ function verify(ref,tries){tries=tries||0;
   if(!r.ok){if(tries<4)return setTimeout(function(){verify(ref,tries+1)},2500);
    open('<h3>We\'re still confirming your payment</h3><p>'+esc(r.error||'')+'</p><p>If money left your account, your access email will arrive within a few minutes. You can also tap “My courses” at the top of this page later.</p><button class="btn btn-n full" data-close>OK</button>');return}
   try{sessionStorage.removeItem('ea_ref')}catch(e){}
+  purchased(ref,r);
   success(r);
  }).catch(function(){if(tries<4)setTimeout(function(){verify(ref,tries+1)},2500)});
 }
+
+/* Meta Pixel purchase, sent once per payment reference */
+function purchased(ref,r){try{if(!window.vqTrack||localStorage.getItem('vq_px_'+ref))return;
+ var o={};try{o=JSON.parse(localStorage.getItem('vq_ord_'+ref)||'{}')}catch(e){}
+ var b=(r.bought&&r.bought.length?r.bought:[]),p=P(),c=o.c||r.currency||'NGN';
+ var v=o.v||(b.length>=ORDER.length?p.bundle[c]:b.length*p.course[c])||0;
+ vqTrack('Purchase',{value:v,currency:c,content_ids:b,content_type:'product',num_items:b.length||1},ref);
+ localStorage.setItem('vq_px_'+ref,'1');localStorage.removeItem('vq_ord_'+ref)}catch(e){}}
 
 function success(r){
  var bought=r.bought&&r.bought.length?r.bought:r.owned;
@@ -724,7 +735,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-buy]
 /* lead form */
 $('#leadForm').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('#leadMsg');
  if(SETUP){m.textContent='Email sign-up will work once the site is fully set up. For now, open the previews above!';return}
- m.textContent='Sending…';api('/lead',{name:f.name.value.trim(),email:f.email.value.trim(),consent:f.consent.checked}).then(function(r){m.textContent=r.ok?'✅ Done! Check your inbox (and spam folder) for your free lessons.':(r.error||'Please try again.')}).catch(function(){m.textContent='Network problem. Please try again.'})};
+ m.textContent='Sending…';api('/lead',{name:f.name.value.trim(),email:f.email.value.trim(),consent:f.consent.checked}).then(function(r){if(r.ok&&window.vqTrack)vqTrack('Lead',{content_name:'Free lessons'});m.textContent=r.ok?'✅ Done! Check your inbox (and spam folder) for your free lessons.':(r.error||'Please try again.')}).catch(function(){m.textContent='Network problem. Please try again.'})};
 
 /* returning from Paystack's page, or from a preview's "unlock" link */
 var q=new URLSearchParams(location.search);
